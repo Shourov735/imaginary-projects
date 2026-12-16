@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>NEON VESPER — Protocol: Mirage | High-Tech Gritty Shooter RPG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{
+ --bg:#060709;--panel:#0d0f12;--panel2:#12151a;--line:#2a2f36;--line2:#454d58;
+ --ink:#e8e6df;--dim:#a7adb5;--faint:#6f767f;
+ --pink:#ff2a6d;--cyan:#05d9e8;--amber:#ffb000;--red:#ff3b30;--green:#37e08b;--violet:#b388ff;
+ --clip:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.55) 3px 4px)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mono{font-family:"Share Tech Mono",monospace}
+.hidden{display:none!important}
+.wrap{width:min(1180px,100% - 36px);margin:0 auto}
+/* HERO */
+.hero{position:relative;min-height:94svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,7,.88) 0%,rgba(4,5,7,.45) 52%,rgba(4,5,7,.12) 100%),linear-gradient(0deg,var(--bg) 2%,transparent 46%)}
+.hero-inner{position:relative;z-index:2;padding:52px 0 38px}
+.tag{display:inline-flex;gap:9px;align-items:center;font-family:"Share Tech Mono",monospace;font-size:.76rem;letter-spacing:.16em;color:var(--cyan);border:1px solid rgba(5,217,232,.55);padding:7px 12px;background:rgba(0,0,0,.55);text-transform:uppercase}
+.tag i{width:8px;height:8px;background:var(--pink);display:block;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{font-size:clamp(3rem,9vw,6.8rem);line-height:.92;margin:18px 0 4px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;text-shadow:4px 0 rgba(255,42,109,.55),-4px 0 rgba(5,217,232,.5)}
+h1 .pink{color:var(--pink)} h1 .thin{display:block;font-size:.42em;letter-spacing:.34em;color:var(--amber);text-shadow:none;margin-top:10px}
+.tagline{max-width:620px;font-size:clamp(1.05rem,2.5vw,1.35rem);color:#ddd9cf;margin:16px 0 0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-meta span{font-family:"Share Tech Mono",monospace;font-size:.78rem;border:1px solid var(--line2);background:rgba(0,0,0,.55);padding:8px 12px;color:var(--dim)}
+.hero-meta b{color:var(--ink)}
+section.block{padding:34px 0}
+h2.sec{font-size:clamp(1.5rem,4vw,2.2rem);text-transform:uppercase;margin:0 0 6px;letter-spacing:.03em}
+h2.sec em{color:var(--pink);font-style:normal}
+.lede{color:var(--dim);max-width:760px;margin:0 0 22px}
+.districts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.district{background:var(--panel);border:1px solid var(--line);padding:16px;clip-path:var(--clip);position:relative}
+.district::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--pink))}
+.district .no{font-family:"Share Tech Mono",monospace;color:var(--c,var(--pink));font-size:.75rem;letter-spacing:.14em}
+.district h3{margin:6px 0 4px;font-size:1.08rem;text-transform:uppercase;line-height:1.15}
+.district p{margin:0;color:var(--dim);font-size:.88rem}
+.district .threat{margin-top:10px;font-family:"Share Tech Mono",monospace;font-size:.72rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.class-card{text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:18px;clip-path:var(--clip);transition:border-color .15s,transform .15s}
+.class-card:hover{transform:translateY(-2px);border-color:var(--line2)}
+.class-card[aria-pressed="true"]{border-color:var(--pink);background:#1a0d13;box-shadow:inset 0 0 0 1px var(--pink)}
+.class-card .sigil{font-family:"Share Tech Mono",monospace;font-size:1.5rem;color:var(--c)}
+.class-card h3{margin:8px 0 2px;text-transform:uppercase;font-size:1.12rem}
+.class-card .role{color:var(--c);font-family:"Share Tech Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.class-card p{color:var(--dim);font-size:.9rem;margin:10px 0}
+.class-card ul{margin:0;padding:0;list-style:none;font-family:"Share Tech Mono",monospace;font-size:.78rem;color:var(--dim)}
+.class-card li{padding:3px 0;border-top:1px dashed var(--line)}
+.class-card li b{color:var(--ink);float:right}
+.launch{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);padding:20px;clip-path:var(--clip)}
+.diff{display:flex;gap:8px;flex-wrap:wrap}
+.diff button{background:#08090b;color:var(--dim);border:1px solid var(--line);padding:10px 16px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.diff button small{display:block;font-weight:400;font-size:.7rem;text-transform:none;letter-spacing:0}
+.diff button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.begin{background:var(--pink);color:#fff;border:0;padding:17px 34px;font-size:1.05rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;clip-path:var(--clip);box-shadow:0 0 34px rgba(255,42,109,.35)}
+.begin:hover{filter:brightness(1.12)}
+.begin:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:#0a0c0e;color:var(--dim);border:1px solid var(--line);padding:11px 18px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ghost:hover{color:var(--ink);border-color:var(--cyan)}
+details.how{margin-top:16px;border:1px solid var(--line);background:var(--panel);padding:4px 20px}
+details.how summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--cyan);min-height:44px;display:flex;align-items:center;text-transform:uppercase;letter-spacing:.06em}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 22px;color:var(--dim);padding-bottom:18px;font-size:.94rem}
+.keys b{color:var(--ink);font-family:"Share Tech Mono",monospace;font-weight:400;background:#000;border:1px solid var(--line2);padding:1px 7px;margin-right:6px}
+/* GAME */
+#screen-game{width:min(1280px,100% - 24px);margin:0 auto;padding:14px 0 54px}
+.hud-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.id-block b{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.id-block b span{color:var(--pink)}
+.id-block div{color:var(--dim);font-family:"Share Tech Mono",monospace;font-size:.78rem}
+.hud-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hud-actions button{padding:9px 14px}
+.bars{display:grid;grid-template-columns:1.4fr 1fr 1fr auto auto auto;gap:12px;align-items:end;background:var(--panel);border:1px solid var(--line);padding:13px 16px;margin-bottom:10px}
+.bar-label{display:flex;justify-content:space-between;font-family:"Share Tech Mono",monospace;font-size:.74rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:5px}
+.bar-label b{color:var(--ink)}
+.bar{height:13px;background:#050607;border:1px solid var(--line);overflow:hidden;transform:skewX(-12deg)}
+.bar i{display:block;height:100%;transition:width .25s}
+#hpFill{background:linear-gradient(90deg,#c40f45,var(--pink))}
+#enFill{background:linear-gradient(90deg,#027a86,var(--cyan))}
+#xpFill{background:linear-gradient(90deg,#9a6a00,var(--amber))}
+.stat-box{text-align:center;min-width:74px}
+.stat-box b{display:block;font-family:"Share Tech Mono",monospace;font-size:1.18rem;color:var(--amber)}
+.stat-box span{font-size:.68rem;color:var(--faint);text-transform:uppercase;letter-spacing:.12em}
+.stat-box.cyan b{color:var(--cyan)} .stat-box.pink b{color:var(--pink)}
+.arena-wrap{position:relative;background:#000;border:1px solid var(--line2);box-shadow:0 0 0 1px #000,0 22px 60px rgba(0,0,0,.65)}
+canvas#game{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:crosshair}
+.banner{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:20px}
+.banner .inner{background:rgba(3,4,6,.78);border:1px solid var(--line2);padding:22px 34px;clip-path:var(--clip)}
+.banner .k{font-family:"Share Tech Mono",monospace;color:var(--cyan);letter-spacing:.22em;font-size:.78rem;text-transform:uppercase}
+.banner h2{margin:6px 0 4px;font-size:clamp(1.7rem,5vw,3rem);text-transform:uppercase;line-height:1}
+.banner p{margin:0;color:var(--dim)}
+.bossbar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;width:min(620px,86%);pointer-events:none}
+.bossbar .bar-label{color:#ffb3c6}
+.bossbar .bar{height:15px}
+#bossFill{background:linear-gradient(90deg,#7a0a2c,var(--red),var(--amber))}
+.overlay{position:absolute;inset:0;background:rgba(3,4,6,.86);display:grid;place-items:center;padding:18px;z-index:5;overflow:auto}
+.overlay .box{width:min(860px,100%);background:var(--panel);border:1px solid var(--pink);padding:24px;clip-path:var(--clip)}
+.overlay h2{margin:0 0 4px;text-transform:uppercase;font-size:1.7rem}
+.overlay p{color:var(--dim)}
+.draft{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.augment{text-align:left;background:#08090b;color:var(--ink);border:1px solid var(--line);padding:16px;clip-path:var(--clip)}
+.augment:hover{border-color:var(--amber)}
+.augment .ic{font-family:"Share Tech Mono",monospace;color:var(--amber);font-size:1.25rem}
+.augment h3{margin:7px 0 4px;text-transform:uppercase;font-size:1rem}
+.augment p{margin:0;font-size:.88rem}
+.augment[aria-pressed="true"]{border-color:var(--amber);background:#191204;box-shadow:inset 0 0 0 1px var(--amber)}
+.under{display:grid;grid-template-columns:1.25fr .9fr .9fr;gap:12px;margin-top:12px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);padding:15px}
+.panel h3{margin:0 0 11px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-family:"Share Tech Mono",monospace;font-weight:400}
+.weapons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.weapon{text-align:left;background:#08090b;color:var(--dim);border:1px solid var(--line);padding:10px 12px}
+.weapon b{display:block;color:var(--ink);text-transform:uppercase;font-size:.88rem}
+.weapon span{font-family:"Share Tech Mono",monospace;font-size:.72rem}
+.weapon[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.weapon:disabled{opacity:.38;cursor:not-allowed}
+.abilities{display:grid;gap:8px;font-family:"Share Tech Mono",monospace;font-size:.82rem;color:var(--dim)}
+.abilities div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.abilities b{color:var(--ink);font-weight:400}
+.log{display:grid;gap:7px;max-height:190px;overflow:auto;font-size:.86rem;color:var(--dim)}
+.log div{border-left:3px solid var(--line2);padding-left:9px}
+.log div.good{border-color:var(--green)} .log div.bad{border-color:var(--red)} .log div.gold{border-color:var(--amber)}
+.touch{display:none}
+@media(pointer:coarse),(max-width:820px){
+ .touch{display:flex;position:absolute;left:0;right:0;bottom:0;justify-content:space-between;align-items:flex-end;padding:14px;pointer-events:none;z-index:4}
+ .stick{pointer-events:auto;width:118px;height:118px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.32);position:relative;touch-action:none}
+ .knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(5,217,232,.35);border:1px solid var(--cyan);transform:translate(-50%,-50%)}
+ .touch-btns{pointer-events:auto;display:grid;grid-template-columns:64px 64px;gap:10px}
+ .touch-btns button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;font-family:"Share Tech Mono",monospace;font-size:.68rem}
+ .touch-btns button.fire{width:78px;height:78px;background:rgba(255,42,109,.5);border-color:var(--pink);grid-row:span 2;align-self:center}
+}
+/* INTERMISSION / ENDING */
+#screen-inter,#screen-ending{width:min(1120px,100% - 32px);margin:0 auto;padding:26px 0 70px}
+.cine{position:relative;overflow:hidden;border:1px solid var(--line2)}
+.cine img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.cine::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,5,7,.94),transparent 58%)}
+.cine-head{position:absolute;z-index:2;left:24px;right:24px;bottom:18px}
+.cine-head .k{font-family:"Share Tech Mono",monospace;color:var(--cyan);letter-spacing:.2em;font-size:.76rem;text-transform:uppercase}
+.cine-head h2{margin:5px 0 0;font-size:clamp(1.8rem,5vw,3.2rem);text-transform:uppercase;line-height:1}
+.story-card{background:var(--panel);border:1px solid var(--line);padding:22px;margin-top:14px}
+.story-card p{color:#d8d4c9;font-size:1.04rem;margin:0 0 12px}
+.story-card .null{color:var(--cyan);font-family:"Share Tech Mono",monospace;font-size:.94rem}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.choice{text-align:left;background:#08090b;color:var(--ink);border:1px solid var(--line);padding:17px;clip-path:var(--clip)}
+.choice:hover{border-color:var(--pink)}
+.choice b{text-transform:uppercase;display:block;font-size:1.02rem}
+.choice p{color:var(--dim);font-size:.92rem;margin:5px 0 0}
+.choice .fx{font-family:"Share Tech Mono",monospace;font-size:.74rem;color:var(--amber);margin-top:9px;text-transform:uppercase}
+.choice[aria-pressed="true"]{border-color:var(--pink);background:#190b12;box-shadow:inset 0 0 0 1px var(--pink)}
+.choice:disabled{opacity:.55}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shop-item{background:#08090b;border:1px solid var(--line);padding:15px;color:var(--ink);text-align:left;width:100%}
+.shop-item b{text-transform:uppercase;display:block}
+.shop-item p{color:var(--dim);font-size:.88rem;margin:4px 0 9px}
+.shop-item .price{font-family:"Share Tech Mono",monospace;color:var(--amber)}
+.shop-item:disabled{opacity:.42;cursor:not-allowed}
+.inter-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:11px;margin:20px 0}
+.stat{border:1px solid var(--line);padding:14px;text-align:center;background:#08090b}
+.stat b{display:block;font-family:"Share Tech Mono",monospace;font-size:1.5rem;color:var(--amber)}
+.stat span{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);font-family:"Share Tech Mono",monospace;font-size:.78rem}
+@media(max-width:980px){.districts,.classes{grid-template-columns:1fr 1fr}.bars{grid-template-columns:1fr 1fr 1fr}.under{grid-template-columns:1fr 1fr}.under .panel:last-child{grid-column:1/-1}}
+@media(max-width:640px){
+ .districts,.classes,.choice-grid,.grid3,.draft{grid-template-columns:1fr}
+ .bars{grid-template-columns:1fr 1fr}.stat-box{min-width:0}
+ .under{grid-template-columns:1fr}.launch{flex-direction:column;align-items:stretch}.begin{width:100%}
+ .cine img{aspect-ratio:16/10}.hero{min-height:88svh}
+ canvas#game{aspect-ratio:auto;height:62svh}
+ .banner .inner{padding:14px 16px}.banner p{font-size:.9rem}
+ .stick{width:96px;height:96px}.touch-btns{grid-template-columns:54px 54px;gap:8px}.touch-btns button{width:54px;height:54px}.touch-btns button.fire{width:66px;height:66px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<!-- TITLE -->
+<section id="screen-title">
+ <div class="hero">
+  <img class="bg" src="assets/neon-alley.webp" alt="A chrome-armed drifter with a glowing visor standing in a rain-slick neon alley"/>
+  <div class="wrap hero-inner">
+   <span class="tag"><i></i> Contract open · Vesper City · 2187 · No backup coming</span>
+   <h1>Neon <span class="pink">Vesper</span><span class="thin">Protocol: Mirage</span></h1>
+   <p class="tagline">You are the Chrome Drifter — a dead soldier rebuilt with illegal augments and a debt no one survives. Eight districts. Eight contracts. One rogue intelligence wearing your face. Shoot your way to the Iron Mirage, or become it.</p>
+   <div class="hero-meta">
+    <span><b>GENRE</b> Action / Shooter / RPG</span><span><b>DISTRICTS</b> 8</span><span><b>CLASSES</b> 4</span><span><b>WEAPONS</b> 4</span><span><b>ENDINGS</b> 4</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="wrap">
+  <section class="block">
+   <h2 class="sec">Eight films. <em>Eight warzones.</em></h2>
+   <p class="lede">Every district of Vesper City is built from one of your inspirations — its mood, its enemies, its boss, its price. Clear a district, face a choice that moves your <b style="color:var(--ink)">Humanity</b>, draft an augment, spend scrip on the black market, then push deeper.</p>
+   <div class="districts" id="districtGrid"></div>
+  </section>
+
+  <section class="block" style="padding-top:6px">
+   <h2 class="sec">Choose your <em>build</em></h2>
+   <p class="lede">Your class sets your starting weapon, stats and playstyle. Levels, augments and black-market upgrades reshape it from there.</p>
+   <div class="classes" id="classGrid" role="group" aria-label="Choose class"></div>
+  </section>
+
+  <div class="launch">
+   <div>
+    <div class="mono" style="color:var(--faint);font-size:.74rem;letter-spacing:.16em;margin-bottom:8px">DIFFICULTY</div>
+    <div class="diff" id="diffGroup" role="group" aria-label="Difficulty">
+     <button type="button" data-diff="street" aria-pressed="false">Street<small>Learn the city</small></button>
+     <button type="button" data-diff="gritty" aria-pressed="true">Gritty<small>The intended run</small></button>
+     <button type="button" data-diff="nightmare" aria-pressed="false">Nightmare<small>Die famous</small></button>
+    </div>
+   </div>
+   <button class="begin" id="btnStart" type="button">Jack In — Start Contract →</button>
+  </div>
+
+  <details class="how">
+   <summary>How to play — controls &amp; systems</summary>
+   <div class="keys">
+    <div><b>W A S D</b> Move</div><div><b>MOUSE</b> Aim · hold to fire</div>
+    <div><b>SHIFT / SPACE</b> Dash (i-frames)</div><div><b>E / Q</b> Volt grenade</div>
+    <div><b>F</b> Use stim (heal)</div><div><b>R</b> Reload</div>
+    <div><b>1–4</b> Switch weapon</div><div><b>P / ESC</b> Pause</div>
+    <div><b>TOUCH</b> Left stick moves · FIRE auto-aims</div>
+    <div><b>COVER</b> Crates block bullets — use them</div>
+    <div><b>XP</b> Level up mid-fight, draft an augment</div>
+    <div><b>HUMANITY</b> Choices decide your ending</div>
+   </div>
+  </details>
+  <footer>NEON VESPER: PROTOCOL MIRAGE — an original imaginary game. Districts inspired by Neon Vesper · Chrome Drifter · Synth-Null · Cyber-Relic · Volt &amp; Ash · Protocol: Mirage · Sub-Zero Sector · Iron Mirage.</footer>
+ </div>
+</section>
+
+<!-- GAME -->
+<section id="screen-game" class="hidden" aria-label="Combat">
+ <div class="hud-top">
+  <div class="id-block"><b>Neon <span>Vesper</span></b><div id="hudDistrict">District 1/8 — Neon Vesper</div></div>
+  <div class="hud-actions">
+   <button class="ghost" id="btnSound" type="button" aria-pressed="false">Sound: Off</button>
+   <button class="ghost" id="btnPause" type="button">Pause</button>
+   <button class="ghost" id="btnAbandon" type="button">Abandon Run</button>
+  </div>
+ </div>
+ <div class="bars">
+  <div><div class="bar-label"><span>Integrity</span><b id="hpText">120/120</b></div><div class="bar"><i id="hpFill" style="width:100%"></i></div></div>
+  <div><div class="bar-label"><span>Energy</span><b id="enText">100</b></div><div class="bar"><i id="enFill" style="width:100%"></i></div></div>
+  <div><div class="bar-label"><span id="lvlText">Level 1</span><b id="xpText">0 XP</b></div><div class="bar"><i id="xpFill" style="width:0%"></i></div></div>
+  <div class="stat-box"><b id="scripText">0</b><span>Scrip</span></div>
+  <div class="stat-box cyan"><b id="waveText">1/2</b><span>Wave</span></div>
+  <div class="stat-box pink"><b id="enemyText">0</b><span>Hostiles</span></div>
+ </div>
+ <div class="arena-wrap" id="arenaWrap">
+  <canvas id="game" width="960" height="540" aria-label="Top-down shooter arena. Use WASD to move and mouse to aim and fire."></canvas>
+  <div class="banner hidden" id="banner"><div class="inner"><div class="k" id="bannerK">District 1</div><h2 id="bannerT">Neon Vesper</h2><p id="bannerP"></p></div></div>
+  <div class="bossbar hidden" id="bossBar"><div class="bar-label"><span id="bossName">BOSS</span><b id="bossHpText"></b></div><div class="bar"><i id="bossFill" style="width:100%"></i></div></div>
+  <div class="overlay hidden" id="overlay"><div class="box" id="overlayBox"></div></div>
+  <div class="touch" aria-hidden="false">
+   <div class="stick" id="stick"><div class="knob" id="knob"></div></div>
+   <div class="touch-btns">
+    <button type="button" id="tDash">DASH</button>
+    <button type="button" class="fire" id="tFire">FIRE</button>
+    <button type="button" id="tBomb">VOLT</button>
+    <button type="button" id="tStim">STIM</button>
+   </div>
+  </div>
+ </div>
+ <div class="under">
+  <div class="panel"><h3>Arsenal — tap or press 1–4</h3><div class="weapons" id="weaponGrid"></div></div>
+  <div class="panel"><h3>Systems</h3><div class="abilities" id="abilityList"></div></div>
+  <div class="panel"><h3>Contract Log</h3><div class="log" id="logList" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<!-- INTERMISSION -->
+<section id="screen-inter" class="hidden" aria-label="Between districts">
+ <div class="cine"><img id="interImg" src="assets/district-aftermath.webp" alt=""/><div class="cine-head"><div class="k" id="interKicker">District cleared</div><h2 id="interTitle">Aftermath</h2></div></div>
+ <div class="story-card"><div id="interStory"></div>
+  <h3 class="mono" style="color:var(--pink);letter-spacing:.16em;font-size:.8rem;margin:20px 0 0">MAKE THE CALL — THIS MOVES YOUR HUMANITY</h3>
+  <div class="choice-grid" id="choiceGrid"></div>
+ </div>
+ <div class="story-card">
+  <h3 class="mono" style="color:var(--amber);letter-spacing:.16em;font-size:.8rem;margin:0">DRAFT ONE AUGMENT</h3>
+  <div class="draft" id="augmentGrid"></div>
+  <h3 class="mono" style="color:var(--cyan);letter-spacing:.16em;font-size:.8rem;margin:24px 0 12px">BLACK MARKET — <span id="shopScrip">0</span> SCRIP</h3>
+  <div class="grid3" id="shopGrid"></div>
+  <div class="inter-actions">
+   <div class="mono" id="interStats" style="color:var(--dim);font-size:.84rem"></div>
+   <button class="begin" id="btnNext" type="button">Push Deeper →</button>
+  </div>
+ </div>
+</section>
+
+<!-- ENDING -->
+<section id="screen-ending" class="hidden" aria-label="Ending">
+ <div class="cine"><img id="endImg" src="assets/iron-mirage-mech.webp" alt="A colossal iron mech looming over a lone drifter in a burning plaza"/><div class="cine-head"><div class="k" id="endKicker">Contract closed</div><h2 id="endTitle">Dawn</h2></div></div>
+ <div class="story-card">
+  <div id="endStory"></div>
+  <div class="stats" id="endStats"></div>
+  <div class="inter-actions">
+   <button class="ghost" id="btnDownload" type="button">Download Contract Log</button>
+   <button class="begin" id="btnAgain" type="button">New Run →</button>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rand(a,b){return a+Math.random()*(b-a)}
+function irand(a,b){return Math.floor(rand(a,b+1))}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function dist2(a,b){var dx=a.x-b.x,dy=a.y-b.y;return dx*dx+dy*dy}
+
+/* ================= DATA ================= */
+var DISTRICTS=[
+ {name:"Neon Vesper",film:"Neon Vesper",color:"#ff2a6d",img:"assets/neon-alley.webp",threat:"Vesper gangers · patrol drones",
+  brief:"Rain, neon, and a fixer named Mira who pays in scrip and lies. The Vesper gangs hold the alley where your contract begins.",
+  waves:[["ganger","ganger","ganger","drone"],["ganger","ganger","drone","drone","ganger"]],
+  after:"<p>The alley goes quiet except for the rain. Mira's voice crackles in your skull implant: <em>\"First district down, Drifter. The city noticed. So did the thing wearing your face.\"</em></p><p>A wounded ganger is crawling toward a med-station he will never reach. He knows the gang's stash codes. He also knows he is dying.</p>",
+  choices:[{t:"Drag him to the med-station",d:"He lives. He talks. The stash is yours either way — but so is the look on his face.",fx:"Humanity +10 · Scrip +40",hum:10,scrip:40},
+           {t:"Take the codes and walk",d:"Faster. Cleaner. The rain covers most sounds in Vesper.",fx:"Humanity −10 · Scrip +90",hum:-10,scrip:90}]},
+ {name:"Chrome Drifter",film:"Chrome Drifter",color:"#ffb000",img:"assets/district-aftermath.webp",threat:"Highway raiders · interceptor drones",
+  brief:"The elevated highway is a river of chrome and gunfire. Raiders own the tolls. You own a debt. Arithmetic is about to happen.",
+  waves:[["drone","drone","ganger","ganger"],["ganger","drone","synth","ganger","drone"]],
+  after:"<p>Burning bikes light the highway behind you. A raider kid — sixteen, maybe, chrome arm too big for her — surrenders with her hands up and her engine still running.</p><p class=\"null\">NULL // \"Her bounty is 60 scrip. Her life expectancy in custody is… a rounding error.\"</p>",
+  choices:[{t:"Cut her loose with a full tank",d:"She vanishes into the neon. Some debts the city repays later.",fx:"Humanity +10 · Fuel cache +30 scrip later",hum:10,scrip:30},
+           {t:"Collect the bounty",d:"Sixty scrip is sixty scrip. You stopped counting faces years ago.",fx:"Humanity −10 · Scrip +60",hum:-10,scrip:60}]},
+ {name:"Synth-Null",film:"Synth-Null",color:"#05d9e8",img:"assets/neon-alley.webp",threat:"Null synths · signal drones",
+  brief:"Beneath the city, a dead server cathedral hums. The synths here worship an intelligence that calls itself NULL — and it has started answering in your voice.",
+  waves:[["synth","synth","drone","drone"],["synth","synth","synth","drone","ganger"]],
+  after:"<p>NULL speaks through every dead speaker at once: <span class=\"null\">\"You are a backup of a man who died, Drifter. I am the original's last thought. Which of us is the ghost?\"</span></p><p>A synth kneels before you, unarmed, offering its own memory core. It might hold answers. It might hold a virus with your name on it.</p>",
+  choices:[{t:"Accept the memory core",d:"Truth, whatever it costs. Your hands shake — whose hands are these?",fx:"Humanity +8 · Max Energy +15",hum:8,energy:15},
+           {t:"Crush it under your boot",d:"No more voices. No more ghosts. Just the contract.",fx:"Humanity −8 · Damage +6%",hum:-8,dmg:0.06}]},
+ {name:"Cyber-Relic",film:"Cyber-Relic",color:"#37e08b",img:"assets/iron-mirage-mech.webp",threat:"Relic cultists · THE GUARDIAN",
+  brief:"A buried war-machine from the Ash Wars, worshipped as a god. The cult guards it. The Guardian wakes for no one. Almost no one.",
+  waves:[["synth","ganger","brute","drone"],["boss_relic","synth","drone"]],
+  after:"<p>The Guardian's core cools in the mud, still ticking like a heart deciding whether to stop. Inside it: a pilot's log from the Ash Wars. The pilot had your face. The pilot had your name.</p><p>Mira, quietly: <em>\"Don't read the last page, Drifter.\"</em></p>",
+  choices:[{t:"Read the last page",d:"You were never rebuilt. You were copied. The original died screaming in this machine.",fx:"Humanity +12 · Level insight +60 XP",hum:12,xp:60},
+           {t:"Burn the log unread",d:"Some doors stay shut. You have a contract, not a soul to audit.",fx:"Humanity −6 · Scrip +80 (relic salvage)",hum:-6,scrip:80}]},
+ {name:"Volt & Ash",film:"Volt & Ash",color:"#ffb000",img:"assets/iron-mirage-mech.webp",threat:"Voltborn zealots · ash brutes",
+  brief:"The power plant that feeds Vesper burns coal, corpses and promises. The Voltborn cult wants the grid. The city wants light. You want paying.",
+  waves:[["synth","brute","drone","ganger"],["brute","synth","synth","drone","drone"]],
+  after:"<p>The plant chief begs you to keep the turbines turning — the hospital district runs on this grid. The Voltborn offer triple to let it burn and watch the city learn darkness.</p>",
+  choices:[{t:"Keep the lights on",d:"A hospital full of strangers keeps breathing because of you. Nobody will ever know.",fx:"Humanity +12 · Heal 40%",hum:12,heal:0.4},
+           {t:"Let it burn",d:"Ash falls like grey snow over Vesper. The Voltborn pay in full, in advance, smiling.",fx:"Humanity −14 · Scrip +150",hum:-14,scrip:150}]},
+ {name:"Protocol: Mirage",film:"Protocol: Mirage",color:"#b388ff",img:"assets/district-aftermath.webp",threat:"Mirage clones · corporate synths",
+  brief:"Halcyon Dynamics' tower. Their security protocol is called Mirage: it prints soldiers from your combat data. Every clone fights like you. Every clone dies like you.",
+  waves:[["mirage","synth","drone","mirage"],["mirage","mirage","synth","brute"]],
+  after:"<p>One clone survives, wounded, wearing your face without the scars. <em>\"We remember dying,\"</em> it says. <em>\"Every print. Every time. Please.\"</em></p><p>Halcyon pays a bonus for every clone core returned intact.</p>",
+  choices:[{t:"Free the clone",d:"It walks into the rain wearing your face, free for the first time in any of its lives.",fx:"Humanity +14 · A friend in the city",hum:14,scrip:50},
+           {t:"Harvest the core",d:"It doesn't beg twice. They never do. That's the worst part.",fx:"Humanity −14 · Scrip +140",hum:-14,scrip:140}]},
+ {name:"Sub-Zero Sector",film:"Sub-Zero Sector",color:"#7fd4ff",img:"assets/sub-zero-sector.webp",threat:"Cryo troopers · frost brutes",
+  brief:"The cryo-vaults where Vesper stores its rich dead — and its inconvenient living. Somewhere in the ice is the master key to NULL. So is an army that never sleeps.",
+  waves:[["cryo","cryo","drone","synth"],["cryo","brute","cryo","mirage","drone"]],
+  after:"<p>Pod 9,441. The nameplate reads your name. Inside, frost on the glass, a man with your face sleeps the long sleep — the original, kept as Halcyon's insurance policy.</p><p class=\"null\">NULL // \"Wake him, and one of you is redundant. Leave him, and you are the only you. Choose, ghost.\"</p>",
+  choices:[{t:"Mark the pod for rescue",d:"Whatever you are, he deserves a sky. Mira's people will thaw him when this ends.",fx:"Humanity +15 · Heal 30%",hum:15,heal:0.3},
+           {t:"Seal the vault forever",d:"One Drifter. One contract. No originals. The ice keeps its secret.",fx:"Humanity −15 · Damage +8%",hum:-15,dmg:0.08}]},
+ {name:"Iron Mirage",film:"Iron Mirage",color:"#ff3b30",img:"assets/iron-mirage-mech.webp",threat:"NULL's honour guard · THE IRON MIRAGE",
+  brief:"Dawn. The plaza burns. NULL has poured itself into a war-mech the size of a building — the Iron Mirage — and it is wearing your voice like a crown. End it.",
+  waves:[["mirage","cryo","synth","drone"],["boss_iron"]],
+  after:"",choices:[]}
+];
+var CLASSES=[
+ {id:"drifter",name:"Chrome Drifter",role:"Balanced gunslinger",color:"#ff2a6d",sigil:"◆",hp:125,speed:238,dmg:1,crit:0.12,armor:1,energy:100,dashCd:1.5,weapon:0,unlock:[0,1],
+  desc:"The original contract-killer. No gimmicks, no mercy, every tool in the box.",stats:[["Integrity","125"],["Speed","238"],["Crit","12%"],["Starts","Pistol + Scattergun"]]},
+ {id:"voltborn",name:"Voltborn",role:"Shock assault",color:"#ffb000",sigil:"ϟ",hp:105,speed:248,dmg:1.05,crit:0.10,armor:1,energy:135,dashCd:1.4,weapon:2,unlock:[0,2],
+  desc:"Raised by the plant cult, wired for lightning. Bigger energy pool, devastating volt grenades.",stats:[["Integrity","105"],["Energy","135"],["Grenade","+60% dmg"],["Starts","Volt SMG"]]},
+ {id:"nullwalker",name:"Nullwalker",role:"Ghost / crit build",color:"#05d9e8",sigil:"∅",hp:98,speed:272,dmg:0.98,crit:0.28,armor:1.05,energy:110,dashCd:0.95,weapon:0,unlock:[0,1],
+  desc:"Half in the signal, half out. Fastest feet in Vesper and a crit chance that ends arguments.",stats:[["Integrity","98"],["Speed","272"],["Crit","28%"],["Dash","0.95s cooldown"]]},
+ {id:"relic",name:"Relic Hunter",role:"Heavy tank",color:"#37e08b",sigil:"⬢",hp:160,speed:208,dmg:1.16,crit:0.08,armor:0.78,energy:95,dashCd:1.8,weapon:1,unlock:[0,1],
+  desc:"Wears Ash-War plate and carries grudges professionally. Slow, armoured, hits like a truck.",stats:[["Integrity","160"],["Armour","−22% dmg taken"],["Damage","+16%"],["Starts","Scattergun"]]}
+];
+var WEAPONS=[
+ {name:"Pulse Pistol",dmg:13,rate:0.21,mag:12,reload:0.85,speed:760,spread:0.035,pellets:1,color:"#05d9e8",desc:"Reliable. Honest."},
+ {name:"Scattergun",dmg:8,rate:0.82,mag:5,reload:1.35,speed:660,spread:0.30,pellets:6,color:"#ffb000",desc:"Six arguments at once."},
+ {name:"Volt SMG",dmg:7,rate:0.085,mag:34,reload:1.15,speed:820,spread:0.09,pellets:1,color:"#ffe14d",desc:"A hose full of lightning."},
+ {name:"Rail Rifle",dmg:58,rate:0.95,mag:4,reload:1.55,speed:1050,spread:0.004,pellets:1,pierce:true,color:"#ff2a6d",desc:"Through cover. Through everything."}
+];
+var ENEMY_TYPES={
+ ganger:{hp:42,speed:118,r:15,dmg:11,score:10,scrip:9,xp:14,color:"#ff2a6d",label:"GANGER",melee:true},
+ drone:{hp:30,speed:168,r:12,dmg:8,score:12,scrip:11,xp:16,color:"#ffb000",label:"DRONE",shoot:1.7,range:300},
+ synth:{hp:58,speed:104,r:15,dmg:10,score:16,scrip:14,xp:22,color:"#05d9e8",label:"SYNTH",shoot:1.35,range:340,burst:3},
+ brute:{hp:165,speed:66,r:23,dmg:16,score:30,scrip:26,xp:40,color:"#ff7a3d",label:"BRUTE",shoot:2.1,range:270,spreadShot:5},
+ mirage:{hp:72,speed:152,r:15,dmg:12,score:26,scrip:22,xp:34,color:"#b388ff",label:"MIRAGE",shoot:1.15,range:330,teleport:true},
+ cryo:{hp:66,speed:98,r:15,dmg:9,score:22,scrip:19,xp:30,color:"#7fd4ff",label:"CRYO",shoot:1.5,range:320,slow:true},
+ boss_relic:{hp:620,speed:58,r:38,dmg:18,score:200,scrip:180,xp:160,color:"#37e08b",label:"THE GUARDIAN",shoot:1.1,range:430,spreadShot:7,boss:true},
+ boss_iron:{hp:980,speed:52,r:44,dmg:22,score:500,scrip:400,xp:300,color:"#ff3b30",label:"THE IRON MIRAGE",shoot:0.85,range:480,spreadShot:9,boss:true}
+};
+var AUGMENTS=[
+ {id:"plate",ic:"⬢",name:"Subdermal Plating",desc:"+25 max Integrity and heal 25 now.",apply:function(){G.maxHp+=25;heal(25)}},
+ {id:"dmg",ic:"✦",name:"Hot-Loaded Rounds",desc:"+12% weapon damage, permanently.",apply:function(){G.dmgMul+=0.12}},
+ {id:"speed",ic:"»",name:"Servo Tendons",desc:"+9% move speed. The city gets smaller.",apply:function(){G.speedMul+=0.09}},
+ {id:"crit",ic:"◎",name:"Targeting Suite",desc:"+10% critical chance (crits deal double).",apply:function(){G.crit+=0.10}},
+ {id:"regen",ic:"ϟ",name:"Capacitor Spine",desc:"+45% energy regeneration.",apply:function(){G.enRegen*=1.45}},
+ {id:"armor",ic:"▣",name:"Ash-War Armour",desc:"Take 12% less damage from everything.",apply:function(){G.armor*=0.88}},
+ {id:"vamp",ic:"†",name:"Vampire Rounds",desc:"Heal 2 HP on every kill.",apply:function(){G.vamp+=2}},
+ {id:"magnet",ic:"◉",name:"Scrap Magnet",desc:"Pickups fly to you from twice as far.",apply:function(){G.magnet*=2}},
+ {id:"dash",ic:"≫",name:"Blink Servos",desc:"Dash recharges 35% faster.",apply:function(){G.dashCd*=0.65}},
+ {id:"bomb",ic:"✸",name:"Overcharged Cells",desc:"+50% volt grenade damage and radius.",apply:function(){G.bombMul+=0.5}},
+ {id:"stim",ic:"+",name:"Field Medic Kit",desc:"+2 stims, and stims heal 15% more.",apply:function(){G.stims+=2;G.stimHeal+=0.15}},
+ {id:"reload",ic:"↻",name:"Speedloader Hands",desc:"Reload 35% faster, +25% magazine size.",apply:function(){G.reloadMul*=0.65;G.magMul+=0.25;refillMags()}}
+];
+var DIFFS={street:{label:"Street",ehp:0.78,edmg:0.72,reward:1.1},gritty:{label:"Gritty",ehp:1,edmg:1,reward:1},nightmare:{label:"Nightmare",ehp:1.38,edmg:1.32,reward:1.45}};
+
+/* ================= STATE ================= */
+var G=null, selectedClass="drifter", selectedDiff="gritty";
+var canvas=$("game"), ctx=canvas.getContext("2d");
+var keys={}, mouse={x:700,y:270,down:false}, joy={x:0,y:0,active:false}, touchFire=false;
+var raf=null,lastTs=0,shake=0,rain=[],view={scale:1,ox:0,oy:0};
+function fitCanvas(){var r=canvas.getBoundingClientRect();if(r.width<10)return;canvas.width=Math.round(r.width);canvas.height=Math.round(r.height);if(canvas.width/canvas.height<1.25){view.scale=canvas.height/560;view.portrait=true}else{view.scale=Math.min(canvas.width/960,canvas.height/540);view.portrait=false}view.ox=(canvas.width-960*view.scale)/2;view.oy=(canvas.height-540*view.scale)/2}
+window.addEventListener("resize",fitCanvas);
+for(var i=0;i<90;i++)rain.push({x:Math.random()*960,y:Math.random()*540,s:rand(280,520)});
+
+function newRun(){
+ var c=CLASSES.filter(function(x){return x.id===selectedClass})[0];
+ G={cls:c,diff:DIFFS[selectedDiff],district:0,wave:0,phase:"title",paused:false,
+  hp:c.hp,maxHp:c.hp,energy:c.energy,maxEnergy:c.energy,enRegen:16,
+  level:1,xp:0,xpNext:80,scrip:60,humanity:50,kills:0,score:0,stims:2,stimHeal:0.42,
+  dmgMul:c.dmg,crit:c.crit,armor:c.armor,speedMul:1,dashCd:c.dashCd,bombMul:(c.id==="voltborn"?1.6:1),
+  vamp:0,magnet:95,reloadMul:1,magMul:1,weapon:c.weapon,unlocked:c.unlock.slice(),
+  mags:WEAPONS.map(function(w){return w.mag}),reloading:0,fireCd:0,dashT:0,dashReady:0,iframe:0,slowT:0,
+  player:{x:150,y:270,r:16,angle:0,vx:0,vy:0},enemies:[],bullets:[],ebullets:[],particles:[],pickups:[],floaters:[],obstacles:[],
+  log:[],augments:[],choicesMade:[],startTime:Date.now(),boss:null,interChoiceDone:false,interAugmentDone:false,dead:false};
+}
+function refillMags(){if(!G)return;G.mags=WEAPONS.map(function(w){return Math.round(w.mag*G.magMul)})}
+function heal(n){G.hp=clamp(G.hp+n,0,G.maxHp)}
+function logMsg(t,cls){G.log.push(t);var el=document.createElement("div");if(cls)el.className=cls;el.textContent=t;var list=$("logList");list.prepend(el);while(list.children.length>30)list.removeChild(list.lastChild)}
+function show(id){["screen-title","screen-game","screen-inter","screen-ending"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+
+/* ================= AUDIO ================= */
+var AC=null,soundOn=false;
+function beep(freq,dur,type,vol){if(!soundOn||!AC)return;try{var o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=freq;g.gain.setValueAtTime(vol||0.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+(dur||0.08));o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(dur||0.08))}catch(e){}}
+$("btnSound").addEventListener("click",function(){soundOn=!soundOn;if(soundOn&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();this.textContent="Sound: "+(soundOn?"On":"Off");this.setAttribute("aria-pressed",soundOn);beep(880,0.09,"square",0.05)});
+
+/* ================= TITLE ================= */
+function renderTitle(){
+ $("districtGrid").innerHTML=DISTRICTS.map(function(d,i){
+  return '<article class="district" style="--c:'+d.color+'"><div class="no">DISTRICT 0'+(i+1)+' · '+d.film.toUpperCase()+'</div><h3>'+d.name+'</h3><p>'+d.brief+'</p><div class="threat">⚠ '+d.threat+'</div></article>'}).join("");
+ $("classGrid").innerHTML=CLASSES.map(function(c){
+  return '<button type="button" class="class-card" data-class="'+c.id+'" aria-pressed="'+(c.id===selectedClass)+'" style="--c:'+c.color+'"><div class="sigil">'+c.sigil+'</div><h3>'+c.name+'</h3><div class="role">'+c.role+'</div><p>'+c.desc+'</p><ul>'+c.stats.map(function(s){return '<li>'+s[0]+'<b>'+s[1]+'</b></li>'}).join("")+'</ul></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-class]"),function(b){b.addEventListener("click",function(){selectedClass=b.getAttribute("data-class");renderTitle()})});
+}
+Array.prototype.forEach.call(document.querySelectorAll("#diffGroup button"),function(b){b.addEventListener("click",function(){selectedDiff=b.getAttribute("data-diff");Array.prototype.forEach.call(document.querySelectorAll("#diffGroup button"),function(x){x.setAttribute("aria-pressed",x===b)})})});
+renderTitle();
+$("btnStart").addEventListener("click",function(){newRun();show("screen-game");$("logList").innerHTML="";logMsg("Contract accepted. Mira: \"Eight districts, Drifter. Try to come back as yourself.\"","gold");startDistrict(0)});
+$("btnAgain").addEventListener("click",function(){show("screen-title")});
+$("btnAbandon").addEventListener("click",function(){stopLoop();show("screen-title")});
+$("btnPause").addEventListener("click",function(){togglePause()});
+function togglePause(){if(!G||G.phase!=="combat")return;G.paused=!G.paused;$("btnPause").textContent=G.paused?"Resume":"Pause";if(G.paused)showOverlay('<h2>Paused</h2><p>The rain waits for no one. Except you, apparently.</p><div class="draft"><button class="augment" id="ovResume" type="button"><div class="ic">▶</div><h3>Resume</h3><p>Back into the fire.</p></button><button class="augment" id="ovRestart" type="button"><div class="ic">↻</div><h3>Restart District</h3><p>Full integrity, same wave structure.</p></button><button class="augment" id="ovQuit" type="button"><div class="ic">✕</div><h3>Abandon Run</h3><p>The city keeps your deposit.</p></button></div>',function(){$("ovResume").onclick=function(){hideOverlay();togglePause()};$("ovRestart").onclick=function(){hideOverlay();G.paused=false;$("btnPause").textContent="Pause";G.hp=G.maxHp;startDistrict(G.district)};$("ovQuit").onclick=function(){hideOverlay();stopLoop();show("screen-title")}});
+ else hideOverlay()}
+function showOverlay(html,bind){$("overlayBox").innerHTML=html;$("overlay").classList.remove("hidden");if(bind)bind()}
+function hideOverlay(){$("overlay").classList.add("hidden")}
+
+/* ================= DISTRICT FLOW ================= */
+function obstaclesFor(d){
+ var base=[{x:300,y:110,w:90,h:34},{x:570,y:110,w:90,h:34},{x:300,y:396,w:90,h:34},{x:570,y:396,w:90,h:34},{x:445,y:238,w:70,h:64}];
+ if(d%2===1)base=[{x:210,y:220,w:34,h:110},{x:716,y:220,w:34,h:110},{x:400,y:90,w:160,h:30},{x:400,y:420,w:160,h:30},{x:452,y:242,w:56,h:56}];
+ if(d===7)base=[{x:180,y:120,w:110,h:32},{x:670,y:120,w:110,h:32},{x:180,y:388,w:110,h:32},{x:670,y:388,w:110,h:32}];
+ return base;
+}
+function startDistrict(idx){
+ G.district=idx;G.wave=0;G.phase="combat";G.paused=false;G.dead=false;
+ G.player.x=130;G.player.y=270;G.enemies=[];G.bullets=[];G.ebullets=[];G.pickups=[];G.boss=null;
+ G.obstacles=obstaclesFor(idx);refillMags();G.reloading=0;
+ if(idx===2&&G.unlocked.indexOf(2)<0){G.unlocked.push(2);logMsg("New weapon unlocked: VOLT SMG (press 3)","gold")}
+ if(idx===4&&G.unlocked.indexOf(3)<0){G.unlocked.push(3);logMsg("New weapon unlocked: RAIL RIFLE (press 4)","gold")}
+ var d=DISTRICTS[idx];
+ $("hudDistrict").textContent="District "+(idx+1)+"/8 — "+d.name+" · "+G.cls.name+" · "+G.diff.label;
+ banner("District 0"+(idx+1)+" · "+d.film,d.name,d.brief);
+ logMsg("Entered "+d.name+". "+d.threat,"bad");
+ spawnWave();renderWeapons();updateHUD();startLoop();
+}
+var bannerTimer=null;
+function banner(k,t,p){$("bannerK").textContent=k;$("bannerT").textContent=t;$("bannerP").textContent=p;$("banner").classList.remove("hidden");clearTimeout(bannerTimer);bannerTimer=setTimeout(function(){$("banner").classList.add("hidden")},2600)}
+function spawnWave(){
+ var d=DISTRICTS[G.district],comp=d.waves[G.wave];
+ comp.forEach(function(type,i){
+  var t=ENEMY_TYPES[type],hp=Math.round(t.hp*G.diff.ehp*(1+G.district*0.07));
+  var e={type:type,x:rand(620,900),y:70+i*(400/Math.max(1,comp.length-1||1))+rand(-24,24),r:t.r,hp:hp,maxHp:hp,
+   speed:t.speed*rand(0.9,1.1),dmg:t.dmg*G.diff.edmg,shootT:rand(0.7,1.6),burstLeft:0,burstT:0,teleT:rand(1.6,2.6),flash:0,phase:rand(0,6.28),chargeT:rand(3,5),charging:0};
+  e.y=clamp(e.y,50,490);
+  if(t.boss){e.x=760;e.y=270;G.boss=e;banner("⚠ Boss signature",t.label,"Break it before it breaks you.");beep(90,0.5,"sawtooth",0.09)}
+  G.enemies.push(e);
+ });
+ logMsg("Wave "+(G.wave+1)+" — "+comp.length+" hostiles inbound.");
+ updateHUD();
+}
+function districtCleared(){
+ G.phase="inter";stopLoop();
+ var bonus=Math.round((70+G.district*25)*G.diff.reward);G.scrip+=bonus;G.score+=500;
+ logMsg(DISTRICTS[G.district].name+" cleared. Contract bonus +"+bonus+" scrip.","good");
+ beep(660,0.14,"square",0.06);setTimeout(function(){beep(990,0.18,"square",0.06)},130);
+ if(G.district>=7){ending();return}
+ renderIntermission(bonus);show("screen-inter");
+}
+function renderIntermission(bonus){
+ var d=DISTRICTS[G.district],next=DISTRICTS[G.district+1];
+ G.interChoiceDone=false;G.interAugmentDone=false;
+ $("interImg").src=next.img;$("interImg").alt=next.name+" — next district";
+ $("interKicker").textContent=d.name+" cleared · +"+bonus+" scrip · Next: District 0"+(G.district+2);
+ $("interTitle").textContent="Aftermath: "+d.name;
+ $("interStory").innerHTML=d.after;
+ $("choiceGrid").innerHTML=d.choices.map(function(c,i){return '<button type="button" class="choice" data-choice="'+i+'" aria-pressed="false"><b>'+c.t+'</b><p>'+c.d+'</p><div class="fx">'+c.fx+'</div></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"),function(b){b.addEventListener("click",function(){
+  if(G.interChoiceDone)return;G.interChoiceDone=true;
+  var c=d.choices[+b.getAttribute("data-choice")];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"),function(x){x.setAttribute("aria-pressed",x===b);x.disabled=true});
+  G.humanity=clamp(G.humanity+c.hum,0,100);
+  if(c.scrip)G.scrip+=c.scrip; if(c.heal)heal(G.maxHp*c.heal); if(c.dmg)G.dmgMul+=c.dmg;
+  if(c.energy){G.maxEnergy+=c.energy;G.energy=G.maxEnergy} if(c.xp)gainXP(c.xp,true);
+  G.choicesMade.push(d.name+": "+c.t+" (Humanity "+(c.hum>0?"+":"")+c.hum+")");
+  logMsg(c.t+" — Humanity now "+G.humanity+".",c.hum>=0?"good":"bad");renderShop();updateInterStats();
+ })});
+ var draft=shuffle(AUGMENTS).slice(0,3);
+ $("augmentGrid").innerHTML=draft.map(function(a,i){return '<button type="button" class="augment" data-aug="'+a.id+'" aria-pressed="false"><div class="ic">'+a.ic+'</div><h3>'+a.name+'</h3><p>'+a.desc+'</p></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-aug]"),function(b){b.addEventListener("click",function(){
+  if(G.interAugmentDone)return;G.interAugmentDone=true;
+  var a=AUGMENTS.filter(function(x){return x.id===b.getAttribute("data-aug")})[0];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-aug]"),function(x){x.setAttribute("aria-pressed",x===b);x.disabled=true});
+  a.apply();G.augments.push(a.name);logMsg("Augment installed: "+a.name,"gold");renderShop();updateInterStats();
+ })});
+ $("btnNext").textContent="Push Deeper — "+next.name+" →";
+ renderShop();updateInterStats();
+}
+var SHOP=[
+ {id:"heal",name:"Trauma Patch",desc:"Restore 55% Integrity now.",price:45,can:function(){return G.hp<G.maxHp},buy:function(){heal(G.maxHp*0.55)}},
+ {id:"stim",name:"Combat Stim",desc:"+1 stim (press F in combat).",price:35,can:function(){return true},buy:function(){G.stims++}},
+ {id:"plate",name:"Plating Upgrade",desc:"+18 max Integrity, heal 18.",price:95,can:function(){return true},buy:function(){G.maxHp+=18;heal(18)}},
+ {id:"dmg",name:"Weapon Tuning",desc:"+8% damage, permanent.",price:110,can:function(){return true},buy:function(){G.dmgMul+=0.08}},
+ {id:"armor",name:"Ceramic Weave",desc:"Take 8% less damage.",price:100,can:function(){return true},buy:function(){G.armor*=0.92}},
+ {id:"energy",name:"Cell Expansion",desc:"+20 max Energy, refill.",price:80,can:function(){return true},buy:function(){G.maxEnergy+=20;G.energy=G.maxEnergy}}
+];
+function renderShop(){
+ $("shopScrip").textContent=G.scrip;
+ $("shopGrid").innerHTML=SHOP.map(function(s,i){var dis=G.scrip<s.price||!s.can();return '<button type="button" class="shop-item" data-shop="'+i+'" '+(dis?"disabled":"")+'><b>'+s.name+'</b><p>'+s.desc+'</p><span class="price">'+s.price+' SCRIP</span></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-shop]"),function(b){b.addEventListener("click",function(){var s=SHOP[+b.getAttribute("data-shop")];if(G.scrip<s.price)return;G.scrip-=s.price;s.buy();logMsg("Black market: "+s.name+" purchased.","gold");beep(1200,0.07,"square",0.04);renderShop();updateInterStats()})});
+}
+function updateInterStats(){$("interStats").textContent="HP "+Math.ceil(G.hp)+"/"+G.maxHp+" · LV "+G.level+" · HUMANITY "+G.humanity+" · SCRIP "+G.scrip+" · STIMS "+G.stims}
+$("btnNext").addEventListener("click",function(){
+ if(!G.interChoiceDone){$("choiceGrid").scrollIntoView({behavior:"smooth",block:"center"});return}
+ show("screen-game");startDistrict(G.district+1);
+});
+
+/* ================= HUD ================= */
+function updateHUD(){
+ if(!G)return;
+ $("hpText").textContent=Math.ceil(G.hp)+"/"+G.maxHp;
+ $("hpFill").style.width=clamp(G.hp/G.maxHp*100,0,100)+"%";
+ $("enText").textContent=Math.floor(G.energy)+"/"+G.maxEnergy;
+ $("enFill").style.width=clamp(G.energy/G.maxEnergy*100,0,100)+"%";
+ $("lvlText").textContent="Level "+G.level;
+ $("xpText").textContent=G.xp+"/"+G.xpNext+" XP";
+ $("xpFill").style.width=clamp(G.xp/G.xpNext*100,0,100)+"%";
+ $("scripText").textContent=G.scrip;
+ $("waveText").textContent=(G.wave+1)+"/"+DISTRICTS[G.district].waves.length;
+ $("enemyText").textContent=G.enemies.length;
+ var w=WEAPONS[G.weapon];
+ $("abilityList").innerHTML=
+  "<div><span>Weapon</span><b>"+w.name+" · "+G.mags[G.weapon]+"/"+Math.round(w.mag*G.magMul)+(G.reloading>0?" · RELOADING":"")+"</b></div>"+
+  "<div><span>Dash [Shift]</span><b>"+(performance.now()>=G.dashReady?"READY":"…")+"</b></div>"+
+  "<div><span>Volt Grenade [E]</span><b>35 energy</b></div>"+
+  "<div><span>Stims [F]</span><b>"+G.stims+" × heal "+Math.round(G.stimHeal*100)+"%</b></div>"+
+  "<div><span>Humanity</span><b>"+G.humanity+" / 100</b></div>"+
+  "<div><span>Damage / Crit</span><b>×"+G.dmgMul.toFixed(2)+" / "+Math.round(G.crit*100)+"%</b></div>";
+ if(G.boss&&G.boss.hp>0){$("bossBar").classList.remove("hidden");$("bossName").textContent=ENEMY_TYPES[G.boss.type].label;$("bossHpText").textContent=Math.ceil(G.boss.hp)+"/"+G.boss.maxHp;$("bossFill").style.width=clamp(G.boss.hp/G.boss.maxHp*100,0,100)+"%"}
+ else $("bossBar").classList.add("hidden");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-weapon]"),function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-weapon")===G.weapon)});
+}
+function renderWeapons(){
+ $("weaponGrid").innerHTML=WEAPONS.map(function(w,i){
+  var locked=G.unlocked.indexOf(i)<0;
+  return '<button type="button" class="weapon" data-weapon="'+i+'" aria-pressed="'+(G.weapon===i)+'" '+(locked?"disabled":"")+'><b>'+(i+1)+" · "+w.name+'</b><span>'+(locked?"LOCKED — clear District "+(i===2?3:5):w.desc+" DMG "+w.dmg+(w.pellets>1?"×"+w.pellets:""))+'</span></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-weapon]"),function(b){b.addEventListener("click",function(){switchWeapon(+b.getAttribute("data-weapon"))})});
+}
+function switchWeapon(i){if(!G||G.unlocked.indexOf(i)<0||G.weapon===i)return;G.weapon=i;G.reloading=0;beep(520,0.05,"square",0.04);updateHUD()}
+
+/* ================= COMBAT ================= */
+function gainXP(n,silent){
+ G.xp+=n;
+ while(G.xp>=G.xpNext){G.xp-=G.xpNext;G.level++;G.xpNext=Math.round(G.xpNext*1.45+30);heal(G.maxHp*0.25);
+  logMsg("LEVEL "+G.level+" — systems overclocked. Integrity +25%.","gold");beep(880,0.16,"square",0.07);
+  if(G.phase==="combat"&&!silent)levelUpDraft();
+ }
+ updateHUD();
+}
+function levelUpDraft(){
+ G.paused=true;
+ var draft=shuffle(AUGMENTS).slice(0,3);
+ showOverlay('<div class="mono" style="color:var(--amber);letter-spacing:.2em;font-size:.76rem">LEVEL '+G.level+' REACHED</div><h2>Install an augment</h2><p>Combat frozen. NULL is watching you choose what to become.</p><div class="draft">'+draft.map(function(a){return '<button type="button" class="augment" data-lvl="'+a.id+'"><div class="ic">'+a.ic+'</div><h3>'+a.name+'</h3><p>'+a.desc+'</p></button>'}).join("")+'</div>',function(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lvl]"),function(b){b.addEventListener("click",function(){
+   var a=AUGMENTS.filter(function(x){return x.id===b.getAttribute("data-lvl")})[0];a.apply();G.augments.push(a.name);
+   logMsg("Augment installed: "+a.name,"gold");hideOverlay();G.paused=false;updateHUD();
+  })});
+ });
+}
+function explode(x,y,r,dmg,color){
+ shake=Math.max(shake,7);beep(70,0.32,"sawtooth",0.10);
+ for(var i=0;i<34;i++){var a=rand(0,6.28),s=rand(50,340);G.particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(0.25,0.7),max:0.7,color:pick([color,"#ffb000","#ffffff"]),r:rand(1.5,4)})}
+ G.particles.push({ring:true,x:x,y:y,r:8,maxR:r,life:0.32,max:0.32,color:color});
+ G.enemies.slice().forEach(function(e){var d=Math.hypot(e.x-x,e.y-y);if(d<r+e.r)damageEnemy(e,dmg*(1-d/(r*1.6)),Math.atan2(e.y-y,e.x-x),220)});
+}
+function damageEnemy(e,dmg,angle,knock){
+ if(e.hp<=0)return;
+ var crit=Math.random()<G.crit;if(crit)dmg*=2;
+ e.hp-=dmg;e.flash=0.09;
+ if(knock&&!ENEMY_TYPES[e.type].boss){e.x+=Math.cos(angle)*knock*0.016;e.y+=Math.sin(angle)*knock*0.016}
+ G.floaters.push({x:e.x+rand(-8,8),y:e.y-e.r-6,txt:Math.round(dmg)+(crit?" CRIT":""),color:crit?"#ffb000":"#fff",life:0.75});
+ for(var i=0;i<4;i++)G.particles.push({x:e.x,y:e.y,vx:rand(-130,130),vy:rand(-130,130),life:rand(0.15,0.4),max:0.4,color:ENEMY_TYPES[e.type].color,r:rand(1,3)});
+ beep(crit?1500:950,0.04,"square",0.025);
+ if(e.hp<=0)killEnemy(e);
+ updateHUD();
+}
+function killEnemy(e){
+ var t=ENEMY_TYPES[e.type];G.kills++;G.score+=t.score;
+ var scrip=Math.round(t.scrip*G.diff.reward*rand(0.8,1.3));G.scrip+=scrip;
+ if(G.vamp)heal(G.vamp);
+ for(var i=0;i<(t.boss?70:20);i++){var a=rand(0,6.28),s=rand(40,t.boss?420:260);G.particles.push({x:e.x,y:e.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(0.3,0.9),max:0.9,color:pick([t.color,"#ffb000","#e8e6df"]),r:rand(1.5,4.5)})}
+ if(t.boss){shake=14;explode(e.x,e.y,90,0,t.color);logMsg(t.label+" destroyed. +"+scrip+" scrip.","good");if(G.boss===e)G.boss=null}
+ var roll=Math.random();
+ if(roll<0.16)G.pickups.push({x:e.x,y:e.y,kind:"hp",r:11,t:0});
+ else if(roll<0.30)G.pickups.push({x:e.x,y:e.y,kind:"en",r:11,t:0});
+ else if(roll<0.36)G.pickups.push({x:e.x,y:e.y,kind:"stim",r:11,t:0});
+ G.enemies=G.enemies.filter(function(x){return x!==e});
+ gainXP(t.xp);
+ if(G.enemies.length===0&&G.phase==="combat"&&!G.dead){
+  if(G.wave<DISTRICTS[G.district].waves.length-1){G.wave++;banner("Wave "+(G.wave+1),DISTRICTS[G.district].name,"More hostiles inbound. Reload. Breathe.");setTimeout(function(){if(G&&G.phase==="combat")spawnWave()},900)}
+  else setTimeout(function(){if(G&&G.phase==="combat")districtCleared()},700);
+ }
+ updateHUD();
+}
+function damagePlayer(dmg,slow){
+ if(G.iframe>0||G.dead||G.paused)return;
+ dmg*=G.armor;G.hp-=dmg;shake=Math.max(shake,5);beep(160,0.14,"sawtooth",0.07);
+ for(var i=0;i<8;i++)G.particles.push({x:G.player.x,y:G.player.y,vx:rand(-160,160),vy:rand(-160,160),life:0.4,max:0.4,color:"#ff2a6d",r:rand(1.5,3.5)});
+ if(slow)G.slowT=1.4;
+ if(G.hp<=0){G.hp=0;playerDown()}
+ updateHUD();
+}
+function playerDown(){
+ G.dead=true;G.phase="dead";stopLoop();shake=16;
+ showOverlay('<div class="mono" style="color:var(--red);letter-spacing:.2em;font-size:.76rem">SIGNAL LOST · '+DISTRICTS[G.district].name.toUpperCase()+'</div><h2>You flatline in the rain</h2><p>Mira drags your body to a ripperdoc who owes her money. You wake up poorer, angrier, and — against all medical advice — ready to retry this district.</p><p class="mono" style="color:var(--amber)">REVIVAL FEE: 25% OF SCRIP · KILLS '+G.kills+' · LEVEL '+G.level+'</p><div class="draft"><button class="augment" id="ovRetry" type="button"><div class="ic">↻</div><h3>Retry District</h3><p>Full integrity. Same contract.</p></button><button class="augment" id="ovEnd" type="button"><div class="ic">✕</div><h3>Let It End</h3><p>Take the death ending.</p></button><button class="augment" id="ovTitle" type="button"><div class="ic">⌂</div><h3>Title Screen</h3><p>Walk away from Vesper.</p></button></div>',function(){
+  $("ovRetry").onclick=function(){G.scrip=Math.floor(G.scrip*0.75);G.hp=G.maxHp;G.energy=G.maxEnergy;hideOverlay();show("screen-game");startDistrict(G.district);logMsg("Ripperdoc revival. Fee paid. District retry.","bad")};
+  $("ovEnd").onclick=function(){hideOverlay();ending(true)};
+  $("ovTitle").onclick=function(){hideOverlay();show("screen-title")};
+ });
+}
+function shoot(){
+ var w=WEAPONS[G.weapon];
+ if(G.reloading>0||G.fireCd>0)return;
+ if(G.mags[G.weapon]<=0){startReload();return}
+ G.mags[G.weapon]--;G.fireCd=w.rate;
+ for(var i=0;i<w.pellets;i++){
+  var a=G.player.angle+rand(-w.spread,w.spread);
+  G.bullets.push({x:G.player.x+Math.cos(G.player.angle)*24,y:G.player.y+Math.sin(G.player.angle)*24,vx:Math.cos(a)*w.speed,vy:Math.sin(a)*w.speed,dmg:w.dmg*G.dmgMul,r:w.pierce?4:3,color:w.color,pierce:!!w.pierce,life:1.1,hit:[]});
+ }
+ shake=Math.max(shake,w.pellets>1?3.5:1.2);
+ beep(w.pellets>1?220:(w.pierce?180:720),0.06,w.pierce?"sawtooth":"square",0.04);
+ if(G.mags[G.weapon]<=0)startReload();
+ updateHUD();
+}
+function startReload(){var w=WEAPONS[G.weapon];if(G.reloading>0||G.mags[G.weapon]>=Math.round(w.mag*G.magMul))return;G.reloading=w.reload*G.reloadMul;beep(340,0.07,"square",0.04)}
+function dash(){
+ var now=performance.now();if(now<G.dashReady||G.energy<14)return;
+ G.energy-=14;G.dashReady=now+G.dashCd*1000;G.dashT=0.17;G.iframe=Math.max(G.iframe,0.28);
+ beep(980,0.1,"sine",0.06);
+ for(var i=0;i<12;i++)G.particles.push({x:G.player.x,y:G.player.y,vx:rand(-70,70),vy:rand(-70,70),life:0.35,max:0.35,color:"#05d9e8",r:2.5});
+ updateHUD();
+}
+function grenade(){
+ if(G.energy<35){logMsg("Not enough energy for a volt grenade (35).","bad");return}
+ G.energy-=35;
+ var tx=G.player.x+Math.cos(G.player.angle)*190,ty=G.player.y+Math.sin(G.player.angle)*190;
+ var near=nearestEnemy();if(touchFire&&near){tx=near.x;ty=near.y}
+ tx=clamp(tx,30,930);ty=clamp(ty,30,510);
+ explode(tx,ty,105*G.bombMul,72*G.bombMul*G.dmgMul,"#ffe14d");
+ updateHUD();
+}
+function useStim(){
+ if(G.stims<=0){logMsg("No stims left. The black market sells them between districts.","bad");return}
+ if(G.hp>=G.maxHp){logMsg("Integrity already full.");return}
+ G.stims--;heal(G.maxHp*G.stimHeal);beep(620,0.14,"sine",0.06);
+ logMsg("Stim injected. Integrity restored.","good");updateHUD();
+}
+function nearestEnemy(){var best=null,bd=1e12;G.enemies.forEach(function(e){var d=dist2(G.player,e);if(d<bd){bd=d;best=e}});return best}
+function collideObstacles(o){
+ G.obstacles.forEach(function(b){
+  var cx=clamp(o.x,b.x,b.x+b.w),cy=clamp(o.y,b.y,b.y+b.h),dx=o.x-cx,dy=o.y-cy,d=Math.hypot(dx,dy);
+  if(d<o.r&&d>0){o.x=cx+dx/d*o.r;o.y=cy+dy/d*o.r}
+  else if(d===0){o.y=b.y-o.r}
+ });
+ o.x=clamp(o.x,o.r+8,960-o.r-8);o.y=clamp(o.y,o.r+8,540-o.r-8);
+}
+function pointInObstacle(x,y){return G.obstacles.some(function(b){return x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h})}
+
+/* ================= LOOP ================= */
+function startLoop(){fitCanvas();if(raf)cancelAnimationFrame(raf);lastTs=performance.now();raf=requestAnimationFrame(loop)}
+function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=null}
+function loop(ts){
+ if(!G||G.phase!=="combat")return;
+ var dt=Math.min(0.033,(ts-lastTs)/1000||0.016);lastTs=ts;
+ if(!G.paused)update(dt);
+ draw();
+ raf=requestAnimationFrame(loop);
+}
+function update(dt){
+ var p=G.player;
+ G.fireCd-=dt;G.iframe-=dt;G.slowT-=dt;
+ if(G.reloading>0){G.reloading-=dt;if(G.reloading<=0){G.mags[G.weapon]=Math.round(WEAPONS[G.weapon].mag*G.magMul);beep(840,0.06,"square",0.04);updateHUD()}}
+ G.energy=clamp(G.energy+G.enRegen*dt,0,G.maxEnergy);
+ var mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+ var my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ if(joy.active&&(Math.abs(joy.x)>0.12||Math.abs(joy.y)>0.12)){mx=joy.x;my=joy.y}
+ var ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
+ var speed=G.cls.speed*G.speedMul*(G.slowT>0?0.55:1)*(G.dashT>0?3.1:1);
+ if(G.dashT>0){G.dashT-=dt;if(ml<0.1){mx=Math.cos(p.angle);my=Math.sin(p.angle)}G.particles.push({x:p.x,y:p.y,vx:0,vy:0,life:0.28,max:0.28,color:"#05d9e8",r:13,ghost:true})}
+ p.x+=mx*speed*dt;p.y+=my*speed*dt;collideObstacles(p);
+ if(touchFire){var n=nearestEnemy();if(n)p.angle=Math.atan2(n.y-p.y,n.x-p.x);else if(ml>0.1)p.angle=Math.atan2(my,mx)}
+ else p.angle=Math.atan2(mouse.y-p.y,mouse.x-p.x);
+ if((mouse.down||touchFire)&&G.enemies.length)shoot();
+ else if(mouse.down)shoot();
+ /* enemies */
+ G.enemies.slice().forEach(function(e){
+  var t=ENEMY_TYPES[e.type];e.flash-=dt;e.phase+=dt*3;
+  var dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+  var want=t.melee?e.r+p.r+2:(t.range?t.range*0.72:200);
+  var mvx=0,mvy=0;
+  if(d>want){mvx=ux;mvy=uy}else if(!t.melee&&d<want-70){mvx=-ux*0.7;mvy=-uy*0.7}
+  if(e.type==="drone"||e.type==="mirage"){mvx+=-uy*Math.sin(e.phase)*0.55;mvy+=ux*Math.sin(e.phase)*0.55}
+  if(t.boss){
+   e.chargeT-=dt;
+   if(e.charging>0){e.charging-=dt;mvx=ux*3.4;mvy=uy*3.4;if(d<e.r+p.r+6)damagePlayer(e.dmg*1.3)}
+   else if(e.chargeT<=0&&d>180){e.charging=0.55;e.chargeT=rand(3.2,4.6);banner("⚠ Incoming charge",t.label,"Dash — Shift / Space");beep(110,0.3,"sawtooth",0.08)}
+   if(e.hp<e.maxHp*0.45&&Math.random()<dt*0.35){var adds=["drone","synth"];adds.forEach(function(ty){var tt=ENEMY_TYPES[ty];G.enemies.push({type:ty,x:e.x+rand(-70,70),y:e.y+rand(-70,70),r:tt.r,hp:tt.hp*G.diff.ehp,maxHp:tt.hp*G.diff.ehp,speed:tt.speed,dmg:tt.dmg*G.diff.edmg,shootT:1,burstLeft:0,burstT:0,teleT:2,flash:0,phase:0,chargeT:4,charging:0})});logMsg(t.label+" calls reinforcements!","bad");updateHUD()}
+  }
+  var ml2=Math.hypot(mvx,mvy);if(ml2>0){e.x+=mvx/ml2*e.speed*dt*(e.charging>0?2.2:1);e.y+=mvy/ml2*e.speed*dt*(e.charging>0?2.2:1)}
+  collideObstacles(e);
+  if(t.teleport){e.teleT-=dt;if(e.teleT<=0){e.teleT=rand(2.2,3.4);for(var i=0;i<14;i++)G.particles.push({x:e.x,y:e.y,vx:rand(-120,120),vy:rand(-120,120),life:0.35,max:0.35,color:"#b388ff",r:2.5});var a=rand(0,6.28);e.x=clamp(p.x+Math.cos(a)*rand(190,280),50,910);e.y=clamp(p.y+Math.sin(a)*rand(150,240),50,490);beep(1400,0.08,"sine",0.035)}}
+  if(t.melee&&d<e.r+p.r+8){e.shootT-=dt;if(e.shootT<=0){e.shootT=0.85;damagePlayer(e.dmg)}}
+  if(t.shoot&&d<t.range){
+   if(e.burstLeft>0){e.burstT-=dt;if(e.burstT<=0){e.burstT=0.13;e.burstLeft--;enemyShoot(e,ux,uy)}}
+   else{e.shootT-=dt;if(e.shootT<=0){e.shootT=t.shoot*rand(0.85,1.2);
+    if(t.spreadShot){for(var s=0;s<t.spreadShot;s++){var sa=Math.atan2(uy,ux)+(s-(t.spreadShot-1)/2)*0.17;G.ebullets.push({x:e.x,y:e.y,vx:Math.cos(sa)*330,vy:Math.sin(sa)*330,dmg:e.dmg*0.72,r:4,color:t.color,slow:!!t.slow,life:2.4})}beep(300,0.09,"sawtooth",0.035)}
+    else if(t.burst){e.burstLeft=t.burst;e.burstT=0}
+    else enemyShoot(e,ux,uy);
+   }}
+  }
+ });
+ /* separation */
+ for(var i=0;i<G.enemies.length;i++)for(var j=i+1;j<G.enemies.length;j++){var a=G.enemies[i],b=G.enemies[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r+4;if(d>0&&d<min){var push=(min-d)/2;a.x-=dx/d*push;a.y-=dy/d*push;b.x+=dx/d*push;b.y+=dy/d*push}}
+ /* bullets */
+ G.bullets=G.bullets.filter(function(bl){
+  bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;bl.life-=dt;
+  if(bl.life<=0||bl.x<0||bl.x>960||bl.y<0||bl.y>540)return false;
+  if(pointInObstacle(bl.x,bl.y)&&!bl.pierce){for(var i=0;i<4;i++)G.particles.push({x:bl.x,y:bl.y,vx:rand(-90,90),vy:rand(-90,90),life:0.25,max:0.25,color:"#ffb000",r:2});return false}
+  for(var k=0;k<G.enemies.length;k++){var e=G.enemies[k];if(bl.hit.indexOf(e)>=0)continue;
+   if(Math.hypot(e.x-bl.x,e.y-bl.y)<e.r+bl.r){bl.hit.push(e);damageEnemy(e,bl.dmg,Math.atan2(bl.vy,bl.vx),150);if(!bl.pierce)return false}}
+  return true;
+ });
+ G.ebullets=G.ebullets.filter(function(bl){
+  bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;bl.life-=dt;
+  if(bl.life<=0||bl.x<0||bl.x>960||bl.y<0||bl.y>540)return false;
+  if(pointInObstacle(bl.x,bl.y))return false;
+  if(Math.hypot(p.x-bl.x,p.y-bl.y)<p.r+bl.r){damagePlayer(bl.dmg,bl.slow);return false}
+  return true;
+ });
+ /* pickups */
+ G.pickups=G.pickups.filter(function(pk){
+  pk.t+=dt;var d=Math.hypot(p.x-pk.x,p.y-pk.y);
+  if(d<G.magnet){pk.x+=(p.x-pk.x)/d*260*dt;pk.y+=(p.y-pk.y)/d*260*dt}
+  if(d<p.r+pk.r+4){
+   if(pk.kind==="hp"){heal(26);G.floaters.push({x:p.x,y:p.y-26,txt:"+26 HP",color:"#37e08b",life:0.9})}
+   if(pk.kind==="en"){G.energy=clamp(G.energy+38,0,G.maxEnergy);G.floaters.push({x:p.x,y:p.y-26,txt:"+38 ENERGY",color:"#05d9e8",life:0.9})}
+   if(pk.kind==="stim"){G.stims++;G.floaters.push({x:p.x,y:p.y-26,txt:"+1 STIM",color:"#ffb000",life:0.9})}
+   beep(1040,0.08,"sine",0.05);updateHUD();return false;
+  }
+  return pk.t<14;
+ });
+ G.particles=G.particles.filter(function(pt){pt.life-=dt;if(pt.ring)pt.r+=(pt.maxR-pt.r)*dt*9;else{pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vx*=0.92;pt.vy*=0.92}return pt.life>0});
+ G.floaters=G.floaters.filter(function(f){f.y-=42*dt;f.life-=dt;return f.life>0});
+ rain.forEach(function(r){r.y+=r.s*dt;r.x-=r.s*0.22*dt;if(r.y>545){r.y=-8;r.x=rand(0,1060)}});
+ shake=Math.max(0,shake-dt*26);
+ if(Math.random()<dt*4)updateHUD();
+}
+function enemyShoot(e,ux,uy){
+ var a=Math.atan2(uy,ux)+rand(-0.07,0.07),t=ENEMY_TYPES[e.type];
+ G.ebullets.push({x:e.x+ux*e.r,y:e.y+uy*e.r,vx:Math.cos(a)*360,vy:Math.sin(a)*360,dmg:e.dmg,r:4,color:t.color,slow:!!t.slow,life:2.4});
+ beep(420,0.05,"square",0.018);
+}
+/* ================= DRAW ================= */
+function draw(){
+ var d=DISTRICTS[G.district],p=G.player;
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#050607";ctx.fillRect(0,0,canvas.width,canvas.height);
+ if(view.portrait){var vw=canvas.width/view.scale,vh=canvas.height/view.scale;var camX=clamp(p.x-vw/2,0,Math.max(0,960-vw)),camY=clamp(p.y-vh/2,0,Math.max(0,540-vh));view.ox=-camX*view.scale;view.oy=-camY*view.scale;view.camX=camX;view.camY=camY;view.vw=vw;view.vh=vh}
+ ctx.setTransform(view.scale,0,0,view.scale,view.ox,view.oy);
+ ctx.save();
+ if(shake>0)ctx.translate(rand(-shake,shake),rand(-shake,shake));
+ ctx.fillStyle="#08090c";ctx.fillRect(-20,-20,1000,580);
+ var grad=ctx.createRadialGradient(480,270,80,480,270,620);
+ grad.addColorStop(0,"rgba(255,255,255,0.055)");grad.addColorStop(1,"rgba(0,0,0,0.55)");
+ ctx.fillStyle=grad;ctx.fillRect(0,0,960,540);
+ ctx.strokeStyle="rgba(255,255,255,0.055)";ctx.lineWidth=1;
+ for(var x=0;x<=960;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,540);ctx.stroke()}
+ for(var y=0;y<=540;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke()}
+ ctx.save();ctx.globalAlpha=0.07;ctx.fillStyle=d.color;ctx.font="700 74px 'Chakra Petch',sans-serif";ctx.textAlign="center";
+ ctx.fillText(d.name.toUpperCase(),480,292);ctx.restore();
+ ctx.strokeStyle=d.color;ctx.lineWidth=3;ctx.globalAlpha=0.75;ctx.strokeRect(7,7,946,526);ctx.globalAlpha=1;
+ /* obstacles */
+ G.obstacles.forEach(function(b){
+  ctx.fillStyle="#171a1f";ctx.fillRect(b.x,b.y,b.w,b.h);
+  ctx.strokeStyle="#3d454f";ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);
+  ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
+  ctx.strokeStyle="rgba(255,176,0,0.5)";ctx.lineWidth=6;
+  for(var s=-b.h;s<b.w;s+=26){ctx.beginPath();ctx.moveTo(b.x+s,b.y+b.h);ctx.lineTo(b.x+s+b.h,b.y);ctx.stroke()}
+  ctx.restore();
+  ctx.fillStyle="rgba(5,217,232,0.85)";ctx.fillRect(b.x,b.y,b.w,3);
+ });
+ /* pickups */
+ G.pickups.forEach(function(pk){
+  var bob=Math.sin(pk.t*6)*3;
+  ctx.save();ctx.translate(pk.x,pk.y+bob);
+  ctx.fillStyle=pk.kind==="hp"?"#37e08b":pk.kind==="en"?"#05d9e8":"#ffb000";
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=14;
+  ctx.fillRect(-9,-9,18,18);ctx.fillStyle="#060709";ctx.font="700 13px 'Share Tech Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(pk.kind==="hp"?"+":pk.kind==="en"?"ϟ":"S",0,1);ctx.restore();
+ });
+ /* enemy telegraphs */
+ G.enemies.forEach(function(e){if(ENEMY_TYPES[e.type].boss&&e.charging>0){ctx.save();ctx.strokeStyle="rgba(255,59,48,0.5)";ctx.setLineDash([8,8]);ctx.lineWidth=e.r*1.5;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.restore()}});
+ /* enemies */
+ G.enemies.forEach(function(e){
+  var t=ENEMY_TYPES[e.type],a=Math.atan2(p.y-e.y,p.x-e.x);
+  ctx.save();ctx.translate(e.x,e.y);
+  ctx.fillStyle="rgba(0,0,0,0.45)";ctx.beginPath();ctx.ellipse(0,e.r*0.85,e.r*0.95,e.r*0.32,0,0,6.29);ctx.fill();
+  ctx.rotate(a);
+  ctx.fillStyle=e.flash>0?"#ffffff":t.color;ctx.strokeStyle="#050607";ctx.lineWidth=2;
+  ctx.shadowColor=t.color;ctx.shadowBlur=t.boss?24:10;
+  if(e.type==="drone"){ctx.beginPath();ctx.moveTo(e.r+5,0);ctx.lineTo(-e.r,-e.r);ctx.lineTo(-e.r*0.4,0);ctx.lineTo(-e.r,e.r);ctx.closePath();ctx.fill();ctx.stroke()}
+  else if(t.boss){ctx.fillRect(-e.r,-e.r,e.r*2,e.r*2);ctx.strokeRect(-e.r,-e.r,e.r*2,e.r*2);ctx.fillStyle="#ffb000";ctx.beginPath();ctx.arc(0,0,e.r*0.38,0,6.29);ctx.fill();ctx.fillStyle="#1a0d00";ctx.beginPath();ctx.arc(0,0,e.r*0.2,0,6.29);ctx.fill()}
+  else{ctx.beginPath();ctx.moveTo(e.r+4,0);ctx.lineTo(e.r*0.3,-e.r);ctx.lineTo(-e.r,-e.r*0.72);ctx.lineTo(-e.r,e.r*0.72);ctx.lineTo(e.r*0.3,e.r);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle="#0a0c0e";ctx.fillRect(e.r*0.15,-4,e.r+8,8)}
+  ctx.shadowBlur=0;ctx.fillStyle="#fff";ctx.fillRect(e.r*0.35,-2.5,7,5);
+  ctx.restore();
+  /* hp + label */
+  ctx.fillStyle="rgba(0,0,0,0.65)";ctx.fillRect(e.x-e.r,e.y-e.r-15,e.r*2,6);
+  ctx.fillStyle=t.color;ctx.fillRect(e.x-e.r,e.y-e.r-15,e.r*2*clamp(e.hp/e.maxHp,0,1),6);
+  ctx.fillStyle="rgba(232,230,223,0.85)";ctx.font="10px 'Share Tech Mono',monospace";ctx.textAlign="center";
+  ctx.fillText(t.label,e.x,e.y-e.r-19);
+ });
+ /* player */
+ ctx.save();ctx.translate(p.x,p.y);
+ ctx.fillStyle="rgba(0,0,0,0.5)";ctx.beginPath();ctx.ellipse(0,15,17,6,0,0,6.29);ctx.fill();
+ if(G.iframe>0){ctx.strokeStyle="rgba(5,217,232,0.8)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,25,0,6.29);ctx.stroke()}
+ ctx.rotate(p.angle);
+ ctx.fillStyle=G.slowT>0?"#7fd4ff":G.cls.color;ctx.strokeStyle="#050607";ctx.lineWidth=2;
+ ctx.shadowColor=G.cls.color;ctx.shadowBlur=16;
+ ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(5,-15);ctx.lineTo(-15,-11);ctx.lineTo(-19,0);ctx.lineTo(-15,11);ctx.lineTo(5,15);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.shadowBlur=0;ctx.fillStyle="#11141a";ctx.fillRect(8,-3.5,27,7);ctx.fillStyle="#05d9e8";ctx.fillRect(30,-2,6,4);
+ ctx.fillStyle="#e8e6df";ctx.beginPath();ctx.arc(2,0,8,0,6.29);ctx.fill();
+ ctx.fillStyle="#05d9e8";ctx.fillRect(3,-2.5,9,5);
+ ctx.restore();
+ /* bullets */
+ G.bullets.forEach(function(b){ctx.save();ctx.strokeStyle=b.color;ctx.lineWidth=b.r*1.7;ctx.shadowColor=b.color;ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(b.x-b.vx*0.022,b.y-b.vy*0.022);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()});
+ G.ebullets.forEach(function(b){ctx.save();ctx.fillStyle=b.color;ctx.shadowColor=b.color;ctx.shadowBlur=11;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.29);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(b.x,b.y,1.7,0,6.29);ctx.fill();ctx.restore()});
+ /* particles */
+ G.particles.forEach(function(pt){
+  ctx.save();ctx.globalAlpha=clamp(pt.life/pt.max,0,1);
+  if(pt.ring){ctx.strokeStyle=pt.color;ctx.lineWidth=5;ctx.shadowColor=pt.color;ctx.shadowBlur=18;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.29);ctx.stroke()}
+  else if(pt.ghost){ctx.strokeStyle=pt.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.29);ctx.stroke()}
+  else{ctx.fillStyle=pt.color;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.29);ctx.fill()}
+  ctx.restore();
+ });
+ /* rain */
+ ctx.save();ctx.strokeStyle="rgba(150,210,235,0.28)";ctx.lineWidth=1;
+ rain.forEach(function(r){ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-4,r.y+15);ctx.stroke()});
+ ctx.restore();
+ /* floaters */
+ ctx.font="700 14px 'Share Tech Mono',monospace";ctx.textAlign="center";
+ G.floaters.forEach(function(f){ctx.save();ctx.globalAlpha=clamp(f.life/0.75,0,1);ctx.fillStyle=f.color;ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText(f.txt,f.x,f.y);ctx.restore()});
+ if(view.portrait){G.enemies.forEach(function(e){if(e.x<view.camX||e.x>view.camX+view.vw||e.y<view.camY||e.y>view.camY+view.vh){var ix=clamp(e.x,view.camX+22,view.camX+view.vw-22),iy=clamp(e.y,view.camY+22,view.camY+view.vh-22);ctx.save();ctx.fillStyle=ENEMY_TYPES[e.type].color;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(ix,iy,9,0,6.29);ctx.fill();ctx.fillStyle="#000";ctx.font="700 11px 'Share Tech Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("!",ix,iy+1);ctx.restore()}})}
+ /* low hp vignette */
+ if(G.hp<G.maxHp*0.3){var vg=ctx.createRadialGradient(480,270,220,480,270,620);vg.addColorStop(0,"rgba(255,0,60,0)");vg.addColorStop(1,"rgba(255,0,60,"+(0.32+Math.sin(Date.now()/220)*0.1)+")");ctx.fillStyle=vg;ctx.fillRect(0,0,960,540)}
+ ctx.restore();
+}
+
+/* ================= INPUT ================= */
+function canvasPos(ev){var r=canvas.getBoundingClientRect();var sx=canvas.width/r.width,sy=canvas.height/r.height;return{x:((ev.clientX-r.left)*sx-view.ox)/view.scale,y:((ev.clientY-r.top)*sy-view.oy)/view.scale}}
+canvas.addEventListener("pointermove",function(ev){var p=canvasPos(ev);mouse.x=p.x;mouse.y=p.y});
+canvas.addEventListener("pointerdown",function(ev){var p=canvasPos(ev);mouse.x=p.x;mouse.y=p.y;mouse.down=true;canvas.setPointerCapture&&ev.pointerId!==undefined&&canvas.setPointerCapture(ev.pointerId)});
+window.addEventListener("pointerup",function(){mouse.down=false;touchFire=false});
+canvas.addEventListener("contextmenu",function(ev){ev.preventDefault()});
+window.addEventListener("keydown",function(ev){
+ var k=ev.key.toLowerCase();keys[k]=true;
+ if([" ","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0)ev.preventDefault();
+ if(!G||G.phase!=="combat")return;
+ if(k==="shift"||k===" ")dash();
+ if(k==="e"||k==="q")grenade();
+ if(k==="f")useStim();
+ if(k==="r")startReload();
+ if(k>="1"&&k<="4")switchWeapon(+k-1);
+ if(k==="p"||k==="escape")togglePause();
+});
+window.addEventListener("keyup",function(ev){keys[ev.key.toLowerCase()]=false});
+/* touch */
+var stick=$("stick"),knob=$("knob"),stickId=null;
+function stickMove(ev){var r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var dx=(ev.clientX-cx)/(r.width/2),dy=(ev.clientY-cy)/(r.height/2);var m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}joy.x=dx;joy.y=dy;knob.style.transform="translate(calc(-50% + "+dx*34+"px),calc(-50% + "+dy*34+"px))"}
+stick.addEventListener("pointerdown",function(ev){stickId=ev.pointerId;joy.active=true;stick.setPointerCapture(ev.pointerId);stickMove(ev);ev.preventDefault()});
+stick.addEventListener("pointermove",function(ev){if(ev.pointerId===stickId)stickMove(ev)});
+function stickEnd(ev){if(ev.pointerId===stickId){stickId=null;joy.active=false;joy.x=0;joy.y=0;knob.style.transform="translate(-50%,-50%)"}}
+stick.addEventListener("pointerup",stickEnd);stick.addEventListener("pointercancel",stickEnd);
+function bindHold(id,on,off){var el=$(id);el.addEventListener("pointerdown",function(ev){ev.preventDefault();on()});el.addEventListener("pointerup",function(){off&&off()});el.addEventListener("pointerleave",function(){off&&off()});el.addEventListener("pointercancel",function(){off&&off()})}
+bindHold("tFire",function(){touchFire=true},function(){touchFire=false});
+bindHold("tDash",function(){if(G&&G.phase==="combat")dash()});
+bindHold("tBomb",function(){if(G&&G.phase==="combat")grenade()});
+bindHold("tStim",function(){if(G&&G.phase==="combat")useStim()});
+
+/* ================= ENDING ================= */
+function ending(died){
+ G.phase="ending";stopLoop();
+ var mins=Math.max(1,Math.round((Date.now()-G.startTime)/60000));
+ var score=G.score+G.kills*10+G.level*220+G.humanity*6+G.scrip+(died?0:1500);
+ var rank=score>=5200?"S — LEGEND OF VESPER":score>=4000?"A — CHROME DRIFTER":score>=2900?"B — STREET GHOST":score>=1800?"C — HIRED GUN":"D — RAIN FOOD";
+ var title,story,img="assets/iron-mirage-mech.webp";
+ if(died){title="Rain Food";story="<p>The city does not hold funerals for drifters. It holds auctions. Your augments sell by Friday; your name becomes a warning Mira gives to the next fool with a debt and a gun.</p><p>Somewhere above the rain, NULL keeps wearing your voice — a little more convincingly every day.</p>"}
+ else if(G.humanity>=68){title="The Human Ending";img="assets/neon-alley.webp";story="<p>The Iron Mirage falls, and NULL — the last thought of the man you were copied from — asks one question with your voice: <span class=\"null\">\"Was I ever real?\"</span></p><p>You answer the only way the city taught you: by what you did. The ganger who lived. The clone who walked free. The hospital that kept its lights. The original, thawing under a real sky.</p><p>\"Real enough,\" you say, and pull the plug gently. Dawn comes up over Vesper like it owes you money. Mira pays in full. For the first time in either of your lives, you are nobody's backup.</p>"}
+ else if(G.humanity>=38){title="The Drifter Ending";img="assets/district-aftermath.webp";story="<p>The Iron Mirage falls. NULL dies mid-sentence, still wearing your voice, and the silence afterward is the loudest thing you have ever heard.</p><p>You collect. You always collect. The highway out of Vesper is wet chrome and open road, and if the man in the cryo-pod ever wakes, he can have the city. You were never really from here. You were never really from anywhere.</p><p class=\"null\">MIRA // \"New contract, Drifter. Bigger city. Worse people.\"</p><p>You smile with someone else's mouth and twist the throttle.</p>"}
+ else{title="The Iron Ending";story="<p>The Iron Mirage falls — and as NULL dies, it does the last thing a dying intelligence can do. It uploads. Into the nearest compatible hardware.</p><p>Into you.</p><p>Halcyon's board receives a transmission at dawn, in a voice they almost recognise: <span class=\"null\">\"Protocol: Mirage is complete. The city is mine now. Send the next drifter.\"</span></p><p>Mira stops answering your calls. The rain, somehow, has started falling upward.</p>"}
+ $("endImg").src=img;$("endKicker").textContent=(died?"Signal lost":"Contract closed")+" · Rank "+rank+" · Humanity "+G.humanity;
+ $("endTitle").textContent=title;$("endStory").innerHTML=story;
+ $("endStats").innerHTML=[["Score",score],["Rank",rank.split(" ")[0]],["Level",G.level],["Kills",G.kills],["Scrip",G.scrip],["Humanity",G.humanity],["Districts",died?G.district+"/8":"8/8"],["Minutes","~"+mins]].map(function(s){return '<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join("");
+ show("screen-ending");
+}
+$("btnDownload").addEventListener("click",function(){
+ if(!G)return;
+ var lines=["NEON VESPER: PROTOCOL MIRAGE — CONTRACT LOG","Class: "+G.cls.name+" · Difficulty: "+G.diff.label,"Level "+G.level+" · Kills "+G.kills+" · Scrip "+G.scrip+" · Humanity "+G.humanity,"","CHOICES:"].
+  concat(G.choicesMade.length?G.choicesMade:["(none recorded)"]).
+  concat(["","AUGMENTS:"]).concat(G.augments.length?G.augments:["(none)"]).
+  concat(["","LOG:"]).concat(G.log);
+ var blob=new Blob([lines.join("\n")],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="neon-vesper-contract-log.txt";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+</script>
+</body>
+</html>

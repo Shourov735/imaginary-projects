@@ -9,6 +9,7 @@ Each project lives in its own folder and is meant to be opened, played with, and
 | Project | What it is | Status |
 | --- | --- | --- |
 | [Ulto Haat (উল্টো হাট)](./ulto-haat/) | A floating night market above Dhaka that appears only when it rains — except the rain stopped, you are stranded in the sky, and now *you* are the stall. Sell your own memories across three nights to earn the rickshaw fare home. | Playable prototype |
+| [NEON VESPER: PROTOCOL MIRAGE](./neon-vesper-protocol-mirage/) | A high-tech, gritty twin-stick action/shooter/RPG across eight districts — Neon Vesper, Chrome Drifter, Synth-Null, Cyber-Relic, Volt & Ash, Protocol: Mirage, Sub-Zero Sector, and Iron Mirage. Classes, augments, a black market, a Humanity meter, and a mech named after your worst day. | Playable prototype |
 
 ## Adding a new imaginary project
 
