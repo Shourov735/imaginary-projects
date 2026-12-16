@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; or Brishti Run, a Three.js night-taxi driving game through rainy Dhaka." />
+<meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; Brishti Run, a Three.js night-taxi driving game through rainy Dhaka; or Island Zero, a Godot 3D battle royale against AI bots." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E" />
 <title>Imaginary Projects — Pick a Game</title>
 <style>
@@ -24,7 +24,7 @@
       radial-gradient(700px 600px at 50% 115%, rgba(5,217,232,.10), transparent 60%),
       var(--bg);
   }
-  .wrap{max-width:1280px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(18px,4vw,40px) 40px}
+  .wrap{max-width:1400px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(18px,4vw,40px) 40px}
   header{text-align:center;margin-bottom:clamp(28px,5vw,48px)}
   .kicker{
     display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
@@ -35,7 +35,7 @@
   h1 .bn{color:var(--amber)}
   .question{margin:0 auto;max-width:640px;color:var(--muted);font-size:clamp(1.05rem,2.6vw,1.3rem);line-height:1.55}
   .question strong{color:var(--text)}
-  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,3vw,28px)}
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(16px,3vw,28px)}
   .card{
     display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;
     background:linear-gradient(180deg,var(--panel-2),var(--panel));
@@ -47,6 +47,7 @@
   .card.ulto:hover,.card.ulto:focus-visible{border-color:rgba(255,184,77,.65);box-shadow:0 18px 44px rgba(255,184,77,.14)}
   .card.neon:hover,.card.neon:focus-visible{border-color:rgba(255,42,109,.65);box-shadow:0 18px 44px rgba(255,42,109,.16)}
   .card.brishti:hover,.card.brishti:focus-visible{border-color:rgba(255,210,63,.7);box-shadow:0 18px 44px rgba(255,210,63,.15)}
+  .card.island:hover,.card.island:focus-visible{border-color:rgba(52,211,153,.7);box-shadow:0 18px 44px rgba(52,211,153,.15)}
   .art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0e1320}
   .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .card:hover .art img{transform:scale(1.04)}
@@ -55,7 +56,7 @@
     font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     background:rgba(5,8,14,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);
   }
-  .ulto .badge{color:var(--amber)} .neon .badge{color:var(--pink)} .brishti .badge{color:#ffd23f}
+  .ulto .badge{color:var(--amber)} .neon .badge{color:var(--pink)} .brishti .badge{color:#ffd23f} .island .badge{color:#34d399}
   .key{
     position:absolute;top:14px;right:14px;width:34px;height:34px;display:grid;place-items:center;
     border-radius:10px;background:rgba(5,8,14,.78);border:1px solid rgba(255,255,255,.18);
@@ -63,7 +64,7 @@
   }
   .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
   h2{margin:0;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.12;letter-spacing:-.01em}
-  .ulto h2 .accent{color:var(--amber)} .neon h2 .accent{color:var(--pink)} .brishti h2 .accent{color:#ffd23f}
+  .ulto h2 .accent{color:var(--amber)} .neon h2 .accent{color:var(--pink)} .brishti h2 .accent{color:#ffd23f} .island h2 .accent{color:#34d399}
   .desc{margin:0;color:var(--muted);line-height:1.6}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
   .tags li{
@@ -74,7 +75,7 @@
     margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;
     font-weight:800;font-size:1.05rem;
   }
-  .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f}
+  .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f} .island .play{color:#34d399}
   .play .arrow{transition:transform .18s ease}
   .card:hover .play .arrow{transform:translateX(5px)}
   footer{margin-top:clamp(30px,5vw,48px);text-align:center;color:var(--muted);font-size:.95rem;line-height:1.7}
@@ -95,7 +96,7 @@
   <header>
     <span class="kicker">Imaginary Projects · কাল্পনিক প্রকল্প</span>
     <h1>Which game do<br />you want to <span class="bn">play?</span></h1>
-    <p class="question">Three imaginary worlds, built one surprise at a time. <strong>Pick one</strong> — the market above the rain, the districts below the neon, or the taxi through the storm.</p>
+    <p class="question">Four worlds in one collection. <strong>Pick one</strong> — the market above the rain, the districts below the neon, the taxi through the storm, or the island where only one walks away.</p>
   </header>
 
   <section class="games" aria-label="Choose a game">
@@ -146,11 +147,27 @@
         <span class="play">Play Brishti Run <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
+
+    <a class="card island" href="./island-zero/" aria-label="Play Island Zero">
+      <div class="art">
+        <img src="./assets/island-zero-key-art.webp" alt="A lone survivor overlooking a tropical island arena with a shrinking storm wall and a falling supply crate" loading="eager" />
+        <span class="badge">Game 04 · Battle Royale / Godot</span>
+        <span class="key" aria-hidden="true">4</span>
+      </div>
+      <div class="body">
+        <h2>ISLAND <span class="accent">ZERO</span></h2>
+        <p class="desc">Md. Shourov's offline 3D battle royale, built with the Godot engine. Drop onto the island alone against AI bots, loot weapons and gear, outrun the shrinking zone, and be the last one standing.</p>
+        <ul class="tags">
+          <li>Single-player vs AI bots</li><li>Shrinking zone</li><li>Loot &amp; survive</li><li>Godot Web build</li><li>~40 MB download</li>
+        </ul>
+        <span class="play">Play Island Zero <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </section>
 
   <footer>
     <p>Imaginary Projects by <a href="https://github.com/Shourov735">Md. Shourov</a> · <a href="https://github.com/Shourov735/imaginary-projects">Source on GitHub</a></p>
-    <p class="hint">Tip: press <strong>1</strong>, <strong>2</strong> or <strong>3</strong> on your keyboard to jump straight into a game. More imaginary worlds will move in here over time.</p>
+    <p class="hint">Tip: press <strong>1</strong>–<strong>4</strong> on your keyboard to jump straight into a game. More imaginary worlds will move in here over time.</p>
   </footer>
 </main>
 <script>
@@ -159,6 +176,7 @@
     if (event.key === '1') window.location.href = './ulto-haat/';
     if (event.key === '2') window.location.href = './neon-vesper-protocol-mirage/';
     if (event.key === '3') window.location.href = './brishti-run/';
+    if (event.key === '4') window.location.href = './island-zero/';
   });
 </script>
 </body>
