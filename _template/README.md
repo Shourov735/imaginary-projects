@@ -18,3 +18,10 @@ When and why this was invented. What it grew or twisted from, if anything.
 ## Possible growth
 
 - Ideas that would make it bigger, stranger, or more real.
+
+## Language & humour checklist
+
+- [ ] Opens in Bangla by default; বাংলা/English switch on every screen; switching preserves state.
+- [ ] Full Bangla translation with Bengali numerals (not just headings).
+- [ ] Funny title/subtitle/descriptions and witty touches in both languages.
+- [ ] Picker card + root README row written Bangla-first, funny in both languages.

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>TONG — The Last Cha Stall</title>
-<meta name="description" content="Two weeks to save Dhaka's most beloved tea stall. Earn the rent, face BeanBros across the street, master twelve recipes, and buy the corner." />
+<title>টং — শেষ চায়ের টং (কফি? ছি!)</title>
+<meta name="description" content="ঢাকার সবচেয়ে প্রিয় চায়ের টং বাঁচাতে দুই সপ্তাহ। ভাড়া তুলুন, রাস্তার ওপারের BeanBros-কে হারান (ওরা ফেনার দাম নেয় ৳৩৫০!), বারোটি রেসিপি শিখুন, কোণাটা কিনে নিন।" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -328,13 +328,14 @@ body.lang-bn{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-sy
 body.lang-bn h1,body.lang-bn h2,body.lang-bn h3,body.lang-bn .display,body.lang-bn .btn,
 body.lang-bn .diff-btn b,body.lang-bn .up-item b,body.lang-bn .stat .val,body.lang-bn .hud .h-val,
 body.lang-bn .rank-badge,body.lang-bn .quest b{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif}
+.tong-sign{margin-top:14px;padding:10px 14px;border:2px dashed rgba(42,29,16,.35);border-radius:12px;background:rgba(245,166,35,.14);font-weight:600}
 @media (max-width:430px){.wrap{padding-top:60px}#lang-toggle button{padding:7px 13px}}
 </style>
 </head>
-<body>
+<body class="lang-bn">
 <div id="lang-toggle" role="group" aria-label="Language / ভাষা">
-  <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-  <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+  <button type="button" data-lang="bn" class="on" aria-pressed="true">বাংলা</button>
+  <button type="button" data-lang="en" aria-pressed="false">English</button>
 </div>
 <main class="wrap" id="app">
 <!-- ============ TITLE ============ -->
@@ -343,16 +344,16 @@ body.lang-bn .rank-badge,body.lang-bn .quest b{font-family:"Baloo Da 2","Hind Si
     <img src="assets/dawn-stall.webp" alt="A beloved Dhaka tong cha stall at dawn, kettle steaming, rickshaw parked beside it" />
     <div class="veil"></div>
     <div class="hero-text">
-      <div class="kicker">Imaginary Project No. 5 · A cha-stall story</div>
+      <div class="kicker">Imaginary Project No. 5 · No Wi-Fi, only cha-fi</div>
       <h1>TONG <span class="bn-title">টং</span></h1>
-      <div class="tag">The Last Cha Stall — earn the rent in Week 1, then out-brew BeanBros across the street in Week 2.</div>
+      <div class="tag">The Last Cha Stall — where Dhaka solves every problem except the traffic. Earn the rent in Week 1, then out-brew BeanBros in Week 2 (they charge ৳350 for foam).</div>
     </div>
   </div>
   <div class="trim" style="margin-top:14px" aria-hidden="true"></div>
 
   <div class="title-grid">
     <div class="card story">
-      <h3 style="font-size:1.35rem;margin-bottom:8px">Mama's stall, your fourteen days</h3>
+      <h3 style="font-size:1.35rem;margin-bottom:8px">Mama's stall, your fourteen days (no pressure)</h3>
       <p>For thirty years, your uncle's <strong>tong</strong> under the banyan tree has been Dhaka's unofficial parliament — rickshaw pullers, students, poets and traffic police all settle the nation's problems over his cha.</p>
       <p>Now Mama is in hospital, the market committee wants <strong>৳2,000 rent in seven days</strong>, and a glossy coffee chain called <strong>BeanBros</strong> is measuring the corner for a drive-through.</p>
       <p>Save the stall and the story grows: BeanBros opens <strong>across the street</strong>, Mama comes home, and you get a second week to raise the lease deposit and buy the corner for good. Group adda orders, daily quests, rush-hour surges, recipe mastery and regulars who remember everything.</p>
@@ -363,15 +364,16 @@ body.lang-bn .rank-badge,body.lang-bn .quest b{font-family:"Baloo Da 2","Hind Si
         <span class="chip">Adda group orders &amp; daily quests</span>
         <span class="chip">8 regulars with long memories</span>
       </div>
+      <p class="tong-sign">Mama's signboard: “Baki cha, bakir khata — both closed. Adda unlimited, sugar negotiable, politics free with every cup.”</p>
       <p class="small" id="best-line" style="margin-top:12px;color:var(--ink-soft)"></p>
     </div>
 
     <div>
       <h3 class="display" style="font-size:1.25rem">How busy is your corner?</h3>
       <div class="diff-row" role="group" aria-label="Difficulty">
-        <button class="diff-btn" data-diff="relaxed"><b>Para Adda</b><span>Relaxed. Patient regulars, gentle rush. Learn the kettle.</span></button>
+        <button class="diff-btn" data-diff="relaxed"><b>Para Adda</b><span>Relaxed. Patient regulars, gentle rush. The kettle forgives you.</span></button>
         <button class="diff-btn sel" data-diff="regular"><b>Regular Tong</b><span>The real shift. Fair patience, fair tips.</span></button>
-        <button class="diff-btn" data-diff="rush"><b>Rush Hour</b><span>Impatient crowd, richer tips. For cha legends.</span></button>
+        <button class="diff-btn" data-diff="rush"><b>Rush Hour</b><span>Impatient crowd, richer tips. Blink and three orders appear.</span></button>
       </div>
       <button class="btn big" id="btn-start" style="width:100%">Open the stall — Day 1</button>
       <div style="display:flex;gap:10px;margin-top:12px">
@@ -385,7 +387,7 @@ body.lang-bn .rank-badge,body.lang-bn .quest b{font-family:"Baloo Da 2","Hind Si
   <div class="how">
     <div class="step"><div class="num">1</div><h3>Take the order</h3><p>Tap a customer. Their ticket shows the drink, any snack, and quirks like <em>chini chara</em> — no sugar.</p></div>
     <div class="step"><div class="num">2</div><h3>Build the cup</h3><p>Add ingredients from your stock. Every spoon costs you at the morning bazaar, so waste hurts.</p></div>
-    <div class="step"><div class="num">3</div><h3>Time the kettle</h3><p>Boil, then pour inside the green zone. Too early is weak, too late is bitter — perfect pours build combo tips.</p></div>
+    <div class="step"><div class="num">3</div><h3>Time the kettle (it judges you)</h3><p>Boil, then pour inside the green zone. Too early is weak, too late is bitter — perfect pours build combo tips.</p></div>
     <div class="step"><div class="num">4</div><h3>Save the tong — twice</h3><p>Haggle at the bazaar, set your prices, chase daily quests, and reach ৳2,000 by Day 7. Then Week 2: BeanBros opens opposite, and the lease deposit is due on Day 14.</p></div>
   </div>
 </section>
@@ -2221,12 +2223,13 @@ syncBestLine();
 <script>
 "use strict";
 /* ================= EN / বাংলা ================= */
-var TONG_LANG = "en";
+var TONG_LANG = "bn"; /* Bangla by default — English one tap away */
 var BN_DICT = {
 /* title & static */
-"Imaginary Project No. 5 · A cha-stall story":"কাল্পনিক প্রকল্প নং ৫ · একটি চায়ের টংয়ের গল্প",
-"The Last Cha Stall — earn the rent in Week 1, then out-brew BeanBros across the street in Week 2.":"শেষ চায়ের টং — প্রথম সপ্তাহে ভাড়া তুলুন, তারপর দ্বিতীয় সপ্তাহে রাস্তার ওপারের BeanBros-কে চায়ে হারান।",
-"Mama's stall, your fourteen days":"মামার টং, আপনার চৌদ্দ দিন",
+"Imaginary Project No. 5 · No Wi-Fi, only cha-fi":"কাল্পনিক প্রকল্প নং ৫ · ওয়াই-ফাই নেই, আছে চা-ফাই",
+"The Last Cha Stall — where Dhaka solves every problem except the traffic. Earn the rent in Week 1, then out-brew BeanBros in Week 2 (they charge ৳350 for foam).":"শেষ চায়ের টং — যেখানে ঢাকা সব সমস্যার সমাধান করে, শুধু ট্রাফিক ছাড়া। প্রথম সপ্তাহে ভাড়া তুলুন, তারপর BeanBros-কে হারান (ওরা ফেনার দাম নেয় ৳350!)।",
+"Mama's stall, your fourteen days (no pressure)":"মামার টং, আপনার চৌদ্দ দিন (কোনো চাপ নেই)",
+"Mama's signboard: “Baki cha, bakir khata — both closed. Adda unlimited, sugar negotiable, politics free with every cup.”":"মামার সাইনবোর্ড: “বাকি চা, বাকির খাতা — দুটোই বন্ধ। আড্ডা আনলিমিটেড, চিনি আলোচনাসাপেক্ষ, প্রতি কাপে রাজনীতি ফ্রি।”",
 "For thirty years, your uncle's":"ত্রিশ বছর ধরে আপনার মামার",
 "tong":"টং",
 "under the banyan tree has been Dhaka's unofficial parliament — rickshaw pullers, students, poets and traffic police all settle the nation's problems over his cha.":"বটগাছের নিচে ঢাকার অনানুষ্ঠানিক সংসদ — রিকশাচালক, ছাত্র, কবি আর ট্রাফিক পুলিশ, সবাই তাঁর চায়ের কাপে দেশের সব সমস্যার সমাধান করে।",
@@ -2244,11 +2247,11 @@ var BN_DICT = {
 "8 regulars with long memories":"লম্বা স্মৃতির ৮ জন নিয়মিত খদ্দের",
 "How busy is your corner?":"আপনার কোণায় কতটা ভিড়?",
 "Para Adda":"পাড়ার আড্ডা",
-"Relaxed. Patient regulars, gentle rush. Learn the kettle.":"আরামদায়ক। ধৈর্যশীল খদ্দের, হালকা ভিড়। কেটলি শিখুন।",
+"Relaxed. Patient regulars, gentle rush. The kettle forgives you.":"আরামদায়ক। ধৈর্যশীল খদ্দের, হালকা ভিড়। কেটলি আপনাকে ক্ষমা করে।",
 "Regular Tong":"সাধারণ টং",
 "The real shift. Fair patience, fair tips.":"আসল শিফট। ন্যায্য ধৈর্য, ন্যায্য টিপস।",
 "Rush Hour":"ভিড়ের সময়",
-"Impatient crowd, richer tips. For cha legends.":"অধৈর্য ভিড়, মোটা টিপস। চা-কিংবদন্তিদের জন্য।",
+"Impatient crowd, richer tips. Blink and three orders appear.":"অধৈর্য ভিড়, মোটা টিপস। চোখ পলক ফেললেই তিনটি অর্ডার হাজির।",
 "Open the stall — Day 1":"টং খুলুন — ১ম দিন",
 "Recipe book":"রেসিপির বই",
 "Sound: on":"শব্দ: চালু","Sound: off":"শব্দ: বন্ধ","Sound on":"শব্দ চালু","Sound off":"শব্দ বন্ধ",
@@ -2259,7 +2262,7 @@ var BN_DICT = {
 "chini chara":"চিনি ছাড়া","— no sugar.":"— চিনি ছাড়া।",
 "Build the cup":"কাপ সাজান",
 "Add ingredients from your stock. Every spoon costs you at the morning bazaar, so waste hurts.":"মজুত থেকে উপকরণ দিন। প্রতিটি চামচের দাম সকালের বাজারে দিতে হয়, তাই অপচয় কষ্ট দেয়।",
-"Time the kettle":"কেটলির সময় ধরুন",
+"Time the kettle (it judges you)":"কেটলির সময় ধরুন (সে বিচার করে)",
 "Boil, then pour inside the green zone. Too early is weak, too late is bitter — perfect pours build combo tips.":"ফোটান, তারপর সবুজ জোনে ঢালুন। আগে ঢাললে পাতলা, দেরিতে তেতো — নিখুঁত ঢালাইয়ে কম্বো টিপস বাড়ে।",
 "Save the tong — twice":"টং বাঁচান — দুবার",
 "Haggle at the bazaar, set your prices, chase daily quests, and reach ৳2,000 by Day 7. Then Week 2: BeanBros opens opposite, and the lease deposit is due on Day 14.":"বাজারে দর কষুন, দাম ঠিক করুন, প্রতিদিনের কুয়েস্ট ধরুন, ৭ম দিনে ৳2,000 তুলুন। তারপর সপ্তাহ ২: ওপারে BeanBros, ১৪তম দিনে লিজের জামানত।",
@@ -2656,7 +2659,8 @@ Object.assign(BN_DICT, {
 "Not yet served — watch for the ★.":"এখনো পরিবেশন হয়নি — ★ দেখুন।",
 "usual:":"সাধারণত:",
 /* misc toasts */
-"Language: English":"ভাষা: English","Language: Bangla":"ভাষা: বাংলা"
+"Language: English":"ভাষা: English","Language: Bangla":"ভাষা: বাংলা",
+"Cha mode: Bangla — mama approves":"চা মোড: বাংলা — মামা খুশি","Cha mode: English — mama pretends not to mind":"চা মোড: English — মামা ভান করেন আপত্তি নেই"
 });
 Object.assign(BN_DICT, {
 "Dusk":"সন্ধ্যা","The offer":"প্রস্তাব","The briefcase":"ব্রিফকেস","Lease day":"লিজের দিন",
@@ -2827,7 +2831,7 @@ function tongApplyLang(){
   tongApplying = true;
   document.documentElement.lang = TONG_LANG==="bn" ? "bn" : "en";
   document.body.classList.toggle("lang-bn", TONG_LANG==="bn");
-  document.title = TONG_LANG==="bn" ? "টং — শেষ চায়ের টং" : "TONG — The Last Cha Stall";
+  document.title = TONG_LANG==="bn" ? "টং — শেষ চায়ের টং (কফি? ছি!)" : "TONG — The Last Cha Stall (coffee? please)";
   document.querySelectorAll("#lang-toggle button").forEach(function(b){
     var on = b.getAttribute("data-lang")===TONG_LANG;
     b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
@@ -2843,7 +2847,7 @@ document.querySelectorAll("#lang-toggle button").forEach(function(b){
     if(next===TONG_LANG) return;
     TONG_LANG = next;
     tongApplyLang();
-    if(typeof toast==="function") toast(next==="bn" ? "Language: Bangla" : "Language: English");
+    if(typeof toast==="function") toast(next==="bn" ? "Cha mode: Bangla — mama approves" : "Cha mode: English — mama pretends not to mind");
     if(typeof sfx==="function") sfx("click");
   });
 });
@@ -2862,6 +2866,7 @@ new MutationObserver(function(muts){
   tongApplying = false;
 }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,
   attributeFilter:["aria-label","title","alt"]});
+tongApplyLang(); /* first paint in Bangla */
 </script>
 </body>
 </html>

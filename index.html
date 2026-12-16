@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; Brishti Run, a Three.js night-taxi driving game through rainy Dhaka; Island Zero, a Godot 3D battle royale against AI bots; or Tong, a 14-day Dhaka cha-stall management game in English or বাংলা." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E" />
-<title>Imaginary Projects — Pick a Game</title>
+<title>কাল্পনিক প্রকল্প — কোন খেলাটা খেলবেন?</title>
 <style>
   :root{
     --bg:#0b0e14; --panel:#121722; --panel-2:#171e2c; --text:#f2f0e9; --muted:#a7adba;
@@ -79,6 +79,9 @@
   .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f} .island .play{color:#34d399} .tong .play{color:#fb923c}
   .play .arrow{transition:transform .18s ease}
   .card:hover .play .arrow{transform:translateX(5px)}
+  .lang-switch{position:fixed;top:16px;right:16px;z-index:10;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(11,14,20,.85);backdrop-filter:blur(8px)}
+  .lang-switch button{border:0;border-radius:999px;padding:7px 14px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+  .lang-switch button[aria-pressed="true"]{background:var(--amber);color:#1a1206}
   footer{margin-top:clamp(30px,5vw,48px);text-align:center;color:var(--muted);font-size:.95rem;line-height:1.7}
   footer a{color:var(--cyan);text-decoration:none}
   footer a:hover,footer a:focus-visible{text-decoration:underline}
@@ -93,100 +96,154 @@
 </style>
 </head>
 <body>
+<div class="lang-switch" role="group" aria-label="Language / ভাষা">
+  <button type="button" data-lang-btn="bn" aria-pressed="true">বাংলা</button>
+  <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+</div>
 <main class="wrap">
   <header>
-    <span class="kicker">Imaginary Projects · কাল্পনিক প্রকল্প</span>
-    <h1>Which game do<br />you want to <span class="bn">play?</span></h1>
-    <p class="question">Five worlds in one collection. <strong>Pick one</strong> — the market above the rain, the districts below the neon, the taxi through the storm, the island where only one walks away, or the cha stall that must not fall.</p>
+    <span class="kicker" data-i18n="kicker">কাল্পনিক প্রকল্প · Imaginary Projects</span>
+    <h1 data-i18n-html="h1">আজ কোন খেলাটা<br /><span class="bn">খেলবেন?</span></h1>
+    <p class="question" data-i18n-html="question">এক ছাদের নিচে পাঁচটা পাগলামি। <strong>একটা বেছে নিন</strong> — বৃষ্টির ওপরে স্মৃতির হাট, নিয়নের নিচে গোলাগুলি, ঝড়ে ট্যাক্সি, দ্বীপে শেষ মানুষ, নাকি কফির দোকানের বিরুদ্ধে টংয়ের যুদ্ধ। চা ঠান্ডা হওয়ার আগেই সিদ্ধান্ত নিন।</p>
   </header>
 
   <section class="games" aria-label="Choose a game">
     <a class="card ulto" href="./ulto-haat/" aria-label="Play Ulto Haat">
       <div class="art">
         <img src="./ulto-haat/assets/night-1-stall.webp" alt="A floating night market stall above a rainy city" loading="eager" />
-        <span class="badge">Game 01 · Story / Haggling</span>
-        <span class="key" aria-hidden="true">1</span>
+        <span class="badge" data-i18n="badge_ulto">খেলা ০১ · গল্প / দরদাম</span>
+        <span class="key" aria-hidden="true" data-key="1">১</span>
       </div>
       <div class="body">
         <h2>Ulto Haat <span class="accent">উল্টো হাট</span></h2>
-        <p class="desc">A floating night market above Dhaka that appears only when it rains — except the rain stopped, you are stranded in the sky, and now <em>you</em> are the stall. Sell your own memories across three nights to earn the rickshaw fare home.</p>
+        <p class="desc" data-i18n-html="desc_ulto">ঢাকার ওপরে ভাসমান রাতের হাট, শুধু বৃষ্টি হলেই আসে — কিন্তু বৃষ্টি থেমে গেছে, আপনি আকাশে আটকা, আর এখন <em>আপনিই</em> দোকান। তিন রাতে নিজের স্মৃতি বেচে রিকশা ভাড়া জোগাড় করুন। দাদির গলার স্মৃতিটা বেচবেন না যেন!</p>
         <ul class="tags">
           <li>3 nights</li><li>9 keepers</li><li>11 endings</li><li>Bengali flavour</li><li>Mouse / touch</li>
         </ul>
-        <span class="play">Play Ulto Haat <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="play"><span data-i18n="play_ulto">উল্টো হাট খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a class="card neon" href="./neon-vesper-protocol-mirage/" aria-label="Play Neon Vesper: Protocol Mirage">
       <div class="art">
         <img src="./neon-vesper-protocol-mirage/assets/neon-alley.webp" alt="A chrome-armed drifter with a glowing visor in a rain-slick neon alley" loading="eager" />
-        <span class="badge">Game 02 · Action / Shooter / RPG</span>
-        <span class="key" aria-hidden="true">2</span>
+        <span class="badge" data-i18n="badge_neon">খেলা ০২ · অ্যাকশন / শুটার / RPG</span>
+        <span class="key" aria-hidden="true" data-key="2">২</span>
       </div>
       <div class="body">
         <h2>NEON VESPER<br /><span class="accent">PROTOCOL MIRAGE</span></h2>
-        <p class="desc">High-tech and gritty. A twin-stick arena shooter across eight districts — Neon Vesper, Chrome Drifter, Synth-Null, Cyber-Relic, Volt &amp; Ash, Protocol: Mirage, Sub-Zero Sector, and Iron Mirage — with classes, augments, a black market, and a Humanity meter.</p>
+        <p class="desc" data-i18n-html="desc_neon">হাই-টেক, রুক্ষ, আর একটু বেশি নিয়ন। আটটা জেলা জুড়ে টুইন-স্টিক গোলাগুলি — ক্লাস, অগমেন্ট, কালোবাজার, আর একটা Humanity মিটার যেটা আপনার প্রতিটা সিদ্ধান্তে ভ্রু কুঁচকায়।</p>
         <ul class="tags">
           <li>8 districts</li><li>4 classes</li><li>4 endings</li><li>Boss fights</li><li>WASD + mouse / touch</li>
         </ul>
-        <span class="play">Play Neon Vesper <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="play"><span data-i18n="play_neon">নিয়ন ভেসপার খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a class="card brishti" href="./brishti-run/" aria-label="Play Brishti Run">
       <div class="art">
         <img src="./brishti-run/assets/key-art.webp" alt="Dhaka's last yellow taxi speeding through rain on a neon expressway" loading="eager" />
-        <span class="badge">Game 03 · Driving / Three.js</span>
-        <span class="key" aria-hidden="true">3</span>
+        <span class="badge" data-i18n="badge_brishti">খেলা ০৩ · ড্রাইভিং / Three.js</span>
+        <span class="key" aria-hidden="true" data-key="3">৩</span>
       </div>
       <div class="body">
         <h2>BRISHTI RUN <span class="accent">বৃষ্টি রান</span></h2>
-        <p class="desc">Dhaka's last yellow taxi, a rain-slick elevated expressway at midnight, and stranded passengers waiting under teal fare beacons. Thread between buses, trucks, CNGs and rickshaws, near-miss for cha-nitro, and race checkpoints from Farmgate toward Jatrabari.</p>
+        <p class="desc" data-i18n-html="desc_brishti">ঢাকার শেষ হলুদ ট্যাক্সি, মাঝরাতে বৃষ্টিভেজা এক্সপ্রেসওয়ে, আর যাত্রীরা অপেক্ষা করছে। বাস-ট্রাক-সিএনজি-রিকশার ফাঁক দিয়ে গলে যান, হর্নে রিকশা সরান, ফার্মগেট থেকে যাত্রাবাড়ী — জ্যাম এখানে শুধু শত্রু, বন্ধু নয়।</p>
         <ul class="tags">
           <li>Three.js 3D</li><li>3 difficulties</li><li>3 cameras</li><li>Honk physics</li><li>Keyboard / touch</li>
         </ul>
-        <span class="play">Play Brishti Run <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="play"><span data-i18n="play_brishti">বৃষ্টি রান খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a class="card island" href="./island-zero/" aria-label="Play Island Zero">
       <div class="art">
         <img src="./assets/island-zero-key-art.webp" alt="A lone survivor overlooking a tropical island arena with a shrinking storm wall and a falling supply crate" loading="eager" />
-        <span class="badge">Game 04 · Battle Royale / Godot</span>
-        <span class="key" aria-hidden="true">4</span>
+        <span class="badge" data-i18n="badge_island">খেলা ০৪ · ব্যাটল রয়্যাল / Godot</span>
+        <span class="key" aria-hidden="true" data-key="4">৪</span>
       </div>
       <div class="body">
         <h2>ISLAND <span class="accent">ZERO</span></h2>
-        <p class="desc">Md. Shourov's offline 3D battle royale, built with the Godot engine. Drop onto the island alone against AI bots, loot weapons and gear, outrun the shrinking zone, and be the last one standing.</p>
+        <p class="desc" data-i18n-html="desc_island">মোঃ শৌরভের নিজের অফলাইন 3D ব্যাটল রয়্যাল, Godot ইঞ্জিনে বানানো। একা দ্বীপে নামুন AI বটদের বিরুদ্ধে, অস্ত্র লুট করুন, সংকুচিত জোন থেকে দৌড়ান — শেষে একজনই দাঁড়িয়ে থাকবে, আশা করি সেটা আপনি।</p>
         <ul class="tags">
           <li>Single-player vs AI bots</li><li>Shrinking zone</li><li>Loot &amp; survive</li><li>Godot Web build</li><li>~40 MB download</li>
         </ul>
-        <span class="play">Play Island Zero <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="play"><span data-i18n="play_island">আইল্যান্ড জিরো খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
 
     <a class="card tong" href="./tong/" aria-label="Play Tong, The Last Cha Stall">
       <div class="art">
         <img src="./tong/assets/dawn-stall.webp" alt="A beloved Dhaka cha stall at dawn, kettle steaming as the city wakes" loading="eager" />
-        <span class="badge">Game 05 · Management / Cha</span>
-        <span class="key" aria-hidden="true">5</span>
+        <span class="badge" data-i18n="badge_tong">খেলা ০৫ · ম্যানেজমেন্ট / চা</span>
+        <span class="key" aria-hidden="true" data-key="5">৫</span>
       </div>
       <div class="body">
         <h2>TONG <span class="accent">টং</span></h2>
-        <p class="desc">Fourteen days to save your uncle's Dhaka cha stall from the BeanBros coffee chain — then buy the corner. Work the morning bazaar, hit the perfect pour, and keep the regulars coming through rain, load-shedding and Eid rush. Fully playable in English or বাংলা.</p>
+        <p class="desc" data-i18n-html="desc_tong">চৌদ্দ দিনে চাচার টংকে BeanBros কফি চেইনের হাত থেকে বাঁচান — তারপর কোণাটাই কিনে ফেলুন। সকালে বাজার, নিখুঁত ঢালাই, বৃষ্টি-লোডশেডিং-ঈদের ভিড়েও নিয়মিতদের খুশি রাখুন। কফি ৩০০ টাকা? আমাদের চা ৪০!</p>
         <ul class="tags">
           <li>14 days</li><li>12 recipes</li><li>8 regulars</li><li>English / বাংলা</li><li>Keyboard / touch</li>
         </ul>
-        <span class="play">Play Tong <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="play"><span data-i18n="play_tong">টং খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
   </section>
 
   <footer>
-    <p>Imaginary Projects by <a href="https://github.com/Shourov735">Md. Shourov</a> · <a href="https://github.com/Shourov735/imaginary-projects">Source on GitHub</a></p>
-    <p class="hint">Tip: press <strong>1</strong>–<strong>5</strong> on your keyboard to jump straight into a game. More imaginary worlds will move in here over time.</p>
+    <p data-i18n-html="footer">কাল্পনিক প্রকল্প — বানিয়েছেন <a href="https://github.com/Shourov735">মোঃ শৌরভ</a> · <a href="https://github.com/Shourov735/imaginary-projects">গিটহাবে সোর্স</a> · কোনো খেলায় চা ফ্রি নয়, দুঃখিত।</p>
+    <p class="hint" data-i18n-html="hint">টিপস: কিবোর্ডে <strong>১</strong>–<strong>৫</strong> চাপলেই সরাসরি খেলায় ঢুকে যাবেন। আরও কাল্পনিক জগৎ আসছে — ভাড়া ছাড়াই থাকবে তারা।</p>
   </footer>
 </main>
+<script>
+  var I18N = {
+    bn: {
+      title: 'কাল্পনিক প্রকল্প — কোন খেলাটা খেলবেন?',
+      kicker: 'কাল্পনিক প্রকল্প · Imaginary Projects',
+      h1: 'আজ কোন খেলাটা<br /><span class="bn">খেলবেন?</span>',
+      question: 'এক ছাদের নিচে পাঁচটা পাগলামি। <strong>একটা বেছে নিন</strong> — বৃষ্টির ওপরে স্মৃতির হাট, নিয়নের নিচে গোলাগুলি, ঝড়ে ট্যাক্সি, দ্বীপে শেষ মানুষ, নাকি কফির দোকানের বিরুদ্ধে টংয়ের যুদ্ধ। চা ঠান্ডা হওয়ার আগেই সিদ্ধান্ত নিন।',
+      badge_ulto: 'খেলা ০১ · গল্প / দরদাম', badge_neon: 'খেলা ০২ · অ্যাকশন / শুটার / RPG', badge_brishti: 'খেলা ০৩ · ড্রাইভিং / Three.js', badge_island: 'খেলা ০৪ · ব্যাটল রয়্যাল / Godot', badge_tong: 'খেলা ০৫ · ম্যানেজমেন্ট / চা',
+      desc_ulto: 'ঢাকার ওপরে ভাসমান রাতের হাট, শুধু বৃষ্টি হলেই আসে — কিন্তু বৃষ্টি থেমে গেছে, আপনি আকাশে আটকা, আর এখন <em>আপনিই</em> দোকান। তিন রাতে নিজের স্মৃতি বেচে রিকশা ভাড়া জোগাড় করুন। দাদির গলার স্মৃতিটা বেচবেন না যেন!',
+      desc_neon: 'হাই-টেক, রুক্ষ, আর একটু বেশি নিয়ন। আটটা জেলা জুড়ে টুইন-স্টিক গোলাগুলি — ক্লাস, অগমেন্ট, কালোবাজার, আর একটা Humanity মিটার যেটা আপনার প্রতিটা সিদ্ধান্তে ভ্রু কুঁচকায়।',
+      desc_brishti: 'ঢাকার শেষ হলুদ ট্যাক্সি, মাঝরাতে বৃষ্টিভেজা এক্সপ্রেসওয়ে, আর যাত্রীরা অপেক্ষা করছে। বাস-ট্রাক-সিএনজি-রিকশার ফাঁক দিয়ে গলে যান, হর্নে রিকশা সরান, ফার্মগেট থেকে যাত্রাবাড়ী — জ্যাম এখানে শুধু শত্রু, বন্ধু নয়।',
+      desc_island: 'মোঃ শৌরভের নিজের অফলাইন 3D ব্যাটল রয়্যাল, Godot ইঞ্জিনে বানানো। একা দ্বীপে নামুন AI বটদের বিরুদ্ধে, অস্ত্র লুট করুন, সংকুচিত জোন থেকে দৌড়ান — শেষে একজনই দাঁড়িয়ে থাকবে, আশা করি সেটা আপনি।',
+      desc_tong: 'চৌদ্দ দিনে চাচার টংকে BeanBros কফি চেইনের হাত থেকে বাঁচান — তারপর কোণাটাই কিনে ফেলুন। সকালে বাজার, নিখুঁত ঢালাই, বৃষ্টি-লোডশেডিং-ঈদের ভিড়েও নিয়মিতদের খুশি রাখুন। কফি ৩০০ টাকা? আমাদের চা ৪০!',
+      play_ulto: 'উল্টো হাট খেলুন', play_neon: 'নিয়ন ভেসপার খেলুন', play_brishti: 'বৃষ্টি রান খেলুন', play_island: 'আইল্যান্ড জিরো খেলুন', play_tong: 'টং খেলুন',
+      footer: 'কাল্পনিক প্রকল্প — বানিয়েছেন <a href="https://github.com/Shourov735">মোঃ শৌরভ</a> · <a href="https://github.com/Shourov735/imaginary-projects">গিটহাবে সোর্স</a> · কোনো খেলায় চা ফ্রি নয়, দুঃখিত।',
+      hint: 'টিপস: কিবোর্ডে <strong>১</strong>–<strong>৫</strong> চাপলেই সরাসরি খেলায় ঢুকে যাবেন। আরও কাল্পনিক জগৎ আসছে — ভাড়া ছাড়াই থাকবে তারা।'
+    },
+    en: {
+      title: 'Imaginary Projects — Pick a Game',
+      kicker: 'Imaginary Projects · কাল্পনিক প্রকল্প',
+      h1: 'Which game do<br />you want to <span class="bn">play?</span>',
+      question: 'Five kinds of nonsense under one roof. <strong>Pick one</strong> — a memory market above the rain, gunfire below the neon, a taxi through the storm, the last human on an island, or a cha stall at war with a coffee chain. Decide before the tea goes cold.',
+      badge_ulto: 'Game 01 · Story / Haggling', badge_neon: 'Game 02 · Action / Shooter / RPG', badge_brishti: 'Game 03 · Driving / Three.js', badge_island: 'Game 04 · Battle Royale / Godot', badge_tong: 'Game 05 · Management / Cha',
+      desc_ulto: 'A floating night market above Dhaka that appears only when it rains — except the rain stopped, you are stranded in the sky, and now <em>you</em> are the stall. Sell your own memories across three nights to earn the rickshaw fare home. Just do not sell grandmother\u2019s voice.',
+      desc_neon: 'High-tech, gritty, and slightly too much neon. Twin-stick gunfire across eight districts — classes, augments, a black market, and a Humanity meter that raises an eyebrow at every decision you make.',
+      desc_brishti: 'Dhaka\u2019s last yellow taxi, a rain-slick expressway at midnight, and passengers waiting. Slip between buses, trucks, CNGs and rickshaws, honk rickshaws aside, Farmgate to Jatrabari — traffic here is only ever the enemy.',
+      desc_island: 'Md. Shourov\u2019s own offline 3D battle royale, built with Godot. Drop alone against AI bots, loot weapons, outrun the shrinking zone — one person left standing, ideally you.',
+      desc_tong: 'Fourteen days to save your uncle\u2019s cha stall from the BeanBros coffee chain — then buy the corner. Morning bazaar, perfect pours, regulars through rain, load-shedding and Eid rush. Their coffee is ৳300. Our cha is ৳40.',
+      play_ulto: 'Play Ulto Haat', play_neon: 'Play Neon Vesper', play_brishti: 'Play Brishti Run', play_island: 'Play Island Zero', play_tong: 'Play Tong',
+      footer: 'Imaginary Projects by <a href="https://github.com/Shourov735">Md. Shourov</a> · <a href="https://github.com/Shourov735/imaginary-projects">Source on GitHub</a> · No game includes free tea, sorry.',
+      hint: 'Tip: press <strong>1</strong>–<strong>5</strong> to jump straight into a game. More imaginary worlds are moving in — rent-free, obviously.'
+    }
+  };
+  var BN_DIGITS = {'1':'১','2':'২','3':'৩','4':'৪','5':'৫'};
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.title = I18N[lang].title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = I18N[lang][el.getAttribute('data-i18n')]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = I18N[lang][el.getAttribute('data-i18n-html')]; });
+    document.querySelectorAll('[data-key]').forEach(function (el) { el.textContent = lang === 'bn' ? BN_DIGITS[el.getAttribute('data-key')] : el.getAttribute('data-key'); });
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) { btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('imaginary-projects-lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang-btn')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('imaginary-projects-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'bn');
+</script>
 <script>
   document.addEventListener('keydown', function (event) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
