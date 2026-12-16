@@ -4,6 +4,13 @@ A growing collection of imaginary projects by [Md. Shourov](https://github.com/S
 
 Each project lives in its own folder and is meant to be opened, played with, and extended. New imaginary projects get added here over time.
 
+## Play online
+
+**[▶ Open the game picker](https://shourov735.github.io/imaginary-projects/)** — choose which game to play:
+
+- [Play Ulto Haat](https://shourov735.github.io/imaginary-projects/ulto-haat/)
+- [Play NEON VESPER: PROTOCOL MIRAGE](https://shourov735.github.io/imaginary-projects/neon-vesper-protocol-mirage/)
+
 ## Projects
 
 | Project | What it is | Status |
@@ -16,7 +23,7 @@ Each project lives in its own folder and is meant to be opened, played with, and
 1. Copy [`_template/`](./_template/) to a new kebab-case folder, e.g. `my-new-world/`.
 2. Put the project inside that folder. A self-contained `index.html` is preferred for web prototypes so it runs anywhere with no build step.
 3. Fill in the folder's `README.md`: what it is, how to run/play it, and what could grow next.
-4. Add a row for it in the table above.
+4. Add a row for it in the table above, and a card for it on the game-picker home page (`index.html` in the repo root).
 
 ## Conventions
 
