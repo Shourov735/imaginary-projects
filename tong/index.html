@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>TONG — The Last Cha Stall</title>
-<meta name="description" content="Seven days to save Dhaka's most beloved tea stall. Brew to order, time the kettle, and earn the rent before BeanBros takes the corner." />
+<meta name="description" content="Two weeks to save Dhaka's most beloved tea stall. Earn the rent, face BeanBros across the street, master twelve recipes, and buy the corner." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{
   --bg:#0b2620; --bg2:#0e3229; --panel:#123c31; --panel2:#17503f;
@@ -256,7 +256,43 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+.week-banner{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.week-banner img{display:block;width:100%;height:210px;object-fit:cover;object-position:center 42%}
+.week-banner .wb-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,26,21,.88),rgba(6,26,21,.25) 65%,transparent)}
+.week-banner .wb-text{position:absolute;left:20px;bottom:16px;right:20px;max-width:560px}
+.week-banner h3{font-size:clamp(1.4rem,4vw,2rem);color:#fff}
+.week-banner p{margin:4px 0 0;color:#ffeec9}
+.quest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 22px}
+.quest{background:rgba(253,243,220,.06);border:1px dashed rgba(245,166,35,.55);border-radius:14px;padding:14px 16px}
+.quest b{display:block;font-family:"Baloo Da 2",sans-serif;font-size:1.02rem}
+.quest span{font-size:.88rem;color:var(--muted)}
+.quest .q-reward{color:var(--amber2);font-weight:800}
+.price-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 22px}
+.haggle-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px}
+.haggle-row .note{color:var(--muted);font-size:.92rem}
+.buy-row{display:flex;gap:7px;margin-top:auto}
+.buy-row button{flex:1}
+.buy-row button.bulk{background:#0c5c4c}
+.shop-item button{margin-top:0}
+.chart{display:flex;align-items:flex-end;gap:8px;height:118px;margin:14px 0 6px;padding:12px 14px 8px;
+  background:rgba(253,243,220,.06);border:1px solid var(--line);border-radius:16px}
+.chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;min-width:0}
+.chart .bar{width:min(38px,80%);border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--amber2),var(--teal));min-height:5px}
+.chart .bar-lab{font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.chart .bar-val{font-size:.7rem;color:var(--cream);font-weight:700;white-space:nowrap}
+.quest-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.quest-results .qr{border-radius:12px;padding:11px 14px;font-weight:600;background:rgba(253,243,220,.06);border:1px solid var(--line)}
+.quest-results .qr.done{border-color:var(--teal);background:rgba(31,163,140,.16)}
+.quest-results .qr.missed{opacity:.72}
+.hearts{color:var(--red);font-size:.82rem;letter-spacing:1px}
+.ochip.group{background:#e8d7f2;border-color:#c4a6e0;color:#4b2a6b}
+.rush-chip{background:rgba(214,69,51,.85)!important;border-color:rgba(255,207,92,.7)!important;color:#fff}
+.snack-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
 @media (max-width:820px){
+  .quest-grid{grid-template-columns:1fr}
+  .price-row{grid-template-columns:1fr}
+  .week-banner img{height:170px}
   .title-grid{grid-template-columns:1fr}
   .how{grid-template-columns:1fr 1fr}
   .station{grid-template-columns:1fr}
@@ -279,9 +315,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
   .cust .face{flex-basis:42px;width:42px;height:42px}
   .btn.big{width:100%}
 }
+
+.wrap{padding-top:64px}
+.hud{top:56px}
+#lang-toggle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:80;
+  display:flex;background:rgba(8,36,29,.92);border:1px solid rgba(245,166,35,.6);border-radius:999px;
+  padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+#lang-toggle button{border:none;background:transparent;color:var(--cream);font-weight:700;font-size:.92rem;
+  border-radius:999px;padding:7px 16px;min-height:40px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+#lang-toggle button.on{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#3a2403}
+body.lang-bn{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif}
+body.lang-bn h1,body.lang-bn h2,body.lang-bn h3,body.lang-bn .display,body.lang-bn .btn,
+body.lang-bn .diff-btn b,body.lang-bn .up-item b,body.lang-bn .stat .val,body.lang-bn .hud .h-val,
+body.lang-bn .rank-badge,body.lang-bn .quest b{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif}
+@media (max-width:430px){.wrap{padding-top:60px}#lang-toggle button{padding:7px 13px}}
 </style>
 </head>
 <body>
+<div id="lang-toggle" role="group" aria-label="Language / ভাষা">
+  <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
+  <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+</div>
 <main class="wrap" id="app">
 <!-- ============ TITLE ============ -->
 <section class="screen active" id="screen-title" aria-label="Title screen">
@@ -291,22 +345,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
     <div class="hero-text">
       <div class="kicker">Imaginary Project No. 5 · A cha-stall story</div>
       <h1>TONG <span class="bn-title">টং</span></h1>
-      <div class="tag">The Last Cha Stall — seven days to earn the rent, or BeanBros takes the corner.</div>
+      <div class="tag">The Last Cha Stall — earn the rent in Week 1, then out-brew BeanBros across the street in Week 2.</div>
     </div>
   </div>
   <div class="trim" style="margin-top:14px" aria-hidden="true"></div>
 
   <div class="title-grid">
     <div class="card story">
-      <h3 style="font-size:1.35rem;margin-bottom:8px">Mama's stall, your seven days</h3>
+      <h3 style="font-size:1.35rem;margin-bottom:8px">Mama's stall, your fourteen days</h3>
       <p>For thirty years, your uncle's <strong>tong</strong> under the banyan tree has been Dhaka's unofficial parliament — rickshaw pullers, students, poets and traffic police all settle the nation's problems over his cha.</p>
       <p>Now Mama is in hospital, the market committee wants <strong>৳2,000 rent in seven days</strong>, and a glossy coffee chain called <strong>BeanBros</strong> is measuring the corner for a drive-through.</p>
-      <p>You have his kettle, his regulars, and one week. Brew well, waste nothing, and keep the adda alive.</p>
+      <p>Save the stall and the story grows: BeanBros opens <strong>across the street</strong>, Mama comes home, and you get a second week to raise the lease deposit and buy the corner for good. Group adda orders, daily quests, rush-hour surges, recipe mastery and regulars who remember everything.</p>
       <div class="goal-strip">
-        <span class="chip">Goal: ৳2,000 by Day 7</span>
-        <span class="chip">7 days · rain, exams, cricket</span>
-        <span class="chip">8 recipes to unlock</span>
-        <span class="chip">Regulars with long memories</span>
+        <span class="chip">Week 1: ৳2,000 rent by Day 7</span>
+        <span class="chip">Week 2: buy the corner by Day 14</span>
+        <span class="chip">12 recipes · 4 snacks</span>
+        <span class="chip">Adda group orders &amp; daily quests</span>
+        <span class="chip">8 regulars with long memories</span>
       </div>
       <p class="small" id="best-line" style="margin-top:12px;color:var(--ink-soft)"></p>
     </div>
@@ -331,7 +386,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
     <div class="step"><div class="num">1</div><h3>Take the order</h3><p>Tap a customer. Their ticket shows the drink, any snack, and quirks like <em>chini chara</em> — no sugar.</p></div>
     <div class="step"><div class="num">2</div><h3>Build the cup</h3><p>Add ingredients from your stock. Every spoon costs you at the morning bazaar, so waste hurts.</p></div>
     <div class="step"><div class="num">3</div><h3>Time the kettle</h3><p>Boil, then pour inside the green zone. Too early is weak, too late is bitter — perfect pours build combo tips.</p></div>
-    <div class="step"><div class="num">4</div><h3>Save the tong</h3><p>Spend mornings on stock and upgrades, help your regulars, and reach ৳2,000 before the landlord arrives on Day 7.</p></div>
+    <div class="step"><div class="num">4</div><h3>Save the tong — twice</h3><p>Haggle at the bazaar, set your prices, chase daily quests, and reach ৳2,000 by Day 7. Then Week 2: BeanBros opens opposite, and the lease deposit is due on Day 14.</p></div>
   </div>
 </section>
 
@@ -345,6 +400,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
     <button class="btn big" id="btn-open-shift">Open the stall</button>
   </div>
   <div class="event-banner" id="event-banner"></div>
+  <div class="week-banner" id="week-banner" style="display:none"></div>
   <div class="stats-strip">
     <div class="stat"><div class="lab">Your taka</div><div class="val" id="m-taka">৳450</div>
       <div class="rent-bar" aria-hidden="true"><i id="m-rent-fill" style="width:22%"></i></div>
@@ -356,8 +412,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
 
   <div id="choice-slot"></div>
 
+  <h3 class="sec-title">Today's quests</h3>
+  <p class="sec-sub">Three small promises to the para. Finish them by shutters-down for the reward.</p>
+  <div class="quest-grid" id="quest-grid"></div>
+
+  <h3 class="sec-title">Today's prices</h3>
+  <p class="sec-sub">Mama always said a price is a mood. Pick today's.</p>
+  <div class="price-row" id="price-row" role="group" aria-label="Price stance"></div>
+
   <h3 class="sec-title">Bazaar — today's prices</h3>
-  <p class="sec-sub">Prices swing every morning. Milk and malai spoil overnight unless you own the fridge. <span id="stock-warn" style="color:var(--warn);font-weight:700"></span></p>
+  <p class="sec-sub">Prices swing every morning. Milk, malai and pudina spoil overnight unless you own the fridge. Buying double bundles saves 10%. <span id="stock-warn" style="color:var(--warn);font-weight:700"></span></p>
+  <div class="haggle-row" id="haggle-row"></div>
   <div class="shop-grid" id="shop-grid"></div>
 
   <h3 class="sec-title">Improve the tong</h3>
@@ -385,11 +450,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
   </div>
 
   <div class="scene" id="scene">
-    <img src="assets/dawn-stall.webp" alt="" />
+    <img id="scene-img" src="assets/dawn-stall.webp" alt="" />
     <div class="scene-veil"></div>
     <div class="scene-label">
       <span class="clock-chip" id="scene-event">Reopening Day</span>
       <span class="clock-chip" id="scene-queue">Queue: 0</span>
+      <span class="clock-chip rush-chip" id="scene-rush" style="display:none"></span>
     </div>
   </div>
 
@@ -438,6 +504,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
   <div class="trim" aria-hidden="true"></div>
   <p id="sum-story" style="font-size:1.08rem;max-width:720px"></p>
   <div class="sum-grid" id="sum-grid"></div>
+
+  <div class="quest-results" id="sum-quests"></div>
+  <h3 class="sec-title">The week's takings</h3>
+  <div class="chart" id="sum-chart" aria-label="Daily earnings chart"></div>
   <h3 class="sec-title">Seals of the tong</h3>
   <div class="seal-row" id="sum-seals"></div>
   <div class="btn-row">
@@ -448,7 +518,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
 <!-- ============ ENDING ============ -->
 <section class="screen" id="screen-ending" aria-label="Ending">
   <div class="ending-hero">
-    <img src="assets/dusk-celebration.webp" alt="Regulars raising glasses of cha outside the tong at golden dusk" />
+    <img id="end-img" src="assets/dusk-celebration.webp" alt="Regulars raising glasses of cha outside the tong at golden dusk" />
     <div class="veil"></div>
     <div class="e-text">
       <div class="kicker" style="letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--amber2)" id="end-kicker">Day 7 · Dusk</div>
@@ -458,9 +528,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
   </div>
   <p id="end-story" style="font-size:1.1rem;max-width:760px;margin-top:18px"></p>
   <div class="sum-grid" id="end-grid"></div>
+
+  <h3 class="sec-title">Takings, day by day</h3>
+  <div class="chart" id="end-chart" aria-label="Daily earnings chart"></div>
   <h3 class="sec-title">Seals of the tong</h3>
   <div class="seal-row" id="end-seals"></div>
   <div class="btn-row">
+    <button class="btn big" id="btn-week2" style="display:none">Continue — Week 2: BeanBros opens</button>
     <button class="btn big" id="btn-again">Run the tong again</button>
     <button class="btn ghost" id="btn-ledger">Download the ledger</button>
   </div>
@@ -482,9 +556,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
 
 <div class="overlay" id="overlay-recipes" role="dialog" aria-modal="true" aria-label="Recipe book">
   <div class="sheet">
-    <h2>Mama's recipe book</h2>
+    <h2>Mama's book — recipes &amp; regulars</h2>
     <p style="color:var(--ink-soft);margin-top:0">New recipes unlock as the week goes on. Quirks: <b>chini chara</b> = leave the sugar out · <b>double ada</b> = two ginger · <b>extra malai</b> = two malai.</p>
     <div id="recipe-list"></div>
+    <h3 style="margin:18px 0 4px;font-size:1.2rem">The regulars</h3>
+    <div id="regular-list"></div>
     <div class="btn-row"><button class="btn" id="btn-close-recipes">Close the book</button></div>
   </div>
 </div>
@@ -496,6 +572,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber2);outline-off
 "use strict";
 /* ================= DATA ================= */
 var RENT = 2000;
+var WEEK2_GOAL = 2400;
 var ING = {
   tea:    {name:"Cha Pata", bn:"চা পাতা", color:"#7a4a21", bundle:10, base:60},
   milk:   {name:"Dudh",     bn:"দুধ",    color:"#f3e9d2", bundle:10, base:120},
@@ -505,10 +582,14 @@ var ING = {
   malai:  {name:"Malai",    bn:"মালাই",  color:"#e8a04c", bundle:6,  base:90},
   spice:  {name:"Moshla",   bn:"মসলা",   color:"#b3542e", bundle:6,  base:60},
   coffee: {name:"Coffee",   bn:"কফি",    color:"#3b2416", bundle:6,  base:120},
+  gur:    {name:"Gur",      bn:"গুড়",    color:"#a8641e", bundle:6,  base:70},
+  pudina: {name:"Pudina",   bn:"পুদিনা",  color:"#3f9e4d", bundle:6,  base:50},
   biscuit:{name:"Biscuit",  bn:"বিস্কুট", color:"#d9a45b", bundle:8,  base:80},
-  singara:{name:"Singara",  bn:"সিঙাড়া", color:"#c97b2d", bundle:8,  base:120}
+  singara:{name:"Singara",  bn:"সিঙাড়া", color:"#c97b2d", bundle:8,  base:120},
+  puri:   {name:"Puri",     bn:"পুরি",    color:"#e0aa4e", bundle:8,  base:100},
+  cake:   {name:"Cake",     bn:"কেক",     color:"#e88ca0", bundle:8,  base:110}
 };
-var ING_KEYS = ["tea","milk","sugar","ginger","lemon","malai","spice","coffee"];
+var ING_KEYS = ["tea","milk","sugar","ginger","lemon","malai","spice","coffee","gur","pudina"];
 var RECIPES = {
   rong:   {name:"Rong Cha",     bn:"রং চা",     price:25,  day:1, ing:{tea:1,sugar:1},                    desc:"Clear, strong, honest."},
   dudh:   {name:"Dudh Cha",     bn:"দুধ চা",    price:40,  day:1, ing:{tea:1,milk:1,sugar:1},             desc:"The para's daily bread."},
@@ -517,11 +598,22 @@ var RECIPES = {
   malai:  {name:"Malai Cha",    bn:"মালাই চা",  price:65,  day:3, ing:{tea:1,milk:1,malai:1},             desc:"Thick enough to stand a spoon in."},
   masala: {name:"Masala Cha",   bn:"মসলা চা",   price:60,  day:3, ing:{tea:1,milk:1,spice:1,sugar:1},     desc:"Cardamom warmth, Mama's pride."},
   coffee: {name:"Coffee",       bn:"কফি",       price:80,  day:4, ing:{coffee:1,milk:1,sugar:1},          desc:"For the BeanBros defectors."},
-  special:{name:"Tong Special", bn:"টং স্পেশাল", price:100, day:5, ing:{tea:1,milk:1,malai:1,spice:1,ginger:1}, desc:"Five layers. Legend in a glass."}
+  special:{name:"Tong Special", bn:"টং স্পেশাল", price:100, day:5, ing:{tea:1,milk:1,malai:1,spice:1,ginger:1}, desc:"Five layers. Legend in a glass."},
+  gurcha: {name:"Gur Cha",      bn:"গুড় চা",   price:55,  day:8,  ing:{tea:1,milk:1,gur:1},               desc:"Date-palm jaggery, winter in a glass."},
+  pudina: {name:"Pudina Lebu",  bn:"পুদিনা লেবু",price:50,  day:9,  ing:{tea:1,lemon:1,pudina:1,sugar:1},   desc:"Cool enough to forgive Dhaka traffic."},
+  coldcoffee:{name:"Cold Coffee",bn:"কোল্ড কফি",price:95,  day:10, ing:{coffee:1,milk:1,malai:1},           desc:"BeanBros charges triple. You charge fairly."},
+  homecoming:{name:"Mama's Homecoming", bn:"মামার স্পেশাল", price:130, day:12, ing:{tea:1,milk:1,malai:1,gur:1,spice:1}, desc:"Mama's own recipe, finally written down."}
 };
 var SNACKS = {
   biscuit:{name:"Biscuit", price:20, day:1},
-  singara:{name:"Singara", price:35, day:4}
+  singara:{name:"Singara", price:35, day:4},
+  puri:{name:"Puri", price:30, day:8},
+  cake:{name:"Cake", price:40, day:10}
+};
+var PRICE_STANCES = {
+  para:{label:"Para Prices", price:0.9, patience:1.14, spawn:0.9, tip:0.95, desc:"10% cheaper. Longer patience, busier stools, thinner tips."},
+  mama:{label:"Mama's Prices", price:1, patience:1, spawn:1, tip:1, desc:"Fair and familiar. The way it has always been."},
+  festival:{label:"Festival Prices", price:1.16, patience:0.87, spawn:1.13, tip:1.14, desc:"16% dearer. Fewer, richer, less patient guests."}
 };
 var DIFFS = {
   relaxed:{label:"Para Adda",    patience:1.45, spawn:1.25, tip:0.9,  duration:112},
@@ -535,7 +627,13 @@ var UPGRADES = [
   {id:"helper",  name:"Raju, the Helper",cost:500, desc:"Every so often Raju serves a snack-only order himself, or brings water to calm the most impatient guest."},
   {id:"radio",   name:"Old Radio",       cost:250, desc:"Rabindra Sangeet on FM. Everyone's patience drains 20% slower."},
   {id:"fridge",  name:"Second-hand Fridge",cost:300, desc:"Milk and malai stop spoiling overnight. The bazaar stops robbing you."},
-  {id:"premium", name:"Sreemangal Leaves",cost:350, desc:"First-flush tea leaves. Every cup tastes richer — tips +12%."}
+  {id:"premium", name:"Sreemangal Leaves",cost:350, desc:"First-flush tea leaves. Every cup tastes richer — tips +12%."},
+  {id:"twin",    name:"Twin Burner",     cost:450, minDay:8, desc:"Week 2: a second burner under the big kettle. Boils faster, wider perfect-pour zone."},
+  {id:"case",    name:"Glass Case Deluxe",cost:350, minDay:8, desc:"Week 2: lit shelves for the snacks. Everything from the case sells for 20% more."},
+  {id:"lights",  name:"Festival Lights", cost:400, minDay:8, desc:"Week 2: strings of bulbs across the banyan. Guests arrive faster and tip 8% prouder."},
+  {id:"filter",  name:"Water Filter",    cost:380, minDay:8, desc:"Week 2: clean water, forgiving cups. Customers rarely refuse a slightly wrong glass."},
+  {id:"bike",    name:"Delivery Bicycle",cost:500, minDay:9, desc:"Week 2: Raju runs adda orders across the para. Group bonuses and quest rewards grow."},
+  {id:"armchair",name:"Mama's Armchair", cost:300, minDay:10, desc:"Week 2: a throne by the counter. Reputation quietly rises every morning it is occupied."}
 ];
 var DAYS = [
   null,
@@ -552,7 +650,21 @@ var DAYS = [
   {name:"Eid Shopping Rush", event:"The bazaar overflows", desc:"Shoppers, tourists, and a famous tea connoisseur are all rumoured to be in the para. Rich tips for a rich cup.",
    spawn:0.84, patience:0.95, tip:1.15, boil:1.0, rain:false, dim:false, unlock:"—"},
   {name:"Landlord's Day", event:"Rent due at dusk", desc:"The committee man comes at sunset with his ledger — and BeanBros' lawyer. Every regular you have ever served knows what today means.",
-   spawn:0.86, patience:1.0, tip:1.1, boil:1.0, rain:false, dim:false, unlock:"—"}
+   spawn:0.86, patience:1.0, tip:1.1, boil:1.0, rain:false, dim:false, unlock:"—"},
+  {name:"BeanBros Opens", event:"Across the street", desc:"Cold glass, colder lattes, a loyalty app. Half the para goes to look — then comes back for gur cha and gossip. The lease deposit is due on Day 14.",
+   spawn:0.9, patience:0.98, tip:1.1, boil:1.0, rain:false, dim:false, unlock:"Gur Cha · Puri"},
+  {name:"Delivery Rush", event:"Riders everywhere", desc:"Delivery riders discover your counter is faster than any app. They order big, tip fast, and never sit down. Pudina lebu joins the menu.",
+   spawn:0.8, patience:0.9, tip:1.15, boil:1.0, rain:false, dim:false, unlock:"Pudina Lebu Cha"},
+  {name:"The Viral Video", event:"A million views", desc:"Someone filmed your perfect pour. Influencers, cold coffee, and a queue of people holding phones instead of patience.",
+   spawn:0.78, patience:0.92, tip:1.25, boil:1.0, rain:false, dim:false, unlock:"Cold Coffee · Cake"},
+  {name:"Boishakh Fair", event:"New year crowds", desc:"Red-and-white crowds, panta and hilsa at dawn, and everyone thirsty by ten. Festival hearts, festival tips.",
+   spawn:0.82, patience:1.02, tip:1.2, boil:1.0, rain:false, dim:false, unlock:"—"},
+  {name:"Mama Comes Home", event:"The kettle's owner returns", desc:"Mama walks in with his hospital bag, inspects your pour, and — miracle — nods. Today he teaches you the Homecoming Special.",
+   spawn:0.85, patience:1.08, tip:1.15, boil:1.0, rain:false, dim:false, unlock:"Mama's Homecoming"},
+  {name:"Nor'wester", event:"Storm over the para", desc:"A kalboishakhi tears through: rain sideways, signboards rattling, and every soaked soul in Dhaka under your tin roof.",
+   spawn:0.8, patience:1.15, tip:1.1, boil:1.12, rain:true, dim:false, unlock:"—"},
+  {name:"Lease Day", event:"Buy the corner", desc:"The committee sells the corner lease at dusk. BeanBros has a briefcase. You have fourteen days of steam, and the whole para behind you.",
+   spawn:0.84, patience:1.0, tip:1.15, boil:1.0, rain:false, dim:false, unlock:"—"}
 ];
 var TYPES = {
   rickshaw:{label:"Rickshaw puller", patience:46, tip:0.55, skin:"#8d5a33", hair:"cap",  pref:["rong","lebu","dudh"],
@@ -598,7 +710,15 @@ var TYPES = {
   vip:{label:"Tea connoisseur", patience:38, tip:2.6, skin:"#b57a4e", hair:"beard", pref:["special","masala"],
     say:["I judge cha for a living. Impress me.","They say the Tong Special is a legend. Prove it."],
     thanks:["Flawless. The legend is real.","I shall write about this cup."],
-    angry:["A legend should not keep me waiting."]}
+    angry:["A legend should not keep me waiting."]},
+  rider:{label:"Delivery rider", patience:24, tip:1.25, skin:"#96613a", hair:"cap", pref:["coffee","ada","coldcoffee","dudh"],
+    say:["Quick cup, bhai — three deliveries waiting.","Cha between orders. Make it fly."],
+    thanks:["Faster than the app. Respect.","Fuelled. Back on the road!"],
+    angry:["Order's late, bhai. Gotta go!"]},
+  influencer:{label:"Influencer", patience:34, tip:2.1, skin:"#e3b58c", hair:"bun", pref:["coldcoffee","special","homecoming","malai"],
+    say:["Your pour went viral. Do it again for my camera?","One aesthetic cup, please. For the followers."],
+    thanks:["This is going straight to my story.","Worth every view. Iconic stall."],
+    angry:["My battery — and patience — are dead."]}
 };
 var NAMES = {
   rickshaw:["Sumon","Kamal","Babul","Rasel","Jewel","Naim"],
@@ -611,7 +731,9 @@ var NAMES = {
   nurse:["Sharmin","Nasrin","Farhana","Rina","Tania"],
   fan:["Arif","Tanvir","Imran","Naim","Anika","Mitu"],
   tourist:["Emma","Lukas","Yuki","Carlos","Priya from Kolkata"],
-  vip:["Mr. Chowdhury"]
+  vip:["Mr. Chowdhury"],
+  rider:["Shakil","Roni","Emran","Sagor","Hridoy"],
+  influencer:["Tania Vlogs","Foodie Farhan","Dhaka Diaries","Riya Eats"]
 };
 var REGULARS = {
   rahim:{name:"Rahim", type:"rickshaw", order:"lebu", snack:"biscuit",
@@ -625,9 +747,24 @@ var REGULARS = {
   sharmin:{name:"Sharmin", type:"nurse", order:"coffee", snack:"singara",
     lines:{4:"Night shift done. Coffee and singara, please, before I fall asleep standing.",6:"Eid duty at the hospital. One strong cup first.",7:"The whole ward is rooting for this tong."}},
   vip:{name:"Mr. Chowdhury", type:"vip", order:"special", snack:null,
-    lines:{6:"I have judged cha from Sylhet to London. Let us see.",7:"I came back. That should tell you something."}}
+    lines:{6:"I have judged cha from Sylhet to London. Let us see.",7:"I came back. That should tell you something.",
+           12:"Mama's Homecoming, judged by the man himself. No pressure.",14:"I would not miss lease day for Sylhet itself."}},
+  nusrat:{name:"Nusrat", type:"nurse", order:"coldcoffee", snack:"cake",
+    lines:{8:"I quit BeanBros this morning. Their oat latte has no soul. Teach me real cha?",10:"Your cold coffee beats their whole menu. I checked twice.",14:"From their counter to yours. Best decision I ever made."}},
+  shakil:{name:"Shakil", type:"rider", order:"ada", snack:"puri",
+    lines:{9:"Every rider in the para knows this counter now, bhai.",11:"Boishakh deliveries are madness. Ada cha saves lives.",14:"We riders pooled a little something for lease day. No, take it."}}
 };
-var REGULAR_SCHEDULE = {1:["rahim","priya"],2:["dadi","kobi"],3:["priya","rahim"],4:["sharmin","dadi"],5:["kobi","priya"],6:["vip","rahim","sharmin"],7:["rahim","dadi","priya","kobi","sharmin","vip"]};
+REGULARS.rahim.lines[8]="BeanBros opened. I parked my rickshaw facing them. Let them look.";
+REGULARS.rahim.lines[12]="Mama is home! The banyan tree looks taller today.";
+REGULARS.rahim.lines[14]="Lease day, bhai. Whatever happens, we stand here.";
+REGULARS.priya.lines[10]="I saw the viral video. I was in the background, revising!";
+REGULARS.priya.lines[14]="Exam done, stall saved — best month ever, in that order.";
+REGULARS.dadi.lines[11]="Boishakh cha, baba. Sixty new years I have drunk here.";
+REGULARS.dadi.lines[14]="Buy the corner, baba. Then nobody can move us. Nobody.";
+REGULARS.kobi.lines[11]="New year, old kettle. The finest rhyme in Dhaka.";
+REGULARS.kobi.lines[14]="Today the poem gets a permanent address.";
+REGULARS.sharmin.lines[12]="Mama discharged and already inspecting the kettle. He is fine.";
+var REGULAR_SCHEDULE = {1:["rahim","priya"],2:["dadi","kobi"],3:["priya","rahim"],4:["sharmin","dadi"],5:["kobi","priya"],6:["vip","rahim","sharmin"],7:["rahim","dadi","priya","kobi","sharmin","vip"],8:["nusrat","rahim"],9:["shakil","priya"],10:["nusrat","kobi"],11:["dadi","shakil","priya"],12:["vip","rahim","sharmin"],13:["kobi","dadi","nusrat"],14:["rahim","dadi","priya","kobi","sharmin","vip","nusrat","shakil"]};
 var SEALS = [
   {id:"firstPerfect", name:"First Perfect Pour"},
   {id:"perfect10", name:"Ten Perfect Pours"},
@@ -636,7 +773,15 @@ var SEALS = [
   {id:"noWalkout", name:"Nobody Left Thirsty"},
   {id:"earn1000", name:"৳1,000 Day"},
   {id:"specialPerfect", name:"Perfect Tong Special"},
-  {id:"allRegulars", name:"Every Regular Served"}
+  {id:"allRegulars", name:"Six Regulars Served"},
+  {id:"secondWeek", name:"Into Week 2"},
+  {id:"addaHost", name:"Adda Host — Group Order"},
+  {id:"haggler", name:"Bazaar Haggler"},
+  {id:"questMaster", name:"Quest Master"},
+  {id:"recipeMaster", name:"Recipe Master"},
+  {id:"loyalPara", name:"The Loyal Para"},
+  {id:"wholePara", name:"Every Regular, Both Weeks"},
+  {id:"cornerOwner", name:"Owner of the Corner"}
 ];
 </script>
 <script>
@@ -649,17 +794,33 @@ var muted = false;
 
 function freshState(diff){
   return {
-    diff:diff, day:1, taka:450, rep:3.5,
-    stock:{tea:22,milk:16,sugar:22,ginger:8,lemon:8,malai:6,spice:8,coffee:6,biscuit:12,singara:8},
+    diff:diff, day:1, week:1, week2Goal:WEEK2_GOAL, taka:450, rep:3.5,
+    stock:{tea:22,milk:16,sugar:22,ginger:8,lemon:8,malai:6,spice:8,coffee:6,gur:0,pudina:0,biscuit:12,singara:8,puri:0,cake:0},
     upgrades:{}, market:{}, choiceDone:false, candles:false,
-    flags:{}, seals:{}, regularsServed:{},
-    totals:{served:0,perfects:0,walkouts:0,earned:0,tips:0,bestCombo:0},
+    flags:{}, seals:{}, regularsServed:{}, mastery:{}, loyalty:{}, history:[],
+    quests:[], priceStance:"mama", haggled:false, canWeek2:false, soldOutWeek2:false,
+    totals:{served:0,perfects:0,walkouts:0,earned:0,tips:0,bestCombo:0,groups:0,snacks:0,questsDone:0,rushEvents:0},
     dayStats:null, customers:[], selectedId:null, cup:{}, traySnack:null,
     boiling:null, shift:null, paused:false, custSeq:0, soldOut:false
   };
 }
 function $(id){return document.getElementById(id);}
 function taka(n){return "৳" + Math.round(n).toLocaleString("en-IN");}
+function goalAmt(){ return (G && G.week===2) ? (G.week2Goal||WEEK2_GOAL) : RENT; }
+function deadlineDay(){ return (G && G.week===2) ? 14 : 7; }
+function goalWord(){ return (G && G.week===2) ? "lease deposit" : "rent"; }
+function stance(){ return PRICE_STANCES[(G && G.priceStance) || "mama"]; }
+function masteryLevel(k){
+  var m = G && G.mastery[k]; if(!m) return 0;
+  return m.served>=25 ? 3 : m.served>=12 ? 2 : m.served>=5 ? 1 : 0;
+}
+function recipePrice(k){
+  return Math.round(RECIPES[k].price * (1 + masteryLevel(k)*0.05) * stance().price);
+}
+function snackPrice(k){
+  var mult = stance().price * ((G && G.upgrades.case) ? 1.2 : 1);
+  return Math.round(SNACKS[k].price * mult);
+}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function rand(a,b){return a + Math.random()*(b-a);}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
@@ -768,6 +929,12 @@ function ingListText(ing){
     return ING[k].name + (ing[k]>1 ? " ×"+ing[k] : "");
   }).join(" + ");
 }
+function masteryText(k){
+  if(!G || !G.mastery[k] || !G.mastery[k].served) return "";
+  var m = G.mastery[k], lvl = masteryLevel(k);
+  return ' <b>Mastery ' + "★".repeat(lvl) + "☆".repeat(3-lvl) + '</b> (' + m.served + ' served, ' + m.perfect + ' perfect' +
+    (lvl ? ', +' + (lvl*5) + '% price' : ', 5 served earns ★') + ')';
+}
 function renderRecipes(){
   var day = G ? G.day : 1;
   var html = "";
@@ -775,17 +942,25 @@ function renderRecipes(){
     var r = RECIPES[k], locked = r.day > day;
     html += '<div class="recipe-row"><div><b>' + r.name + '</b> <span class="bn">' + r.bn + '</span>' +
       (locked ? ' <span class="locked-note">— unlocks Day ' + r.day + '</span>' : '') +
-      '<div class="r-ing">' + (locked ? "Mama has not taught you this one yet." : ingListText(r.ing) + " · " + r.desc) + '</div></div>' +
-      '<div class="r-price">' + taka(r.price) + '</div></div>';
+      '<div class="r-ing">' + (locked ? "Mama has not taught you this one yet." : ingListText(r.ing) + " · " + r.desc + masteryText(k)) + '</div></div>' +
+      '<div class="r-price">' + taka(recipePrice(k)) + '</div></div>';
   });
   Object.keys(SNACKS).forEach(function(k){
     var s = SNACKS[k], locked = s.day > day;
     html += '<div class="recipe-row"><div><b>' + s.name + '</b> <span class="bn">' + ING[k].bn + '</span>' +
       (locked ? ' <span class="locked-note">— from Day ' + s.day + '</span>' : '') +
       '<div class="r-ing">' + (locked ? "The glass case is still empty here." : "Straight from the glass case onto the tray. No boiling.") + '</div></div>' +
-      '<div class="r-price">' + taka(s.price) + '</div></div>';
+      '<div class="r-price">' + taka(snackPrice(k)) + '</div></div>';
   });
   $("recipe-list").innerHTML = html;
+  $("regular-list").innerHTML = Object.keys(REGULARS).map(function(id){
+    var reg = REGULARS[id], hearts = G ? Math.min(5, G.loyalty[id]||0) : 0;
+    var met = G && G.regularsServed[id];
+    return '<div class="recipe-row"><div><b>' + reg.name + '</b> <span class="r-ing">' + TYPES[reg.type].label +
+      ' · usual: ' + RECIPES[reg.order].name + (reg.snack ? " + " + SNACKS[reg.snack].name : "") + '</span>' +
+      '<div class="r-ing">' + (met ? "Served " + (G.loyalty[id]||0) + " time(s). Loyalty brings patience and prouder tips." : "Not yet served — watch for the ★.") + '</div></div>' +
+      '<div class="hearts" aria-label="Loyalty ' + hearts + ' of 5">' + "♥".repeat(hearts) + "♡".repeat(5-hearts) + '</div></div>';
+  }).join("");
 }
 function openRecipes(){ renderRecipes(); $("overlay-recipes").classList.add("open"); sfx("click"); }
 function closeRecipes(){ $("overlay-recipes").classList.remove("open"); }
@@ -811,7 +986,31 @@ var CHOICES = {
   6:{title:"Kobi Saheb's signboard", text:"The poet offers to paint a verse across your signboard — the kind of line people photograph. He asks ৳80 for paint and, as he puts it, “immortality.”",
      opts:[
        {label:"Commission the verse — ৳80", desc:"Tips rise 8% for the rest of the week. Poetry pays.", id:"poem"},
-       {label:"Keep the plain board", desc:"Cha is the poem here.", id:"noPoem"}]}
+       {label:"Keep the plain board", desc:"Cha is the poem here.", id:"noPoem"}]},
+  8:{title:"Nusrat defects", text:"Nusrat, BeanBros' best barista, quit this morning and is standing at your counter with her apron in her bag. “Train me in real cha,” she says, “and I will tell you everything about their cold coffee.” A signing bonus of ৳150 seals it.",
+     opts:[
+       {label:"Welcome her — ৳150", desc:"Coffee and cold coffee earn prouder tips all week.", id:"nusratHire"},
+       {label:"Not today", desc:"The para whispers that you turned away a defector.", id:"nusratRefuse"}]},
+  9:{title:"Sponsor the para team", text:"The para cricket team needs jerseys for the Boishakh tournament — ৳120, with TONG টং across the chest. Half the neighbourhood will see it. The other half will hear about it.",
+     opts:[
+       {label:"Sponsor them — ৳120", desc:"Reputation soars; the stools stay busy.", id:"sponsor"},
+       {label:"Keep the taka", desc:"Jerseys do not boil water.", id:"noSponsor"}]},
+  10:{title:"The influencer's cup", text:"Tania Vlogs, two million followers, wants a free Tong Special “for exposure” — filmed, tagged, and posted before noon. Mama's rule was simple: nobody drinks free. Mama also never had two million followers.",
+     opts:[
+       {label:"On the house", desc:"The video brings a wave of new faces.", id:"influencerFree"},
+       {label:"“Exposure doesn't buy milk”", desc:"Charge her like everyone. The para will quote you for weeks.", id:"influencerCharge"}]},
+  11:{title:"The gur supplier", text:"A farmer from Jessore offers a sack of date-palm gur and a basket of pudina at bazaar-bottom prices — ৳100 the lot, today only, because his van leaves at noon.",
+     opts:[
+       {label:"Buy the lot — ৳100", desc:"Gur and pudina stock up cheap for the fair.", id:"gurDeal"},
+       {label:"Pass", desc:"The van leaves. The bazaar keeps its prices.", id:"noGurDeal"}]},
+  12:{title:"Mama's homecoming", text:"Mama is home, thinner but grinning, and the regulars want to mark it. A proper armchair by the counter costs ৳100 — or you could add two more stools for the crowd he draws, ৳250.",
+     opts:[
+       {label:"The armchair — ৳100", desc:"A throne. Reputation rises while he holds court.", id:"mamaChair"},
+       {label:"Two more stools — ৳250", desc:"A bigger queue from today onward.", id:"moreStools"}]},
+  13:{title:"The final briefcase", text:"BeanBros' lawyer returns, alone this time, with a briefcase: ৳3,000 cash for the corner, today, no questions. Tomorrow the lease is auctioned and they intend to win it anyway, he says. He is sweating through his blazer.",
+     opts:[
+       {label:"Tear up the offer", desc:"“Tomorrow, then.” The whole street hears it.", id:"refuseFinal"},
+       {label:"Take the ৳3,000", desc:"Sign, walk away, and let the glass box come.", id:"takeFinal"}]}
 };
 function applyChoice(id){
   if(id==="rahimLend"){ G.taka -= 100; G.flags.rahimLoan = true; toast("Rahim grips your hand. “Day after tomorrow, bhai. Promise.”"); }
@@ -824,11 +1023,50 @@ function applyChoice(id){
   else if(id==="takeBean"){ G.taka += 1600; G.soldOut = true; endGame(); return; }
   else if(id==="poem"){ G.taka -= 80; G.flags.poem = true; G.rep = clamp(G.rep+0.1,1,5); toast("“Where steam rises, Dhaka remembers.” People stop to read it."); }
   else if(id==="noPoem"){ toast("Kobi Saheb shrugs and orders ada cha instead."); }
+  else if(id==="nusratHire"){ G.taka -= 150; G.flags.nusrat = true; toast("Nusrat ties on Mama's spare apron. “Now — show me the kettle.”"); }
+  else if(id==="nusratRefuse"){ G.rep = clamp(G.rep-0.08,1,5); toast("Nusrat nods and drifts toward the bus stop. A missed ally."); }
+  else if(id==="sponsor"){ G.taka -= 120; G.flags.sponsor = true; G.rep = clamp(G.rep+0.25,1,5); toast("TONG টং across eleven chests. The para roars approval."); sfx("seal"); }
+  else if(id==="noSponsor"){ toast("The team plays in plain shirts. They understand. Mostly."); }
+  else if(id==="influencerFree"){ G.flags.viral = true; G.rep = clamp(G.rep+0.18,1,5); toast("Posted before noon. By evening, strangers are asking for “the viral pour.”"); }
+  else if(id==="influencerCharge"){ G.taka += 100; G.rep = clamp(G.rep+0.1,1,5); toast("She pays, films anyway, and captions it: “Worth it.”"); sfx("coin"); }
+  else if(id==="gurDeal"){ G.taka -= 100; G.stock.gur += 12; G.stock.pudina += 10; toast("Sack of gur, basket of pudina. The fair will taste of Jessore."); sfx("buy"); }
+  else if(id==="noGurDeal"){ toast("The van leaves in a cloud of dust and almost-cha."); }
+  else if(id==="mamaChair"){ G.taka -= 100; G.upgrades.armchair = true; G.rep = clamp(G.rep+0.15,1,5); toast("Mama settles in like a king reviewing his kingdom. Court is in session."); }
+  else if(id==="moreStools"){ G.taka -= 250; G.flags.extraStools = true; toast("Two more stools under the banyan. The adda grows."); }
+  else if(id==="refuseFinal"){ G.rep = clamp(G.rep+0.3,1,5); toast("You hand the briefcase back unopened. Someone starts clapping. Then everyone does — again."); sfx("seal"); }
+  else if(id==="takeFinal"){ G.taka += 3000; G.soldOut = true; G.soldOutWeek2 = true; endGame(); return; }
   G.choiceDone = true;
   renderMorning();
 }
+function makeQuests(day){
+  var pool = [
+    {id:"serve", label:"Serve " + (dayTarget(day)+2) + " cups", metric:"served", target:dayTarget(day)+2, reward:90},
+    {id:"perfect", label:"Land " + (3+Math.floor(day/3)) + " perfect pours", metric:"perfects", target:3+Math.floor(day/3), reward:80},
+    {id:"earn", label:"Earn " + taka(600+day*70) + " today", metric:"earned", target:600+day*70, reward:90},
+    {id:"snacks", label:"Sell 4 things from the glass case", metric:"snacks", target:4, reward:60},
+    {id:"regulars", label:"Serve 2 regulars (★)", metric:"regulars", target:2, reward:70},
+    {id:"nowalk", label:"Nobody walks away thirsty", metric:"nowalk", target:0, reward:80},
+    {id:"combo", label:"Build a combo of ×4", metric:"combo", target:4, reward:80}
+  ];
+  if(day>=3) pool.push({id:"group", label:"Complete an adda group order", metric:"groups", target:1, reward:90});
+  pool.sort(function(){ return Math.random()-0.5; });
+  return pool.slice(0,3);
+}
+function questProgress(q, ds){
+  if(!ds) return 0;
+  if(q.metric==="nowalk") return ds.walkouts;
+  if(q.metric==="combo") return ds.bestComboToday||0;
+  return ds[q.metric]||0;
+}
+function questDone(q, ds){
+  if(!ds) return false;
+  if(q.metric==="nowalk") return ds.walkouts===0 && ds.served>=6;
+  return questProgress(q,ds) >= q.target;
+}
 function setupMorning(){
-  G.choiceDone = false; G.candles = false;
+  G.choiceDone = false; G.candles = false; G.haggled = false;
+  G.quests = makeQuests(G.day);
+  if(G.upgrades.armchair && G.day>10) G.rep = clamp(G.rep+0.03,1,5);
   Object.keys(ING).forEach(function(k){
     var swing = rand(0.72,1.38);
     G.market[k] = Math.max(10, Math.round(ING[k].base*swing/5)*5);
@@ -840,26 +1078,42 @@ function setupMorning(){
   renderMorning();
   showScreen("screen-morning");
 }
-function dayTarget(day){ return 10 + day; }
+function dayTarget(day){ return day<=7 ? 10 + day : 14 + (day-7); }
 function renderMorning(){
   var d = DAYS[G.day];
-  $("morning-kicker").textContent = "Morning bazaar · " + DIFFS[G.diff].label;
+  $("morning-kicker").textContent = "Morning bazaar · Week " + G.week + " · " + DIFFS[G.diff].label;
   $("morning-title").textContent = "Day " + G.day + " — " + d.name;
   $("event-banner").innerHTML = "<b>" + d.event + ".</b> " + d.desc +
     (d.unlock !== "—" ? ' <b>On the menu:</b> ' + d.unlock + "." : "");
+  var wb = $("week-banner");
+  if(G.day===8){
+    wb.style.display = "block";
+    wb.innerHTML = '<img src="assets/week-2-rival.webp" alt="The warm tong stall facing the cold glass BeanBros across the street" />' +
+      '<div class="wb-veil"></div><div class="wb-text"><h3>Week 2 — BeanBros is open</h3>' +
+      '<p>Rent paid. Now raise the lease deposit of ' + taka(goalAmt()) + ' by Day 14 and buy the corner outright — with their glass box watching every pour.</p></div>';
+  } else if(G.day===12){
+    wb.style.display = "block";
+    wb.innerHTML = '<img src="assets/monsoon-week.webp" alt="Mama welcomed home to the tong with garlands and raised glasses of cha" />' +
+      '<div class="wb-veil"></div><div class="wb-text"><h3>Mama is home</h3>' +
+      '<p>The kettle has its owner back. Today he teaches you the Homecoming Special.</p></div>';
+  } else wb.style.display = "none";
   $("m-taka").textContent = taka(G.taka);
-  $("m-rent-fill").style.width = clamp(G.taka/RENT*100,0,100) + "%";
-  var left = RENT - G.taka;
+  $("m-rent-fill").style.width = clamp(G.taka/goalAmt()*100,0,100) + "%";
+  var left = goalAmt() - G.taka;
+  var daysLeft = deadlineDay() - G.day + 1;
   $("m-rent-note").textContent = left > 0
-    ? taka(left) + " still to find · " + (8-G.day) + " day" + (8-G.day>1?"s":"") + " left (counting today)"
-    : "Rent covered! Every extra taka is gravy — or upgrades.";
+    ? taka(left) + " still to find for the " + goalWord() + " · " + daysLeft + " day" + (daysLeft>1?"s":"") + " left (counting today)"
+    : (G.week===2 ? "Lease deposit covered! The corner is as good as yours." : "Rent covered! Every extra taka is gravy — or upgrades.");
   $("m-rep").textContent = stars(G.rep);
   $("m-rep-note").textContent = G.rep >= 4.3 ? "The para adores this tong" : G.rep >= 3.4 ? "Word travels fast in the para" : G.rep >= 2.7 ? "Some grumbling at the stools" : "BeanBros is circling. Careful.";
   $("m-served").textContent = G.totals.served;
   $("m-served-note").textContent = "Perfect pours: " + G.totals.perfects + " · Walked away: " + G.totals.walkouts;
   $("m-target").textContent = dayTarget(G.day) + " cups";
   $("m-target-note").textContent = "Hit it for a " + taka(70 + G.day*10) + " bonus from the regulars' fund";
-  var low = ING_KEYS.concat(["biscuit","singara"]).filter(function(k){ return G.stock[k] < 5; })
+  var low = ING_KEYS.concat(Object.keys(SNACKS)).filter(function(k){
+      var lockDay = SNACKS[k] ? SNACKS[k].day : ((k==="gur"||k==="pudina") ? 8 : 0);
+      return G.stock[k] < 5 && lockDay <= G.day;
+    })
     .map(function(k){ return ING[k].name; });
   $("stock-warn").textContent = low.length ? "Running low: " + low.join(", ") + "." : "";
 
@@ -877,16 +1131,40 @@ function renderMorning(){
     });
   } else slot.innerHTML = "";
 
+  $("quest-grid").innerHTML = G.quests.map(function(q){
+    return '<div class="quest"><b>' + q.label + '</b><span>Reward <span class="q-reward">' + taka(q.reward) +
+      '</span> at shutters-down' + (G.upgrades.bike ? ' (bicycle bonus included)' : '') + '</span></div>';
+  }).join("");
+  $("price-row").innerHTML = Object.keys(PRICE_STANCES).map(function(k){
+    var st = PRICE_STANCES[k];
+    return '<button class="diff-btn' + (G.priceStance===k ? " sel" : "") + '" data-stance="' + k + '"><b>' +
+      st.label + '</b><span>' + st.desc + '</span></button>';
+  }).join("");
+  $("price-row").querySelectorAll("[data-stance]").forEach(function(b){
+    b.addEventListener("click", function(){
+      G.priceStance = b.getAttribute("data-stance"); sfx("click"); renderMorning();
+    });
+  });
+  $("haggle-row").innerHTML = G.haggled
+    ? '<span class="note">Haggling done for today — the bazaar has spoken.</span>'
+    : '<span class="note"><b>Haggle once:</b></span>' +
+      '<button class="icon-btn" data-haggle="polite">Polite haggle — safe, small discount</button>' +
+      '<button class="icon-btn" data-haggle="bold">Bold haggle — big discount or dearer prices</button>';
+  $("haggle-row").querySelectorAll("[data-haggle]").forEach(function(b){
+    b.addEventListener("click", function(){ audio(); applyHaggle(b.getAttribute("data-haggle")); });
+  });
   var sg = "";
   Object.keys(ING).forEach(function(k){
     var it = ING[k], price = G.market[k];
     var arrow = price > it.base*1.08 ? ' <span class="price-up">▲ dear today</span>'
               : price < it.base*0.92 ? ' <span class="price-down">▼ cheap today</span>' : "";
-    var lockedSnack = SNACKS[k] && SNACKS[k].day > G.day;
+    var lockDay = SNACKS[k] ? SNACKS[k].day : ((k==="gur"||k==="pudina") ? 8 : 0);
+    var bulkPrice = Math.round(price*2*0.9/5)*5;
     sg += '<div class="shop-item"><div class="nm">' + it.name + ' <span class="bn-nm">' + it.bn + '</span></div>' +
-      '<div class="stock' + (G.stock[k]<5 ? " low" : "") + '">Stock: ' + G.stock[k] + (lockedSnack ? ' · sells from Day ' + SNACKS[k].day : "") + '</div>' +
+      '<div class="stock' + (G.stock[k]<5 ? " low" : "") + '">Stock: ' + G.stock[k] + (lockDay > G.day ? ' · on menu from Day ' + lockDay : "") + '</div>' +
       '<div class="small">' + taka(price) + ' for ' + it.bundle + arrow + '</div>' +
-      '<button data-buy="' + k + '"' + (G.taka < price ? " disabled" : "") + '>Buy ' + it.bundle + ' · ' + taka(price) + '</button></div>';
+      '<div class="buy-row"><button data-buy="' + k + '"' + (G.taka < price ? " disabled" : "") + '>Buy ' + it.bundle + ' · ' + taka(price) + '</button>' +
+      '<button class="bulk" data-bulk="' + k + '"' + (G.taka < bulkPrice ? " disabled" : "") + ' title="Double bundle, 10% off">×2 · ' + taka(bulkPrice) + '</button></div></div>';
   });
   $("shop-grid").innerHTML = sg;
   $("shop-grid").querySelectorAll("[data-buy]").forEach(function(b){
@@ -896,13 +1174,22 @@ function renderMorning(){
       G.taka -= price; G.stock[k] += ING[k].bundle; sfx("buy"); renderMorning();
     });
   });
+  $("shop-grid").querySelectorAll("[data-bulk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-bulk");
+      var price = Math.round(G.market[k]*2*0.9/5)*5;
+      if(G.taka < price) return;
+      G.taka -= price; G.stock[k] += ING[k].bundle*2; sfx("buy"); renderMorning();
+    });
+  });
 
   var ug = "";
   UPGRADES.forEach(function(u){
     var owned = !!G.upgrades[u.id];
+    var locked = u.minDay && G.day < u.minDay;
     ug += '<div class="up-item' + (owned ? " owned" : "") + '"><b>' + u.name + '</b><p>' + u.desc + '</p>' +
-      '<button data-up="' + u.id + '"' + (owned || G.taka < u.cost ? " disabled" : "") + '>' +
-      (owned ? "Installed ✓" : "Buy · " + taka(u.cost)) + '</button></div>';
+      '<button data-up="' + u.id + '"' + (owned || locked || G.taka < u.cost ? " disabled" : "") + '>' +
+      (owned ? "Installed ✓" : locked ? "Week 2 · Day " + u.minDay : "Buy · " + taka(u.cost)) + '</button></div>';
   });
   $("up-grid").innerHTML = ug;
   $("up-grid").querySelectorAll("[data-up]").forEach(function(b){
@@ -918,6 +1205,25 @@ function renderMorning(){
 </script>
 <script>
 "use strict";
+function applyHaggle(style){
+  if(G.haggled) return;
+  G.haggled = true;
+  var roll = Math.random(), factor = 1, msg;
+  if(style==="polite"){
+    if(roll < 0.78){ factor = 0.92; msg = "A smile, a salaam, a story about Mama — 8% off everything today."; }
+    else msg = "The seller shrugs kindly. Prices stay as they are today.";
+  } else {
+    if(roll < 0.45){ factor = 0.82; msg = "You haggle like Mama himself — 18% off everything today!"; awardSeal("haggler"); }
+    else { factor = 1.1; G.rep = clamp(G.rep-0.03,1,5); msg = "Too bold. The bazaar raises its prices 10% and its eyebrows."; }
+  }
+  if(factor !== 1) Object.keys(G.market).forEach(function(k){
+    G.market[k] = Math.max(10, Math.round(G.market[k]*factor/5)*5);
+  });
+  toast(msg);
+  sfx(factor<1 ? "coin" : factor>1 ? "error" : "click");
+  renderMorning();
+}
+
 /* ================= SHIFT ================= */
 var FACE_BG = ["#f7d9a8","#bfe3d4","#f6c6b8","#c9d8f2","#e8d7f2","#f2e3b3"];
 var HAIR_COL = ["#2b1c10","#3d2812","#191919","#4a2f18"];
@@ -946,7 +1252,7 @@ function faceSVG(c){
     '<circle cx="25.5" cy="35" r="1.9" fill="#2b1c10"/><circle cx="38.5" cy="35" r="1.9" fill="#2b1c10"/>' +
     brows + mouth + '</svg>';
 }
-function queueCap(){ return G.upgrades.chairs ? 6 : 4; }
+function queueCap(){ return (G.upgrades.chairs ? 6 : 4) + (G.flags.extraStools ? 1 : 0); }
 function selectedCust(){
   return G.customers.filter(function(c){ return c.id===G.selectedId; })[0] || null;
 }
@@ -965,13 +1271,13 @@ function modLabel(c){
        : c.mod==="extramalai" ? "extra malai" : "";
 }
 function orderPrice(c){
-  var p = c.recipe ? RECIPES[c.recipe].price : 0;
-  if(c.snack) p += SNACKS[c.snack].price;
+  var p = c.recipe ? recipePrice(c.recipe) : 0;
+  if(c.snack) p += snackPrice(c.snack);
   return p;
 }
 function orderText(c){
   var parts = [];
-  if(c.recipe) parts.push(RECIPES[c.recipe].name);
+  if(c.recipe) parts.push(RECIPES[c.recipe].name + (c.qty>1 ? " ×" + c.qty + " (adda order)" : ""));
   if(c.snack) parts.push(SNACKS[c.snack].name);
   return parts.join(" + ");
 }
@@ -990,7 +1296,7 @@ function makeOrder(typeKey, regularId){
     }
     var snacksAvail = Object.keys(SNACKS).filter(function(k){ return SNACKS[k].day <= day; });
     if(snackOnly) snack = pick(snacksAvail);
-    else if(Math.random() < 0.32) snack = (snacksAvail.indexOf("singara")!==-1 && Math.random()<0.45) ? "singara" : "biscuit";
+    else if(Math.random() < 0.34) snack = pick(snacksAvail);
     if(recipe && Math.random() < 0.16){
       if((recipe==="ada"||recipe==="special") && Math.random()<0.5) mod = "doubleginger";
       else if((recipe==="malai"||recipe==="special") && Math.random()<0.5) mod = "extramalai";
@@ -1013,15 +1319,25 @@ function spawnCustomer(regularId){
     if(G.day===5) pool.push("fan","fan","fan","fan");
     if(G.day===6) pool.push("tourist","tourist","tourist","office","office");
     if(G.day===7) pool.push("fan","tourist","student");
+    if(G.day>=8) pool.push("rider","rider","tourist","office");
+    if(G.day===9) pool.push("rider","rider","rider");
+    if(G.day===10) pool.push("influencer","influencer","influencer","student");
+    if(G.day===11) pool.push("fan","tourist","dadi","student");
+    if(G.day>=12) pool.push("influencer","rider");
     typeKey = pick(pool);
     name = pick(NAMES[typeKey] || NAMES.student);
     say = pick(TYPES[typeKey].say);
   }
   var o = makeOrder(typeKey, regularId);
+  var qty = 1;
+  if(o.recipe && G.day>=3 && Math.random() < (G.week===2 ? 0.2 : 0.13))
+    qty = Math.random() < 0.32 ? 3 : 2;
+  var loyalty = regularId ? (G.loyalty[regularId]||0) : 0;
   var patienceSec = TYPES[typeKey].patience * DIFFS[G.diff].patience * DAYS[G.day].patience *
-                    rand(0.9,1.15) * (0.92 + G.rep*0.03);
+                    rand(0.9,1.15) * (0.92 + G.rep*0.03) * stance().patience *
+                    (1 + (qty-1)*0.6) * (1 + Math.min(loyalty,5)*0.05);
   var c = { id:++G.custSeq, name:name, type:typeKey, regularId:regularId||null,
-            recipe:o.recipe, snack:o.snack, mod:o.mod, say:say,
+            recipe:o.recipe, snack:o.snack, mod:o.mod, say:say, qty:qty, qtyLeft:qty,
             patience:100, patienceSec:patienceSec, mood:"happy" };
   G.customers.push(c);
   if(!G.selectedId) G.selectedId = c.id;
@@ -1035,13 +1351,15 @@ function renderCustomers(){
   }
   box.innerHTML = G.customers.map(function(c,i){
     var chips = "";
-    if(c.recipe) chips += '<span class="ochip">' + RECIPES[c.recipe].name + ' · ' + taka(RECIPES[c.recipe].price) + '</span>';
-    if(c.snack) chips += '<span class="ochip snack">' + SNACKS[c.snack].name + ' · ' + taka(SNACKS[c.snack].price) + '</span>';
+    if(c.recipe) chips += '<span class="ochip">' + RECIPES[c.recipe].name + ' · ' + taka(recipePrice(c.recipe)) + '</span>';
+    if(c.qty>1) chips += '<span class="ochip group">Adda order ×' + c.qty + ' · ' + c.qtyLeft + ' to go</span>';
+    if(c.snack) chips += '<span class="ochip snack">' + SNACKS[c.snack].name + ' · ' + taka(snackPrice(c.snack)) + '</span>';
     if(c.mod) chips += '<span class="ochip mod">' + modLabel(c) + '</span>';
     return '<button class="cust' + (c.id===G.selectedId ? " sel" : "") + (c.patience<22 ? " urgent" : "") +
       '" data-cust="' + c.id + '" aria-label="Customer ' + c.name + ', ' + TYPES[c.type].label + ', orders ' + orderText(c) + '">' +
       '<span class="key-hint">' + (i+1) + '</span>' +
-      '<span class="who">' + faceSVG(c) + '<span><span class="cname">' + c.name + (c.regularId ? ' ★' : '') + '</span><br>' +
+      '<span class="who">' + faceSVG(c) + '<span><span class="cname">' + c.name + (c.regularId ? ' ★' : '') +
+      (c.regularId && G.loyalty[c.regularId] ? ' <span class="hearts">' + "♥".repeat(Math.min(5,G.loyalty[c.regularId])) + '</span>' : '') + '</span><br>' +
       '<span class="ctype">' + TYPES[c.type].label + '</span></span></span>' +
       '<span class="order">' + chips + '</span>' +
       '<span class="say" style="display:block">“' + c.say + '”</span>' +
@@ -1079,7 +1397,8 @@ function renderStation(){
   if(c){
     $("ticket-title").textContent = "Ticket — " + c.name;
     $("ticket-sub").textContent = orderText(c) + (c.mod ? " (" + modLabel(c) + ")" : "") +
-      " · " + taka(orderPrice(c)) + " · " + TYPES[c.type].label;
+      " · " + taka(orderPrice(c)) + (c.qty>1 ? " per cup · " + c.qtyLeft + " of " + c.qty + " left" : "") +
+      " · " + TYPES[c.type].label;
   } else {
     $("ticket-title").textContent = "The kettle is cold";
     $("ticket-sub").textContent = "Pick a customer above to see their ticket.";
@@ -1112,13 +1431,14 @@ function renderStation(){
   clearBtn.disabled = !!G.boiling || (!cupKeys.length && !G.traySnack);
 
   $("ing-grid").innerHTML = ING_KEYS.map(function(k){
-    var it = ING[k], locked = (k==="coffee" && G.day<4);
+    var it = ING[k], locked = (k==="coffee" && G.day<4) || ((k==="gur"||k==="pudina") && G.day<8);
+    var lockNote = k==="coffee" ? " · Day 4" : " · Day 8";
     return '<button class="ing-btn' + (G.cup[k] ? " in-cup" : "") + '" data-ing="' + k + '"' +
       ((G.stock[k]<=0 || G.boiling || locked) ? " disabled" : "") +
       ' aria-label="Add ' + it.name + ', stock ' + G.stock[k] + '">' +
       '<span class="stk' + (G.stock[k]<4 ? " low" : "") + '">' + G.stock[k] + '</span>' +
       '<span class="dot" style="background:' + it.color + '"></span>' +
-      '<span class="inm">' + it.name + '</span><span class="ibn">' + it.bn + (locked ? " · Day 4" : "") + '</span></button>';
+      '<span class="inm">' + it.name + '</span><span class="ibn">' + it.bn + (locked ? lockNote : "") + '</span></button>';
   }).join("");
   $("ing-grid").querySelectorAll("[data-ing]").forEach(function(b){
     b.addEventListener("click", function(){ addIng(b.getAttribute("data-ing")); });
@@ -1128,7 +1448,7 @@ function renderStation(){
     var s = SNACKS[k], locked = s.day > G.day;
     return '<button class="snack-btn' + (G.traySnack===k ? " on-tray" : "") + '" data-snack="' + k + '"' +
       ((locked || (G.stock[k]<=0 && G.traySnack!==k) || G.boiling) ? " disabled" : "") + '>' +
-      s.name + ' · ' + taka(s.price) + ' <span class="stk">' +
+      s.name + ' · ' + taka(snackPrice(k)) + ' <span class="stk">' +
       (locked ? "(from Day " + s.day + ")" : G.traySnack===k ? "(on tray — tap to take back)" : "(stock " + G.stock[k] + ")") +
       '</span></button>';
   }).join("");
@@ -1145,7 +1465,7 @@ function renderStation(){
     hint = "That cup is exactly right for <b>" + c.name + "</b>. <b>Boil the kettle</b> and pour in the green zone!";
   else {
     var exp = expectedIng(c);
-    hint = "For <b>" + c.name + "</b>: add <b>" + ingListText(exp) + "</b>" +
+    hint = "For <b>" + c.name + "</b>" + (c.qty>1 ? " (adda order — same cup " + c.qtyLeft + " more time" + (c.qtyLeft>1?"s":"") + ")" : "") + ": add <b>" + ingListText(exp) + "</b>" +
       (c.snack ? " and put a <b>" + SNACKS[c.snack].name + "</b> on the tray" : "") +
       ", then boil and pour in the green zone.";
   }
@@ -1153,7 +1473,7 @@ function renderStation(){
 }
 function updateHUD(){
   $("hud-day-lab").textContent = "Day " + G.day + " · " + DAYS[G.day].name;
-  $("hud-taka").textContent = taka(G.taka) + " / " + taka(RENT);
+  $("hud-taka").textContent = taka(G.taka) + " / " + taka(goalAmt());
   $("hud-rep").textContent = stars(G.rep);
   $("hud-served").textContent = (G.dayStats ? G.dayStats.served : 0) + "/" + dayTarget(G.day);
   $("hud-combo").textContent = G.dayStats && G.dayStats.combo>1 ? "×" + G.dayStats.combo : "—";
@@ -1187,7 +1507,12 @@ function toggleSnack(k){
   }
   sfx("add"); renderStation();
 }
-function perfectZone(){ return G.upgrades.ketli ? [58,88] : [64,86]; }
+function perfectZone(){
+  var z = G.upgrades.ketli ? [58,88] : [64,86];
+  if(G.upgrades.twin) z = [z[0]-4, z[1]+4];
+  if(G.shift && G.shift.zoneBoostUntil > G.shift.elapsed) z = [z[0]-6, Math.min(97,z[1]+6)];
+  return z;
+}
 function startBoil(){
   var c = selectedCust();
   if(!c || !c.recipe || G.boiling) return;
@@ -1195,6 +1520,7 @@ function startBoil(){
   var boilMult = DAYS[G.day].boil;
   if(G.day===4 && G.candles) boilMult = 1;
   if(G.upgrades.ketli) boilMult *= 0.78;
+  if(G.upgrades.twin) boilMult *= 0.85;
   G.boiling = {custId:c.id, progress:0, duration:2.7*boilMult, whistled:false};
   sfx("click"); renderStation();
   $("steam-line").textContent = "Steam rising…";
@@ -1243,7 +1569,7 @@ function serveCurrent(boilProgress){
   else if(c.recipe) quality = match*0.68 + boilScore*0.32;
   else quality = snackScore;
 
-  var refused = (c.recipe && match < 0.5) || (!c.recipe && snackScore === 0);
+  var refused = (c.recipe && match < (G.upgrades.filter ? 0.34 : 0.5)) || (!c.recipe && snackScore === 0);
   G.boiling = null;
   if(refused){
     c.patience = Math.max(3, c.patience - 22);
@@ -1260,8 +1586,12 @@ function serveCurrent(boilProgress){
   var zone2 = perfectZone();
   var perfect = c.recipe && match === 1 && snackScore === 1 &&
                 boilProgress >= zone2[0] && boilProgress <= zone2[1] && c.patience > 38;
-  var tipMult = TYPES[c.type].tip * DIFFS[G.diff].tip * DAYS[G.day].tip *
-                (G.upgrades.sign ? 1.15 : 1) * (G.upgrades.premium ? 1.12 : 1) * (G.flags.poem ? 1.08 : 1);
+  var tipMult = TYPES[c.type].tip * DIFFS[G.diff].tip * DAYS[G.day].tip * stance().tip *
+                (G.upgrades.sign ? 1.15 : 1) * (G.upgrades.premium ? 1.12 : 1) * (G.flags.poem ? 1.08 : 1) *
+                (G.upgrades.lights ? 1.08 : 1) *
+                (G.flags.nusrat && (c.recipe==="coffee" || c.recipe==="coldcoffee") ? 1.25 : 1) *
+                (c.regularId && (G.loyalty[c.regularId]||0) >= 3 ? 1.15 : 1) *
+                (G.shift && G.shift.tipBoostUntil > G.shift.elapsed ? 1.3 : 1);
   var tip = Math.round(pay * 0.38 * quality * Math.max(c.patience/100, 0.15) * tipMult *
                        (1 + G.dayStats.combo*0.06));
   if(perfect) tip += 12;
@@ -1269,19 +1599,50 @@ function serveCurrent(boilProgress){
   if(c.type==="poet" && quality >= 0.7 && Math.random() < 0.3){
     poetVerse = true; tip = 0; G.rep = clamp(G.rep + 0.12, 1, 5);
   }
-  var gain = pay + tip;
+  var isFinalCup = c.qtyLeft <= 1;
+  var bonus = 0, bonusNote = "";
+  if(c.qty > 1 && isFinalCup){
+    bonus += 15*c.qty + (G.upgrades.bike ? 30 : 0);
+    bonusNote = " Adda order complete — group bonus " + taka(15*c.qty + (G.upgrades.bike ? 30 : 0)) + "!";
+  }
+  if(perfect && G.shift && G.shift.scoutUntil > G.shift.elapsed){
+    bonus += 40; bonusNote += " The BeanBros scout lowers his notebook, impressed (+৳40).";
+    G.rep = clamp(G.rep + 0.08, 1, 5);
+  }
+  if(c.snack && snackScore===1 && G.shift && G.shift.snackBoostUntil > G.shift.elapsed){
+    bonus += 15; bonusNote += " Snack craze bonus +৳15.";
+  }
+  var gain = pay + tip + bonus;
   G.taka += gain;
   G.dayStats.served++; G.dayStats.earned += gain; G.dayStats.tips += tip;
   G.totals.served++; G.totals.earned += gain; G.totals.tips += tip;
+  if(c.snack && snackScore===1){ G.dayStats.snacks++; G.totals.snacks++; }
+  if(c.qty > 1 && isFinalCup){ G.dayStats.groups++; G.totals.groups++; awardSeal("addaHost"); }
   if(perfect){
     G.dayStats.perfects++; G.totals.perfects++;
     G.dayStats.combo++;
+    G.dayStats.bestComboToday = Math.max(G.dayStats.bestComboToday||0, G.dayStats.combo);
     G.totals.bestCombo = Math.max(G.totals.bestCombo, G.dayStats.combo);
   } else if(quality < 0.7) G.dayStats.combo = 0;
   G.rep = clamp(G.rep + (quality>=0.85 ? 0.045 : quality>=0.6 ? 0.012 : -0.06), 1, 5);
-  if(c.regularId){
+  if(c.recipe){
+    var beforeLvl = masteryLevel(c.recipe);
+    if(!G.mastery[c.recipe]) G.mastery[c.recipe] = {served:0, perfect:0};
+    G.mastery[c.recipe].served++;
+    if(perfect) G.mastery[c.recipe].perfect++;
+    var afterLvl = masteryLevel(c.recipe);
+    if(afterLvl > beforeLvl){
+      setTimeout(function(){ toast("Mastery ★ — " + RECIPES[c.recipe].name + " now sells for 5% more. Mama nods."); }, 900);
+      if(afterLvl >= 2) awardSeal("recipeMaster");
+    }
+  }
+  if(c.regularId && isFinalCup){
     G.regularsServed[c.regularId] = true;
+    G.loyalty[c.regularId] = (G.loyalty[c.regularId]||0) + 1;
+    G.dayStats.regulars++;
     if(Object.keys(G.regularsServed).length >= 6) awardSeal("allRegulars");
+    if(Object.keys(G.regularsServed).length >= 8) awardSeal("wholePara");
+    if(G.loyalty[c.regularId] >= 5) awardSeal("loyalPara");
     if(c.regularId==="vip" && quality >= 0.8) awardSeal("vip");
   }
   if(perfect){
@@ -1293,11 +1654,17 @@ function serveCurrent(boilProgress){
   floatGain(c.id, "+" + taka(gain), true);
   var line = pick(TYPES[c.type].thanks);
   toast((perfect ? "Perfect pour! " : "") + c.name + ": “" + line + "” +" + taka(gain) +
-        (poetVerse ? " (paid partly in verse — reputation rises)" : tip>0 ? " (tip " + taka(tip) + ")" : ""));
+        (poetVerse ? " (paid partly in verse — reputation rises)" : tip>0 ? " (tip " + taka(tip) + ")" : "") +
+        bonusNote + (c.qty>1 && !isFinalCup ? " " + (c.qtyLeft-1) + " more cup(s) for the adda." : ""));
   sfx(perfect ? "bell" : "coin");
   if(c.recipe) sfx("pour");
   clearCup(false);
-  removeCustomer(c);
+  if(c.qty > 1 && !isFinalCup){
+    c.qtyLeft--;
+    c.patience = Math.min(100, c.patience + 20);
+    c.mood = "happy";
+    G.selectedId = c.id;
+  } else removeCustomer(c);
   renderAll();
 }
 function walkout(c){
@@ -1315,10 +1682,14 @@ function helperAct(){
   var snackCust = G.customers.filter(function(c){ return !c.recipe && c.snack && G.stock[c.snack]>0; })[0];
   if(snackCust){
     G.stock[snackCust.snack]--;
-    var gain = SNACKS[snackCust.snack].price + 5;
-    G.taka += gain; G.dayStats.served++; G.dayStats.earned += gain;
-    G.totals.served++; G.totals.earned += gain;
-    if(snackCust.regularId) G.regularsServed[snackCust.regularId] = true;
+    var gain = snackPrice(snackCust.snack) + 5 + (G.upgrades.bike ? 10 : 0);
+    G.taka += gain; G.dayStats.served++; G.dayStats.earned += gain; G.dayStats.snacks++;
+    G.totals.served++; G.totals.earned += gain; G.totals.snacks++;
+    if(snackCust.regularId){
+      G.regularsServed[snackCust.regularId] = true;
+      G.loyalty[snackCust.regularId] = (G.loyalty[snackCust.regularId]||0) + 1;
+      G.dayStats.regulars++;
+    }
     floatGain(snackCust.id, "+" + taka(gain), true);
     toast("Raju serves " + snackCust.name + "'s " + SNACKS[snackCust.snack].name + " himself. Good lad. +" + taka(gain));
     sfx("coin");
@@ -1341,25 +1712,32 @@ function helperAct(){
 function startShift(){
   audio();
   var diff = DIFFS[G.diff], day = DAYS[G.day];
-  G.dayStats = {served:0, earned:0, tips:0, perfects:0, walkouts:0, combo:0};
+  G.dayStats = {served:0, earned:0, tips:0, perfects:0, walkouts:0, combo:0, bestComboToday:0, snacks:0, regulars:0, groups:0, questResults:[]};
   G.customers = []; G.selectedId = null; G.cup = {}; G.traySnack = null;
   G.boiling = null; G.paused = false;
   var regs = (REGULAR_SCHEDULE[G.day] || []).map(function(id,i,arr){
-    return {id:id, at: diff.duration * (0.1 + 0.78*(arr.length===1 ? 0.4 : i/(arr.length-1))), done:false};
+    return {id:id, at: (diff.duration + (G.week===2 ? 14 : 0)) * (0.1 + 0.78*(arr.length===1 ? 0.4 : i/(arr.length-1))), done:false};
   });
-  G.shift = {running:true, duration:diff.duration, timeLeft:diff.duration, elapsed:0,
-             spawnIn:2.4, helperIn:16, regulars:regs};
+  var duration = diff.duration + (G.week===2 ? 14 : 0);
+  G.shift = {running:true, duration:duration, timeLeft:duration, elapsed:0,
+             spawnIn:2.4, helperIn:16, regulars:regs,
+             rushAt:[duration*0.32, duration*0.68], rushIdx:0,
+             tipBoostUntil:0, patienceBoostUntil:0, zoneBoostUntil:0, snackBoostUntil:0, scoutUntil:0};
   var scene = $("scene");
   scene.classList.toggle("raining", !!day.rain);
   scene.classList.toggle("dim", !!day.dim && !G.candles);
   $("scene-event").textContent = "Day " + G.day + " · " + day.event +
     (G.day===4 && G.candles ? " · candlelit" : "");
+  $("scene-img").src = G.day===12 || G.day===14 ? "assets/monsoon-week.webp"
+                     : G.week===2 ? "assets/week-2-rival.webp" : "assets/dawn-stall.webp";
+  $("scene-rush").style.display = "none";
   showScreen("screen-shift");
   spawnCustomer(null); spawnCustomer(null);
   if(G.customers.length) G.selectedId = G.customers[0].id;
   renderAll();
   setRain(!!day.rain);
-  toast("Day " + G.day + " — " + day.name + ". Serve " + dayTarget(G.day) + " for the regulars' bonus. Rent fund: " + taka(G.taka) + " of " + taka(RENT) + ".");
+  toast("Day " + G.day + " — " + day.name + ". Serve " + dayTarget(G.day) + " for the regulars' bonus. " +
+        (G.week===2 ? "Lease fund: " : "Rent fund: ") + taka(G.taka) + " of " + taka(goalAmt()) + ".");
   sfx("day");
 }
 function clockText(){
@@ -1370,10 +1748,58 @@ function clockText(){
   var h = h24 % 12; if(h===0) h = 12;
   return h + ":" + (m<10 ? "0" : "") + m + " " + suffix;
 }
+function triggerRush(){
+  var sh = G.shift;
+  G.totals.rushEvents++;
+  var pool = ["surge","buzz","calm","steam","snack"];
+  if(G.week===2) pool.push("scout","surge");
+  if(G.day===5) pool.push("wicket");
+  if(DAYS[G.day].rain) pool.push("rainburst");
+  var kind = pick(pool), chip = "", msg = "";
+  if(kind==="surge"){
+    var added = 0;
+    while(added<2 && G.customers.length<queueCap()){ if(spawnCustomer(null)) added++; else break; }
+    chip = "Rush surge!"; msg = "A bus unloads at the corner — " + (added ? added + " new face(s) at the stools!" : "the stools are already full!");
+    renderCustomers(); renderStation();
+  } else if(kind==="buzz"){
+    sh.tipBoostUntil = sh.elapsed + 24; chip = "Adda buzz · tips +30%";
+    msg = "The adda catches fire — politics, cricket, somebody's wedding. Tips flow for a while.";
+  } else if(kind==="calm"){
+    sh.patienceBoostUntil = sh.elapsed + 24; chip = "Radio calm · patience holds";
+    msg = "A beloved old song drifts from a rickshaw radio. Nobody is in a hurry anymore.";
+  } else if(kind==="steam"){
+    sh.zoneBoostUntil = sh.elapsed + 24; chip = "Kettle singing · wider perfect zone";
+    msg = "The kettle finds its note. The perfect-pour zone widens — pour like Mama.";
+    renderStation();
+  } else if(kind==="snack"){
+    sh.snackBoostUntil = sh.elapsed + 26; chip = "Snack craze · +৳15 a snack";
+    msg = "Someone opens the glass case and the whole queue remembers it is hungry.";
+  } else if(kind==="scout"){
+    sh.scoutUntil = sh.elapsed + 26; chip = "BeanBros scout watching!";
+    msg = "A BeanBros scout is pretending to read a menu across the street. Land a perfect pour and shame him.";
+  } else if(kind==="wicket"){
+    sh.tipBoostUntil = sh.elapsed + 24; chip = "WICKET! Tips +30%";
+    msg = "WICKET! The para erupts. Every glass raised, every tip doubled in spirit.";
+    sfx("seal");
+  } else if(kind==="rainburst"){
+    sh.patienceBoostUntil = sh.elapsed + 26; chip = "Rain burst · nobody leaves";
+    msg = "The rain doubles down. Under your tin roof is the driest, warmest place in Dhaka.";
+  }
+  var el = $("scene-rush");
+  el.textContent = chip; el.style.display = "inline-block";
+  toast(msg);
+  sfx("bell");
+}
 setInterval(function(){
   if(!G || !G.shift || !G.shift.running || G.paused) return;
   var dt = 0.1, sh = G.shift, day = DAYS[G.day], diff = DIFFS[G.diff];
   sh.timeLeft -= dt; sh.elapsed += dt;
+  if(sh.rushIdx < sh.rushAt.length && sh.elapsed >= sh.rushAt[sh.rushIdx]){
+    sh.rushIdx++; triggerRush();
+    if(!G.shift || !G.shift.running) return;
+  }
+  var rushActive = Math.max(sh.tipBoostUntil, sh.patienceBoostUntil, sh.zoneBoostUntil, sh.snackBoostUntil, sh.scoutUntil) > sh.elapsed;
+  if(!rushActive) $("scene-rush").style.display = "none";
   if(sh.timeLeft <= 0){ sh.timeLeft = 0; endShift(); return; }
 
   /* spawning */
@@ -1384,10 +1810,13 @@ setInterval(function(){
   } else if(sh.spawnIn <= 0){
     if(G.customers.length < queueCap()){
       spawnCustomer(null); renderCustomers(); renderStation();
-      var interval = 5.4 * diff.spawn * day.spawn * rand(0.75,1.3);
+      var interval = 5.4 * diff.spawn * day.spawn * rand(0.75,1.3) * stance().spawn;
       if(G.upgrades.sign) interval *= 0.88;
+      if(G.upgrades.lights) interval *= 0.92;
       if(G.flags.priyaFree && G.day>=5) interval *= 0.94;
       if(G.flags.rahimRepaid) interval *= 0.95;
+      if(G.flags.sponsor) interval *= 0.95;
+      if(G.flags.viral) interval *= 0.92;
       sh.spawnIn = interval;
     } else sh.spawnIn = 1.2;
   }
@@ -1395,7 +1824,8 @@ setInterval(function(){
   /* patience */
   var moodChanged = false, leaving = [];
   G.customers.forEach(function(c){
-    var drain = (100 / c.patienceSec) * (G.upgrades.radio ? 0.8 : 1);
+    var drain = (100 / c.patienceSec) * (G.upgrades.radio ? 0.8 : 1) *
+                (sh.patienceBoostUntil > sh.elapsed ? 0.55 : 1);
     c.patience -= drain * dt;
     var mood = c.patience>55 ? "happy" : c.patience>28 ? "flat" : "worried";
     if(mood !== c.mood){ c.mood = mood; moodChanged = true; }
@@ -1411,7 +1841,7 @@ setInterval(function(){
   /* helper */
   if(G.upgrades.helper){
     sh.helperIn -= dt;
-    if(sh.helperIn <= 0){ helperAct(); sh.helperIn = rand(19,26); }
+    if(sh.helperIn <= 0){ helperAct(); sh.helperIn = rand(19,26) * (G.flags.nusrat ? 0.8 : 1); }
   }
 
   /* boiling */
@@ -1451,27 +1881,49 @@ function endShift(){
   var ds = G.dayStats, target = dayTarget(G.day);
   var bonus = 0;
   if(ds.served >= target){ bonus = 70 + G.day*10; G.taka += bonus; }
+  if(G.priceStance==="festival" && ds.served >= target) G.rep = clamp(G.rep+0.05,1,5);
+  var questBonus = 0;
+  ds.questResults = G.quests.map(function(q){
+    var done = questDone(q, ds);
+    var reward = done ? Math.round(q.reward * (G.upgrades.bike ? 1.25 : 1)) : 0;
+    if(done){ questBonus += reward; G.totals.questsDone++; }
+    var prog = q.metric==="nowalk" ? (ds.walkouts===0 ? "nobody left" : ds.walkouts + " left")
+             : q.metric==="earned" ? taka(questProgress(q,ds)) + " / " + taka(q.target)
+             : questProgress(q,ds) + " / " + q.target;
+    return {label:q.label, done:done, reward:reward, prog:prog};
+  });
+  if(questBonus) G.taka += questBonus;
+  if(G.totals.questsDone >= 10) awardSeal("questMaster");
+  G.history.push({day:G.day, earned:ds.earned, served:ds.served, perfects:ds.perfects});
   if(ds.walkouts === 0 && ds.served >= 8) awardSeal("noWalkout");
   if(ds.earned >= 1000) awardSeal("earn1000");
   G.customers = []; G.selectedId = null;
   $("sum-title").textContent = "Day " + G.day + " — " + DAYS[G.day].name + ", done";
   var story;
-  if(G.day===7) story = "The last glass is washed. Outside, the committee man is crossing the road with his ledger under his arm — and half the para is crossing with him.";
+  if(G.day===14) story = "The last glass is washed. Outside, the committee is setting up a table for the lease auction — and half the para is already there, glasses in hand.";
+  else if(G.day===7) story = "The last glass is washed. Outside, the committee man is crossing the road with his ledger under his arm — and half the para is crossing with him.";
   else if(ds.served >= target && ds.walkouts === 0) story = "A flawless day. Mama, from his hospital bed, will hear about this before you even call.";
   else if(ds.served >= target) story = "Target met and the stools stayed full. The regulars' fund adds its bonus to your rent tin.";
   else if(ds.walkouts >= 3) story = "Too many walked away thirsty today. Word travels — tomorrow, serve faster or keep the queue shorter.";
   else story = "The shutters come down on another day. The rent tin is heavier than it was at dawn, and that is what matters.";
   $("sum-story").textContent = story;
-  var left = RENT - G.taka;
+  var left = goalAmt() - G.taka;
   $("sum-grid").innerHTML =
     statCard("Served today", ds.served + " / " + target, bonus ? "Target bonus +" + taka(bonus) : "Target missed — no bonus") +
     statCard("Earned today", taka(ds.earned), "of which tips " + taka(ds.tips)) +
     statCard("Perfect pours", ds.perfects, "Best combo this week ×" + Math.max(1,G.totals.bestCombo)) +
     statCard("Walked away", ds.walkouts, ds.walkouts===0 ? "Nobody left thirsty" : "Reputation felt that") +
-    statCard("Rent fund", taka(G.taka), left>0 ? taka(left) + " to go · " + (7-G.day) + " day(s) after tonight" : "Rent covered!") +
+    statCard(G.week===2 ? "Lease fund" : "Rent fund", taka(G.taka), left>0 ? taka(left) + " to go · " + (deadlineDay()-G.day) + " day(s) after tonight" : (G.week===2 ? "Deposit covered!" : "Rent covered!")) +
     statCard("Reputation", stars(G.rep), G.rep.toFixed(1) + " of 5 in the para's eyes");
   renderSeals($("sum-seals"));
-  $("btn-next-day").textContent = G.day >= 7 ? "Face the landlord" : "To the morning bazaar — Day " + (G.day+1);
+  $("sum-quests").innerHTML = ds.questResults.map(function(r){
+    return '<div class="qr ' + (r.done ? "done" : "missed") + '">' + (r.done ? "✓ " : "· ") + r.label +
+      '<br><span class="small">' + r.prog + (r.done ? " · +" + taka(r.reward) : "") + '</span></div>';
+  }).join("");
+  renderChart($("sum-chart"));
+  $("btn-next-day").textContent = G.day===7 ? "Face the landlord"
+    : G.day>=14 ? "Lease day — face the committee"
+    : "To the morning bazaar — Day " + (G.day+1);
   showScreen("screen-summary");
   sfx("day");
 }
@@ -1485,11 +1937,23 @@ function renderSeals(el){
            (G.seals[s.id] ? "✦ " : "· ") + s.name + '</span>';
   }).join("");
 }
+function renderChart(el){
+  if(!el) return;
+  if(!G.history.length){ el.innerHTML = '<span class="muted">No days in the ledger yet.</span>'; return; }
+  var max = Math.max.apply(null, G.history.map(function(h){ return h.earned; }).concat([1]));
+  el.innerHTML = G.history.map(function(h){
+    var pct = Math.max(6, Math.round(h.earned/max*72));
+    return '<div class="bar-wrap" title="Day ' + h.day + ': ' + taka(h.earned) + ', ' + h.served + ' served">' +
+      '<span class="bar-val">' + taka(h.earned) + '</span>' +
+      '<div class="bar" style="height:' + pct + '%"></div>' +
+      '<span class="bar-lab">Day ' + h.day + '</span></div>';
+  }).join("");
+}
 function nextDay(){
-  if(G.day >= 7){ endGame(); return; }
+  if(G.day===7 || G.day>=14){ endGame(); return; }
   var spoiled = [];
   if(!G.upgrades.fridge){
-    ["milk","malai"].forEach(function(k){
+    ["milk","malai","pudina"].forEach(function(k){
       var keep = Math.floor(G.stock[k]*0.7);
       if(keep < G.stock[k]) spoiled.push(ING[k].name + " " + G.stock[k] + "→" + keep);
       G.stock[k] = keep;
@@ -1513,7 +1977,30 @@ function endGame(){
   if(G.flags.rahimLoan) regularsNote += " Rahim parks his rickshaw out front like a guard dog.";
   if(G.flags.priyaFree) regularsNote += " Priya's study group has claimed the corner stool permanently.";
   if(G.flags.poem) regularsNote += " Kobi Saheb's verse still stops passers-by.";
-  if(G.soldOut){
+  if(G.week===2){
+    var goal = goalAmt();
+    if(G.soldOutWeek2){
+      title = "The briefcase won";
+      capRank = "C";
+      story = "BeanBros gets the corner after all — but this time the whole para watched you sign. The ৳3,000 spends quickly. The empty corner, with its glass box and its loyalty app, does not forgive as quickly. Mama keeps his armchair facing the street, and says nothing at all.";
+    } else if(G.taka >= goal && G.rep >= 4.2 && G.totals.perfects >= 20){
+      title = "Owner of the Corner";
+      story = "Lease day. BeanBros bids with a briefcase; you bid with " + taka(goal) + ", fourteen days of steam, and a crowd that fills the street. The committee signs the corner over to Mama's family — permanently. Across the road, the glass box dims its lights early. Mr. Chowdhury's second review is one line: “The finest glass in Dhaka now owns its corner.”" + regularsNote;
+    } else if(G.taka >= goal){
+      title = "The lease is signed";
+      story = "The deposit is paid, the papers are signed, and the banyan tree is yours for good. BeanBros keeps its glass box across the street, but the queue — the queue is on your side, where it always was. Mama raises the first glass of the new era: “Now we are not tenants. We are neighbours.”" + regularsNote;
+    } else if(G.rep >= 4.45){
+      title = "Bought by the para";
+      story = "You are " + taka(goal-G.taka) + " short of the deposit, and the auctioneer is raising his hammer — when Shakil steps forward with the riders' pool. Then Nusrat, then Priya's study group, Hasina Dadi's tin, Kobi Saheb's publisher advance. The committee counts, recounts, and laughs: the corner now belongs to the whole para, with your name on the papers. BeanBros' lawyer closes his briefcase very quietly." + regularsNote;
+    } else if(G.taka >= goal-350){
+      title = "Tenants, still standing";
+      story = "The deposit falls " + taka(goal-G.taka) + " short, so the corner stays rented — but the committee, eyeing your queue and BeanBros' empty glass box, renews Mama's lease for five years at the old rate. Not ownership. But the kettle boils tomorrow, and in this para that is how every victory starts." + regularsNote;
+    } else {
+      title = "The glass box wins";
+      story = "The deposit is too light and the briefcase too heavy. BeanBros takes the corner. But on the last evening the regulars load Mama's kettle, his armchair and the painted signboard onto a rickshaw van — and within a month the mobile tong is doing the rounds of the para, steam trailing like a flag, stopping wherever the adda gathers. Corners can be bought. Adda cannot." + regularsNote;
+    }
+    if(!G.soldOutWeek2 && (G.taka >= goal || G.rep >= 4.45)) G.seals.cornerOwner = true;
+  } else if(G.soldOut){
     title = "The cheque cleared";
     capRank = "C";
     story = "BeanBros opens in a month: oat lattes, loyalty points, a drive-through where the banyan tree stood. The ৳1,600 sits in your account, and some evenings you walk past the corner a little faster than you need to. Mama never asks about the stall. That is the worst part.";
@@ -1536,21 +2023,37 @@ function endGame(){
   var sealCount = Object.keys(G.seals).length;
   var score = Math.round(G.taka + G.rep*220 + G.totals.served*14 + G.totals.perfects*45 -
                          G.totals.walkouts*60 + sealCount*90);
-  var rank = score>=5400 ? "S" : score>=4400 ? "A" : score>=3400 ? "B" : score>=2400 ? "C" : "D";
+  var rankBase = G.week===2 ? 900 : 0;
+  var rank = score>=5400+rankBase ? "S" : score>=4400+rankBase ? "A" : score>=3400+rankBase ? "B" : score>=2400+rankBase ? "C" : "D";
   if(capRank && "SABCD".indexOf(rank) < "SABCD".indexOf(capRank)) rank = capRank;
   var rankName = {S:"Cha Legend",A:"Tong Master",B:"Cha Keeper",C:"Kettle Hand",D:"Still Learning"}[rank];
   if(score > sessionBest) sessionBest = score;
   $("end-title").textContent = title;
-  $("end-kicker").textContent = G.soldOut ? "Day 5 · The offer" : "Day 7 · Dusk · " + DIFFS[G.diff].label;
+  $("end-kicker").textContent = G.week===2
+    ? (G.soldOutWeek2 ? "Day 13 · The briefcase" : "Day 14 · Lease day · " + DIFFS[G.diff].label)
+    : G.soldOut ? "Day 5 · The offer" : "Day 7 · Dusk · " + DIFFS[G.diff].label;
+  $("end-img").src = G.week===2
+    ? ((G.taka>=goalAmt() || G.rep>=4.45) && !G.soldOutWeek2 ? "assets/monsoon-week.webp" : "assets/week-2-rival.webp")
+    : (G.soldOut || (G.taka<RENT-350 && G.rep<4.45) ? "assets/week-2-rival.webp" : "assets/dusk-celebration.webp");
+  G.canWeek2 = G.week===1 && !G.soldOut && (G.taka >= RENT-350 || G.rep >= 4.45);
+  var w2btn = $("btn-week2");
+  w2btn.style.display = G.canWeek2 ? "" : "none";
+  w2btn.textContent = G.taka >= RENT || G.rep >= 4.45
+    ? "Continue — Week 2: BeanBros opens across the street"
+    : "Use the extension — Week 2: one more week to save it";
   $("end-rank").textContent = "Rank " + rank + " · " + rankName + " · Score " + score.toLocaleString("en-IN");
   $("end-story").textContent = story;
   $("end-grid").innerHTML =
-    statCard("Final taka", taka(G.taka), G.taka>=RENT ? "Rent of " + taka(RENT) + " covered" : taka(RENT-G.taka) + " short of the rent") +
-    statCard("Cups served", G.totals.served, "across " + (G.soldOut ? 4 : 7) + " days at the tong") +
+    statCard("Final taka", taka(G.taka), G.taka>=goalAmt() ? (G.week===2?"Lease deposit of ":"Rent of ") + taka(goalAmt()) + " covered" : taka(goalAmt()-G.taka) + " short of the " + goalWord()) +
+    statCard("Cups served", G.totals.served, "across " + Math.max(1,G.history.length) + " days at the tong") +
     statCard("Perfect pours", G.totals.perfects, "Best combo ×" + Math.max(1,G.totals.bestCombo)) +
     statCard("Tips earned", taka(G.totals.tips), "the para's gratitude, in cash") +
     statCard("Walked away", G.totals.walkouts, G.totals.walkouts===0 ? "Not one thirsty soul" : "each one stings a little") +
     statCard("Reputation", stars(G.rep), G.rep.toFixed(1) + " of 5 · " + sealCount + " of " + SEALS.length + " seals");
+  $("end-grid").innerHTML +=
+    statCard("Quests finished", G.totals.questsDone, "small promises, kept") +
+    statCard("Adda group orders", G.totals.groups, G.totals.snacks + " snacks from the glass case");
+  renderChart($("end-chart"));
   renderSeals($("end-seals"));
   showScreen("screen-ending");
   sfx("seal");
@@ -1564,12 +2067,17 @@ function downloadLedger(){
     "Ending: " + $("end-title").textContent,
     $("end-rank").textContent,
     "",
-    "Final taka: " + taka(G.taka) + " (rent " + taka(RENT) + ")",
+    "Week reached: " + G.week + " of 2",
+    "Final taka: " + taka(G.taka) + " (" + goalWord() + " " + taka(goalAmt()) + ")",
     "Cups served: " + G.totals.served,
     "Perfect pours: " + G.totals.perfects,
     "Best combo: x" + Math.max(1,G.totals.bestCombo),
     "Tips earned: " + taka(G.totals.tips),
     "Walked away thirsty: " + G.totals.walkouts,
+    "Quests finished: " + G.totals.questsDone,
+    "Adda group orders: " + G.totals.groups,
+    "Snacks sold: " + G.totals.snacks,
+    "Day by day: " + G.history.map(function(h){ return "D"+h.day+" "+taka(h.earned); }).join(" · "),
     "Reputation: " + G.rep.toFixed(1) + " / 5",
     "",
     "Seals: " + SEALS.filter(function(s){ return G.seals[s.id]; })
@@ -1580,6 +2088,8 @@ function downloadLedger(){
     "",
     "Where steam rises, Dhaka remembers."
   ];
+  if(window.__tongLang && window.__tongLang()==="bn" && window.__tongTranslate)
+    lines = lines.map(function(l){ return window.__tongTranslate(l); });
   var blob = new Blob([lines.join("\n")], {type:"text/plain"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1587,6 +2097,24 @@ function downloadLedger(){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   toast("Ledger downloaded. Mama will want to see every line.");
+}
+
+function startWeek2(){
+  if(!G || !G.canWeek2) return;
+  audio();
+  if(G.taka >= RENT) G.taka -= RENT;
+  G.taka = Math.max(G.taka, 650);
+  G.week = 2;
+  G.day = 8;
+  G.week2Goal = Math.max(WEEK2_GOAL, Math.round((G.taka + 850)/50)*50);
+  G.canWeek2 = false;
+  G.stock.gur += 10; G.stock.pudina += 8; G.stock.puri += 12; G.stock.cake += 8;
+  G.stock.tea += 10; G.stock.milk += 8;
+  awardSeal("secondWeek");
+  setupMorning();
+  toast("Week 2. Rent paid, BeanBros open across the street. Raise " + taka(G.week2Goal) +
+        " by Day 14 to buy the corner. New on the menu: Gur Cha and Puri.");
+  sfx("day");
 }
 
 /* ================= INPUT WIRING ================= */
@@ -1619,6 +2147,7 @@ $("btn-clear").addEventListener("click", function(){
   if(G.boiling) return; clearCup(true); sfx("click"); renderStation();
 });
 $("btn-next-day").addEventListener("click", nextDay);
+$("btn-week2").addEventListener("click", startWeek2);
 $("btn-again").addEventListener("click", function(){
   G = null; showScreen("screen-title"); syncBestLine(); sfx("click");
 });
@@ -1642,7 +2171,7 @@ function openPause(){
   if(!G || !G.shift || !G.shift.running) return;
   G.paused = true;
   $("pause-line").textContent = "Day " + G.day + ", " + clockText() + ". Served " + G.dayStats.served +
-    " of " + dayTarget(G.day) + " · rent fund " + taka(G.taka) + " of " + taka(RENT) +
+    " of " + dayTarget(G.day) + " · " + goalWord() + " fund " + taka(G.taka) + " of " + taka(goalAmt()) +
     ". The kettle rests; nobody's patience is draining.";
   $("overlay-pause").classList.add("open");
 }
@@ -1688,6 +2217,649 @@ function syncBestLine(){
 }
 syncSoundButtons();
 syncBestLine();
+</script>
+<script>
+"use strict";
+/* ================= EN / বাংলা ================= */
+var TONG_LANG = "en";
+var BN_DICT = {
+/* title & static */
+"Imaginary Project No. 5 · A cha-stall story":"কাল্পনিক প্রকল্প নং ৫ · একটি চায়ের টংয়ের গল্প",
+"The Last Cha Stall — earn the rent in Week 1, then out-brew BeanBros across the street in Week 2.":"শেষ চায়ের টং — প্রথম সপ্তাহে ভাড়া তুলুন, তারপর দ্বিতীয় সপ্তাহে রাস্তার ওপারের BeanBros-কে চায়ে হারান।",
+"Mama's stall, your fourteen days":"মামার টং, আপনার চৌদ্দ দিন",
+"For thirty years, your uncle's":"ত্রিশ বছর ধরে আপনার মামার",
+"tong":"টং",
+"under the banyan tree has been Dhaka's unofficial parliament — rickshaw pullers, students, poets and traffic police all settle the nation's problems over his cha.":"বটগাছের নিচে ঢাকার অনানুষ্ঠানিক সংসদ — রিকশাচালক, ছাত্র, কবি আর ট্রাফিক পুলিশ, সবাই তাঁর চায়ের কাপে দেশের সব সমস্যার সমাধান করে।",
+"Now Mama is in hospital, the market committee wants":"এখন মামা হাসপাতালে, বাজার কমিটি চায়",
+"৳2,000 rent in seven days":"সাত দিনে ৳2,000 ভাড়া",
+", and a glossy coffee chain called":", আর চকচকে কফি চেইন",
+"is measuring the corner for a drive-through.":"কোণাটা মাপছে ড্রাইভ-থ্রুর জন্য।",
+"Save the stall and the story grows: BeanBros opens":"টংটা বাঁচালে গল্প আরও বড় হয়: BeanBros খোলে",
+"across the street":"রাস্তার ওপারে",
+", Mama comes home, and you get a second week to raise the lease deposit and buy the corner for good. Group adda orders, daily quests, rush-hour surges, recipe mastery and regulars who remember everything.":", মামা বাড়ি ফেরেন, আর আপনি পান দ্বিতীয় সপ্তাহ — লিজের জামানত তুলে কোণাটা চিরদিনের জন্য কিনে নিতে। আড্ডার গ্রুপ অর্ডার, প্রতিদিনের কুয়েস্ট, ভিড়ের ঢেউ, রেসিপি-দক্ষতা আর সব মনে রাখা নিয়মিত খদ্দের।",
+"Week 1: ৳2,000 rent by Day 7":"সপ্তাহ ১: ৭ম দিনে ৳2,000 ভাড়া",
+"Week 2: buy the corner by Day 14":"সপ্তাহ ২: ১৪তম দিনে কোণাটা কিনুন",
+"12 recipes · 4 snacks":"১২টি রেসিপি · ৪টি নাশতা",
+"Adda group orders & daily quests":"আড্ডার গ্রুপ অর্ডার ও প্রতিদিনের কুয়েস্ট",
+"8 regulars with long memories":"লম্বা স্মৃতির ৮ জন নিয়মিত খদ্দের",
+"How busy is your corner?":"আপনার কোণায় কতটা ভিড়?",
+"Para Adda":"পাড়ার আড্ডা",
+"Relaxed. Patient regulars, gentle rush. Learn the kettle.":"আরামদায়ক। ধৈর্যশীল খদ্দের, হালকা ভিড়। কেটলি শিখুন।",
+"Regular Tong":"সাধারণ টং",
+"The real shift. Fair patience, fair tips.":"আসল শিফট। ন্যায্য ধৈর্য, ন্যায্য টিপস।",
+"Rush Hour":"ভিড়ের সময়",
+"Impatient crowd, richer tips. For cha legends.":"অধৈর্য ভিড়, মোটা টিপস। চা-কিংবদন্তিদের জন্য।",
+"Open the stall — Day 1":"টং খুলুন — ১ম দিন",
+"Recipe book":"রেসিপির বই",
+"Sound: on":"শব্দ: চালু","Sound: off":"শব্দ: বন্ধ","Sound on":"শব্দ চালু","Sound off":"শব্দ বন্ধ",
+"Keyboard:":"কীবোর্ড:","pick a customer ·":"খদ্দের বাছুন ·","Space":"স্পেস","boil / pour ·":"ফোটান / ঢালুন ·",
+"clear cup ·":"কাপ খালি ·","pause ·":"বিরতি ·","recipes ·":"রেসিপি ·","mute. Touch works everywhere.":"শব্দ বন্ধ। টাচ সব জায়গায় চলবে।",
+"Take the order":"অর্ডার নিন",
+"Tap a customer. Their ticket shows the drink, any snack, and quirks like":"খদ্দেরে ট্যাপ করুন। টিকিটে থাকবে পানীয়, নাশতা, আর খুঁটিনাটি যেমন",
+"chini chara":"চিনি ছাড়া","— no sugar.":"— চিনি ছাড়া।",
+"Build the cup":"কাপ সাজান",
+"Add ingredients from your stock. Every spoon costs you at the morning bazaar, so waste hurts.":"মজুত থেকে উপকরণ দিন। প্রতিটি চামচের দাম সকালের বাজারে দিতে হয়, তাই অপচয় কষ্ট দেয়।",
+"Time the kettle":"কেটলির সময় ধরুন",
+"Boil, then pour inside the green zone. Too early is weak, too late is bitter — perfect pours build combo tips.":"ফোটান, তারপর সবুজ জোনে ঢালুন। আগে ঢাললে পাতলা, দেরিতে তেতো — নিখুঁত ঢালাইয়ে কম্বো টিপস বাড়ে।",
+"Save the tong — twice":"টং বাঁচান — দুবার",
+"Haggle at the bazaar, set your prices, chase daily quests, and reach ৳2,000 by Day 7. Then Week 2: BeanBros opens opposite, and the lease deposit is due on Day 14.":"বাজারে দর কষুন, দাম ঠিক করুন, প্রতিদিনের কুয়েস্ট ধরুন, ৭ম দিনে ৳2,000 তুলুন। তারপর সপ্তাহ ২: ওপারে BeanBros, ১৪তম দিনে লিজের জামানত।",
+"Morning bazaar":"সকালের বাজার","Open the stall":"টং খুলুন","Your taka":"আপনার টাকা",
+"Rent due Day 7: ৳2,000":"৭ম দিনে ভাড়া: ৳2,000","Reputation":"সুনাম",
+"Word travels fast in the para":"পাড়ায় কথা দ্রুত ছড়ায়","Served so far":"এ পর্যন্ত পরিবেশন",
+"Perfect pours: 0":"নিখুঁত ঢালাই: 0","Today's target":"আজকের লক্ষ্য","11 cups":"11 কাপ","Hit it for a bonus":"পূরণ করলেই বোনাস",
+"Today's quests":"আজকের কুয়েস্ট",
+"Three small promises to the para. Finish them by shutters-down for the reward.":"পাড়ার কাছে তিনটি ছোট প্রতিশ্রুতি। ঝাঁপ বন্ধের আগে শেষ করলেই পুরস্কার।",
+"Today's prices":"আজকের দাম","Mama always said a price is a mood. Pick today's.":"মামা বলতেন, দাম মানেই মেজাজ। আজকেরটা বাছুন।",
+"Bazaar — today's prices":"বাজার — আজকের দাম",
+"Prices swing every morning. Milk, malai and pudina spoil overnight unless you own the fridge. Buying double bundles saves 10%.":"প্রতি সকালে দাম ওঠানামা করে। ফ্রিজ না থাকলে দুধ, মালাই আর পুদিনা রাতে নষ্ট হয়। ডবল বান্ডলে 10% ছাড়।",
+"Improve the tong":"টংয়ের উন্নতি",
+"One-time upgrades. Every taka spent here is a taka not in the rent fund — choose like Mama would.":"একবারের আপগ্রেড। এখানে খরচ করা প্রতিটি টাকা ভাড়ার তহবিল থেকে কমে — মামার মতো ভেবে বাছুন।",
+"Taka / rent":"টাকা / ভাড়া","Served":"পরিবেশন","Combo":"কম্বো","Recipes":"রেসিপি","Pause":"বিরতি",
+"Queue: 0":"সারি: 0","Customers are coming. Tap one to take their order.":"খদ্দের আসছে। অর্ডার নিতে একজনে ট্যাপ করুন।",
+"The kettle is cold":"কেটলি ঠান্ডা","Pick a customer above to see their ticket.":"টিকিট দেখতে ওপরে একজন খদ্দের বাছুন।",
+"IN THE CUP":"কাপে আছে","(tap × to take back)":"(ফেরত নিতে × ট্যাপ করুন)",
+"Empty glass, full of promise.":"খালি গ্লাস, ভরা প্রতিশ্রুতি।","Weak":"পাতলা","Perfect pour zone":"নিখুঁত ঢালাইয়ের জোন","Bitter!":"তেতো!",
+"Boil the kettle":"কেটলি ফোটান","Pour & serve!":"ঢেলে পরিবেশন করুন!","Serve from tray":"ট্রে থেকে পরিবেশন","Clear cup":"কাপ খালি করুন",
+"Ingredients":"উপকরণ","— badge is your stock":"— ব্যাজে আপনার মজুত",
+"From the glass case":"কাচের কেস থেকে","— tap to put on the tray":"— ট্রেতে তুলতে ট্যাপ করুন",
+"Shutters down":"ঝাঁপ বন্ধ","The week's takings":"সপ্তাহের আয়","Seals of the tong":"টংয়ের সিল",
+"To the morning bazaar":"সকালের বাজারে যান","Takings, day by day":"দিন অনুযায়ী আয়",
+"Continue — Week 2: BeanBros opens":"চালিয়ে যান — সপ্তাহ ২: BeanBros খুলছে",
+"Run the tong again":"আবার টং চালান","Download the ledger":"খাতা ডাউনলোড করুন",
+"TONG টং — Imaginary Project No. 5, joining Ulto Haat, Neon Vesper, Brishti Run and Island Zero in the collection.":"টং — কাল্পনিক প্রকল্প নং ৫, সংগ্রহে উল্টো হাট, নিয়ন ভেসপার, বৃষ্টি রান আর আইল্যান্ড জিরোর সঙ্গী।",
+"Cha break":"চা-বিরতি","The kettle rests. The para waits. Nobody's patience is draining.":"কেটলি বিশ্রামে। পাড়া অপেক্ষা করছে। কারও ধৈর্য কমছে না।",
+"Back to the stall":"টংয়ে ফিরুন","Close early (end day)":"আগে বন্ধ করুন (দিন শেষ)",
+"Mama's book — recipes & regulars":"মামার বই — রেসিপি ও নিয়মিত খদ্দের",
+"New recipes unlock as the week goes on. Quirks:":"সপ্তাহ এগোলে নতুন রেসিপি খুলবে। খুঁটিনাটি:",
+"= leave the sugar out ·":"= চিনি বাদ দিন ·","double ada":"ডবল আদা","= two ginger ·":"= দুই আদা ·",
+"extra malai":"বাড়তি মালাই","= two malai.":"= দুই মালাই।","The regulars":"নিয়মিত খদ্দের","Close the book":"বই বন্ধ করুন",
+/* ingredients, recipes, snacks */
+"Cha Pata":"চা পাতা","Dudh":"দুধ","Chini":"চিনি","Ada":"আদা","Lebu":"লেবু","Malai":"মালাই","Moshla":"মসলা",
+"Coffee":"কফি","Gur":"গুড়","Pudina":"পুদিনা","Biscuit":"বিস্কুট","Singara":"সিঙাড়া","Puri":"পুরি","Cake":"কেক",
+"Rong Cha":"রং চা","Dudh Cha":"দুধ চা","Ada Cha":"আদা চা","Lebu Cha":"লেবু চা","Malai Cha":"মালাই চা",
+"Masala Cha":"মসলা চা","Tong Special":"টং স্পেশাল","Gur Cha":"গুড় চা","Pudina Lebu":"পুদিনা লেবু","Pudina Lebu Cha":"পুদিনা লেবু চা",
+"Cold Coffee":"কোল্ড কফি","Mama's Homecoming":"মামার হোমকামিং",
+"Clear, strong, honest.":"পরিষ্কার, কড়া, সৎ।","The para's daily bread.":"পাড়ার প্রতিদিনের ভরসা।",
+"Kicks a cold out of the throat.":"গলার সর্দি তাড়ায়।","Rickshaw-pullers swear by it.":"রিকশাচালকদের শপথের চা।",
+"Thick enough to stand a spoon in.":"এত ঘন, চামচ দাঁড়িয়ে থাকে।","Cardamom warmth, Mama's pride.":"এলাচের উষ্ণতা, মামার গর্ব।",
+"For the BeanBros defectors.":"BeanBros ছেড়ে আসাদের জন্য।","Five layers. Legend in a glass.":"পাঁচ স্তর। গ্লাসে কিংবদন্তি।",
+"Date-palm jaggery, winter in a glass.":"খেজুরের গুড়, গ্লাসে শীত।","Cool enough to forgive Dhaka traffic.":"ঢাকার জ্যাম ক্ষমা করার মতো ঠান্ডা।",
+"BeanBros charges triple. You charge fairly.":"BeanBros নেয় তিন গুণ। আপনি নেন ন্যায্য।",
+"Mama's own recipe, finally written down.":"মামার নিজের রেসিপি, অবশেষে লেখা হলো।",
+"Para Prices":"পাড়ার দাম","10% cheaper. Longer patience, busier stools, thinner tips.":"10% সস্তা। বেশি ধৈর্য, ভরা টুল, পাতলা টিপস।",
+"Mama's Prices":"মামার দাম","Fair and familiar. The way it has always been.":"ন্যায্য আর পরিচিত। যেমনটা সবসময় ছিল।",
+"Festival Prices":"উৎসবের দাম","16% dearer. Fewer, richer, less patient guests.":"16% বেশি দাম। কম, ধনী, কম ধৈর্যের অতিথি।",
+/* upgrades */
+"Boro Ketli":"বড় কেটলি","Mama's big brass kettle, re-tinned. Boils faster, wider perfect-pour zone.":"মামার বড় পিতলের কেটলি, নতুন করে কলাই করা। দ্রুত ফোটে, নিখুঁত ঢালাইয়ের জোন বড়।",
+"Plastic Chairs":"প্লাস্টিকের চেয়ার","Six stools instead of four. A bigger queue, more adda, more orders.":"চারটের বদলে ছয়টি টুল। বড় সারি, বেশি আড্ডা, বেশি অর্ডার।",
+"Painted Signboard":"রঙ করা সাইনবোর্ড","Rickshaw-art peacocks. Customers arrive faster and tip prouder (+15%).":"রিকশা-আর্টের ময়ূর। খদ্দের দ্রুত আসে, টিপস গর্বে বাড়ে (+15%)।",
+"Raju, the Helper":"রাজু, সাহায্যকারী","Every so often Raju serves a snack-only order himself, or brings water to calm the most impatient guest.":"মাঝে মাঝে রাজু নিজেই নাশতার অর্ডার পরিবেশন করে, বা সবচেয়ে অধৈর্য অতিথিকে পানি এনে শান্ত করে।",
+"Old Radio":"পুরনো রেডিও","Rabindra Sangeet on FM. Everyone's patience drains 20% slower.":"এফএমে রবীন্দ্রসঙ্গীত। সবার ধৈর্য 20% ধীরে কমে।",
+"Second-hand Fridge":"সেকেন্ড-হ্যান্ড ফ্রিজ","Milk and malai stop spoiling overnight. The bazaar stops robbing you.":"দুধ আর মালাই রাতে নষ্ট হয় না। বাজার আর ঠকাতে পারে না।",
+"Sreemangal Leaves":"শ্রীমঙ্গলের পাতা","First-flush tea leaves. Every cup tastes richer — tips +12%.":"প্রথম ফ্লাশের চা পাতা। প্রতিটি কাপে আরও সমৃদ্ধ স্বাদ — টিপস +12%।",
+"Twin Burner":"জোড়া চুলা","Week 2: a second burner under the big kettle. Boils faster, wider perfect-pour zone.":"সপ্তাহ ২: বড় কেটলির নিচে দ্বিতীয় চুলা। দ্রুত ফোটে, নিখুঁত জোন বড়।",
+"Glass Case Deluxe":"ডিলাক্স কাচের কেস","Week 2: lit shelves for the snacks. Everything from the case sells for 20% more.":"সপ্তাহ ২: নাশতার জন্য আলোকিত তাক। কেসের সবকিছু 20% বেশি দামে বিক্রি হয়।",
+"Festival Lights":"উৎসবের আলো","Week 2: strings of bulbs across the banyan. Guests arrive faster and tip 8% prouder.":"সপ্তাহ ২: বটগাছে বাল্বের মালা। অতিথি দ্রুত আসে, টিপস 8% গর্বে বাড়ে।",
+"Water Filter":"পানির ফিল্টার","Week 2: clean water, forgiving cups. Customers rarely refuse a slightly wrong glass.":"সপ্তাহ ২: পরিষ্কার পানি, ক্ষমাশীল কাপ। সামান্য ভুল গ্লাস খদ্দের প্রায় ফেরায় না।",
+"Delivery Bicycle":"ডেলিভারি সাইকেল","Week 2: Raju runs adda orders across the para. Group bonuses and quest rewards grow.":"সপ্তাহ ২: রাজু পাড়াজুড়ে আড্ডার অর্ডার পৌঁছে দেয়। গ্রুপ বোনাস আর কুয়েস্টের পুরস্কার বাড়ে।",
+"Mama's Armchair":"মামার আরামকেদারা","Week 2: a throne by the counter. Reputation quietly rises every morning it is occupied.":"সপ্তাহ ২: কাউন্টারের পাশে সিংহাসন। তিনি বসলেই প্রতি সকালে সুনাম নীরবে বাড়ে।",
+"Installed ✓":"বসানো হয়েছে ✓",
+/* days */
+"Reopening Day":"আবার খোলার দিন","Word spreads":"কথা ছড়াচ্ছে",
+"The para hears Mama's tong is open again. Rong cha, dudh cha and biscuits to start — keep it simple, keep it hot.":"পাড়া শুনেছে মামার টং আবার খুলেছে। শুরুতে রং চা, দুধ চা আর বিস্কুট — সহজ রাখুন, গরম রাখুন।",
+"Brishti!":"বৃষ্টি!","Monsoon rain":"বর্ষার বৃষ্টি",
+"Rain hammers the tin roof and everyone crowds under it. More customers, and nobody is in a hurry to leave. Ada and lebu cha join the menu.":"টিনের চালে বৃষ্টি বাজে, সবাই নিচে ভিড় করে। বেশি খদ্দের, কারও যাওয়ার তাড়া নেই। মেনুতে আদা আর লেবু চা।",
+"Exam Week":"পরীক্ষার সপ্তাহ","Students everywhere":"সবখানে ছাত্রছাত্রী",
+"SSC candidates cramming at every stool. They order malai and masala cha like it is medicine — and the clock is not their friend.":"প্রতিটি টুলে এসএসসি পরীক্ষার্থীদের পড়া। মালাই আর মসলা চা ওষুধের মতো অর্ডার করে — আর ঘড়ি তাদের বন্ধু নয়।",
+"Load-Shedding":"লোডশেডিং","The lights go out":"আলো নিভে গেল",
+"Power cuts roll across the para. The stove burns low and slow — coffee and singara join the case to keep spirits up.":"পাড়াজুড়ে বিদ্যুৎ যায়। চুলা ধীরে জ্বলে — মন ভালো রাখতে কেসে কফি আর সিঙাড়া।",
+"Cricket Night":"ক্রিকেটের রাত","Bangladesh plays":"বাংলাদেশ খেলছে",
+"A TV appears from nowhere. Every wicket sends a wave of thirsty fans to your counter. Tonight you unveil the Tong Special.":"কোথা থেকে একটা টিভি হাজির। প্রতিটি উইকেটে তৃষ্ণার্ত ভক্তের ঢেউ আপনার কাউন্টারে। আজ রাতে টং স্পেশালের উদ্বোধন।",
+"Eid Shopping Rush":"ঈদের কেনাকাটার ভিড়","The bazaar overflows":"বাজার উপচে পড়ছে",
+"Shoppers, tourists, and a famous tea connoisseur are all rumoured to be in the para. Rich tips for a rich cup.":"ক্রেতা, পর্যটক আর এক বিখ্যাত চা-বিশেষজ্ঞ — সবাই নাকি পাড়ায়। সমৃদ্ধ কাপে সমৃদ্ধ টিপস।",
+"Landlord's Day":"বাড়িওয়ালার দিন","Rent due at dusk":"সন্ধ্যায় ভাড়া বাকি",
+"The committee man comes at sunset with his ledger — and BeanBros' lawyer. Every regular you have ever served knows what today means.":"সূর্যাস্তে কমিটির লোক খাতা নিয়ে আসবে — সঙ্গে BeanBros-এর উকিল। আপনার পরিবেশন করা প্রতিটি নিয়মিত খদ্দের জানে আজকের মানে।",
+"BeanBros Opens":"BeanBros খুলল","Across the street":"রাস্তার ওপারে",
+"Cold glass, colder lattes, a loyalty app. Half the para goes to look — then comes back for gur cha and gossip. The lease deposit is due on Day 14.":"ঠান্ডা কাচ, আরও ঠান্ডা লাতে, লয়্যালটি অ্যাপ। অর্ধেক পাড়া দেখতে যায় — তারপর গুড় চা আর গল্পের জন্য ফিরে আসে। ১৪তম দিনে লিজের জামানত।",
+"Delivery Rush":"ডেলিভারির ভিড়","Riders everywhere":"সবখানে রাইডার",
+"Delivery riders discover your counter is faster than any app. They order big, tip fast, and never sit down. Pudina lebu joins the menu.":"ডেলিভারি রাইডাররা আবিষ্কার করেছে আপনার কাউন্টার যেকোনো অ্যাপের চেয়ে দ্রুত। বড় অর্ডার, দ্রুত টিপস, কখনো বসে না। মেনুতে পুদিনা লেবু।",
+"The Viral Video":"ভাইরাল ভিডিও","A million views":"দশ লাখ ভিউ",
+"Someone filmed your perfect pour. Influencers, cold coffee, and a queue of people holding phones instead of patience.":"কেউ আপনার নিখুঁত ঢালাই ভিডিও করেছে। ইনফ্লুয়েন্সার, কোল্ড কফি, আর ধৈর্যের বদলে ফোন ধরা মানুষের সারি।",
+"Boishakh Fair":"বৈশাখী মেলা","New year crowds":"নববর্ষের ভিড়",
+"Red-and-white crowds, panta and hilsa at dawn, and everyone thirsty by ten. Festival hearts, festival tips.":"লাল-সাদা ভিড়, ভোরে পান্তা-ইলিশ, দশটায় সবাই তৃষ্ণার্ত। উৎসবের মন, উৎসবের টিপস।",
+"Mama Comes Home":"মামা বাড়ি ফিরলেন","The kettle's owner returns":"কেটলির মালিক ফিরলেন",
+"Mama walks in with his hospital bag, inspects your pour, and — miracle — nods. Today he teaches you the Homecoming Special.":"মামা হাসপাতালের ব্যাগ নিয়ে ঢোকেন, আপনার ঢালাই পরীক্ষা করেন, আর — অলৌকিক — মাথা নাড়েন। আজ তিনি হোমকামিং স্পেশাল শেখাবেন।",
+"Nor'wester":"কালবৈশাখী","Storm over the para":"পাড়ার ওপর ঝড়",
+"A kalboishakhi tears through: rain sideways, signboards rattling, and every soaked soul in Dhaka under your tin roof.":"কালবৈশাখী ছিঁড়ে যায়: আড়াআড়ি বৃষ্টি, সাইনবোর্ড কাঁপে, ঢাকার প্রতিটি ভেজা প্রাণ আপনার টিনের চালের নিচে।",
+"Lease Day":"লিজের দিন","Buy the corner":"কোণাটা কিনুন",
+"The committee sells the corner lease at dusk. BeanBros has a briefcase. You have fourteen days of steam, and the whole para behind you.":"সন্ধ্যায় কমিটি কোণার লিজ বিক্রি করবে। BeanBros-এর আছে ব্রিফকেস। আপনার আছে চৌদ্দ দিনের বাষ্প, আর পেছনে পুরো পাড়া।",
+"On the menu:":"মেনুতে:",
+/* customer types */
+"Rickshaw puller":"রিকশাচালক","Student":"ছাত্র/ছাত্রী","Office sir":"অফিসের স্যার","Dadi":"দাদি","Poet":"কবি",
+"Traffic police":"ট্রাফিক পুলিশ","CNG driver":"সিএনজি চালক","Night-shift nurse":"রাতের শিফটের নার্স",
+"Cricket fan":"ক্রিকেট ভক্ত","Tourist":"পর্যটক","Tea connoisseur":"চা-বিশেষজ্ঞ","Delivery rider":"ডেলিভারি রাইডার","Influencer":"ইনফ্লুয়েন্সার",
+/* names */
+"Sumon":"সুমন","Kamal":"কামাল","Babul":"বাবুল","Rasel":"রাসেল","Jewel":"জুয়েল","Naim":"নাঈম","Priya":"প্রিয়া",
+"Anika":"অনিকা","Mitu":"মিতু","Tanvir":"তানভীর","Arif":"আরিফ","Popy":"পপি","Hasan":"হাসান","Imran":"ইমরান",
+"Sabbir":"সাব্বির","Farhana":"ফারহানা","Shirin":"শিরিন","Rokeya Dadi":"রোকেয়া দাদি","Amena Dadi":"আমেনা দাদি",
+"Fatema Dadi":"ফাতেমা দাদি","Jorina Dadi":"জরিনা দাদি","Kobi Arif":"কবি আরিফ","Kobi Naim":"কবি নাঈম",
+"Kobi Jewel":"কবি জুয়েল","Kobi Sabbir":"কবি সাব্বির","Constable Kamal":"কনস্টেবল কামাল","Constable Hasan":"কনস্টেবল হাসান",
+"Constable Rasel":"কনস্টেবল রাসেল","Constable Babul":"কনস্টেবল বাবুল","Sharmin":"শারমিন","Nasrin":"নাসরিন",
+"Rina":"রিনা","Tania":"তানিয়া","Emma":"এমা","Lukas":"লুকাস","Yuki":"ইউকি","Carlos":"কার্লোস",
+"Priya from Kolkata":"কলকাতার প্রিয়া","Mr. Chowdhury":"মি. চৌধুরী","Shakil":"শাকিল","Roni":"রনি","Emran":"এমরান",
+"Sagor":"সাগর","Hridoy":"হৃদয়","Tania Vlogs":"তানিয়া ভ্লগস","Foodie Farhan":"ফুডি ফারহান",
+"Dhaka Diaries":"ঢাকা ডায়েরিজ","Riya Eats":"রিয়া ইটস","Rahim":"রহিম","Hasina Dadi":"হাসিনা দাদি",
+"Kobi Saheb":"কবি সাহেব","Nusrat":"নুসরাত","Raju":"রাজু"
+};
+Object.assign(BN_DICT, {
+/* customer lines */
+"Bhai, ek cup rong cha. The legs are tired.":"ভাই, এক কাপ রং চা। পা দুটো ক্লান্ত।",
+"One quick cha, then back to the stand.":"একটা তাড়াতাড়ি চা, তারপর আবার স্ট্যান্ডে।",
+"Ahh. Now the pedals feel light.":"আহ্। এখন প্যাডেল হালকা লাগছে।",
+"Mama's taste. You learned well.":"মামার স্বাদ। ভালো শিখেছেন।",
+"No time, bhai. The stand is calling.":"সময় নেই ভাই। স্ট্যান্ড ডাকছে।",
+"Cha, please — chapter four is killing me.":"চা দিন — চতুর্থ অধ্যায় আমাকে মেরে ফেলছে।",
+"One cup and I can face the syllabus.":"এক কাপ পেলেই সিলেবাসের মুখোমুখি হতে পারব।",
+"Brain: unlocked. Thank you!":"মস্তিষ্ক: আনলক। ধন্যবাদ!",
+"This is better than the library.":"লাইব্রেরির চেয়েও ভালো।",
+"Class starts in five. Sorry!":"পাঁচ মিনিটে ক্লাস। দুঃখিত!",
+"Quickly, please. Meeting in ten.":"তাড়াতাড়ি করুন। দশ মিনিটে মিটিং।",
+"Make it strong. The boss is in a mood.":"কড়া বানান। বসের মেজাজ খারাপ।",
+"Excellent. Keep the change.":"চমৎকার। খুচরোটা রাখুন।",
+"Better than the office machine.":"অফিসের মেশিনের চেয়ে ভালো।",
+"I cannot wait all day!":"সারাদিন অপেক্ষা করতে পারি না!",
+"Slowly, baba. Good cha takes time.":"আস্তে বাবা। ভালো চায়ে সময় লাগে।",
+"Your mama made it just like this.":"তোমার মামা ঠিক এমনই বানাত।",
+"May your stall live a hundred years.":"তোমার টং একশ বছর বাঁচুক।",
+"Just like the old days.":"ঠিক পুরনো দিনের মতো।",
+"My knees cannot wait, baba.":"আমার হাঁটু অপেক্ষা করতে পারে না বাবা।",
+"A cup for the muse, keeper of steam.":"মিউজের জন্য এক কাপ, বাষ্পের রক্ষক।",
+"Cha first. The poem can wait — barely.":"আগে চা। কবিতা অপেক্ষা করতে পারে — কোনোমতে।",
+"I shall write an ode to this glass.":"এই গ্লাস নিয়ে স্তুতি লিখব।",
+"Steam, sugar, eternity. Perfect.":"বাষ্প, চিনি, অনন্তকাল। নিখুঁত।",
+"The muse leaves. So must I.":"মিউজ চলে যায়। আমাকেও যেতে হয়।",
+"One ada cha. The junction is madness today.":"একটা আদা চা। আজ মোড়ে পাগলামি চলছে।",
+"Quick cup between signals, bhai.":"সিগন্যালের ফাঁকে তাড়াতাড়ি এক কাপ, ভাই।",
+"Good. Back to the chaos.":"ভালো। আবার বিশৃঙ্খলায় ফিরি।",
+"Strong. Just how I need it.":"কড়া। ঠিক যেমনটা দরকার।",
+"Duty calls. Another time.":"ডিউটি ডাকছে। অন্য সময়।",
+"Ek cup, ustad. Meter is running in my head.":"এক কাপ, ওস্তাদ। মাথায় মিটার চলছে।",
+"Cha, then one more trip to Mirpur.":"চা, তারপর মিরপুরে আরেক ট্রিপ।",
+"Solid cha. See you at the stand.":"জবরদস্ত চা। স্ট্যান্ডে দেখা হবে।",
+"Now the engine and I both run.":"এখন ইঞ্জিন আর আমি দুজনেই চলব।",
+"Passenger waiting, ustad.":"যাত্রী অপেক্ষা করছে, ওস্তাদ।",
+"Something strong. Twelve hours on my feet.":"কড়া কিছু দিন। বারো ঘণ্টা পায়ে দাঁড়িয়ে।",
+"Cha is my second heartbeat today.":"আজ চা আমার দ্বিতীয় হৃদস্পন্দন।",
+"I can survive the ward now.":"এখন ওয়ার্ডে টিকে থাকতে পারব।",
+"You are a lifesaver, truly.":"আপনি সত্যিই জীবন বাঁচালেন।",
+"The ward cannot wait. Sorry.":"ওয়ার্ড অপেক্ষা করতে পারে না। দুঃখিত।",
+"Cha, cha! We need 40 off 24 balls!":"চা, চা! ২৪ বলে ৪০ লাগবে!",
+"One cup for luck. Bangladesh!":"ভাগ্যের জন্য এক কাপ। বাংলাদেশ!",
+"This cup will win us the match!":"এই কাপই ম্যাচ জেতাবে!",
+"Tiger cha for a tiger heart!":"বাঘের হৃদয়ের জন্য বাঘের চা!",
+"The over is starting, bhai!":"ওভার শুরু হচ্ছে ভাই!",
+"I heard this is the best tea in Dhaka?":"শুনেছি এটা ঢাকার সেরা চা?",
+"One of your famous ones, please!":"আপনার বিখ্যাত একটা দিন!",
+"Worth flying here for. Truly.":"এর জন্য উড়ে আসা সার্থক। সত্যিই।",
+"I will tell everyone back home.":"বাড়ি ফিরে সবাইকে বলব।",
+"My tour group is leaving...":"আমার ট্যুর গ্রুপ চলে যাচ্ছে...",
+"I judge cha for a living. Impress me.":"আমি পেশায় চা বিচার করি। মুগ্ধ করুন।",
+"They say the Tong Special is a legend. Prove it.":"বলে টং স্পেশাল কিংবদন্তি। প্রমাণ করুন।",
+"Flawless. The legend is real.":"নিখুঁত। কিংবদন্তি সত্যি।",
+"I shall write about this cup.":"এই কাপ নিয়ে লিখব।",
+"A legend should not keep me waiting.":"কিংবদন্তির আমাকে অপেক্ষা করানো উচিত নয়।",
+"Quick cup, bhai — three deliveries waiting.":"তাড়াতাড়ি এক কাপ ভাই — তিনটি ডেলিভারি অপেক্ষা করছে।",
+"Cha between orders. Make it fly.":"অর্ডারের ফাঁকে চা। উড়িয়ে দিন।",
+"Faster than the app. Respect.":"অ্যাপের চেয়ে দ্রুত। সম্মান।",
+"Fuelled. Back on the road!":"জ্বালানি ভরা। আবার রাস্তায়!",
+"Order's late, bhai. Gotta go!":"অর্ডার দেরি হচ্ছে ভাই। যেতে হবে!",
+"Your pour went viral. Do it again for my camera?":"আপনার ঢালাই ভাইরাল হয়েছে। ক্যামেরার জন্য আবার করুন?",
+"One aesthetic cup, please. For the followers.":"একটা নান্দনিক কাপ দিন। ফলোয়ারদের জন্য।",
+"This is going straight to my story.":"এটা সরাসরি আমার স্টোরিতে যাচ্ছে।",
+"Worth every view. Iconic stall.":"প্রতিটি ভিউয়ের যোগ্য। আইকনিক টং।",
+"My battery — and patience — are dead.":"আমার ব্যাটারি — আর ধৈর্য — শেষ।",
+/* regular lines */
+"Mama's nephew! The tong lives. Lebu cha, like always.":"মামার ভাগ্নে! টং বেঁচে আছে। লেবু চা, সবসময়ের মতো।",
+"Exam kids everywhere. My rickshaw is a library now.":"সবখানে পরীক্ষার ছেলেমেয়ে। আমার রিকশা এখন লাইব্রেরি।",
+"Eid rush, bhai. My legs are earning today.":"ঈদের ভিড় ভাই। আজ আমার পা রোজগার করছে।",
+"Landlord day. We are all here, bhai. All of us.":"বাড়িওয়ালার দিন। আমরা সবাই আছি ভাই। সবাই।",
+"You are running the tong? Then my study fuel is safe.":"আপনি টং চালাচ্ছেন? তাহলে আমার পড়ার জ্বালানি নিরাপদ।",
+"SSC in nine days. Malai cha is my whole strategy.":"নয় দিনে এসএসসি। মালাই চাই আমার পুরো কৌশল।",
+"Cricket night! Even I am taking a break.":"ক্রিকেটের রাত! আমিও বিরতি নিচ্ছি।",
+"I brought my whole study group. We owe this stall.":"পুরো স্টাডি গ্রুপ নিয়ে এসেছি। এই টংয়ের কাছে আমরা ঋণী।",
+"Rain cha tastes best, baba. Your mama knew.":"বৃষ্টির চায়ের স্বাদ সবচেয়ে ভালো বাবা। তোমার মামা জানত।",
+"Load-shedding? In my day we had only candles.":"লোডশেডিং? আমাদের সময়ে ছিল শুধু মোমবাতি।",
+"Thirty years I have sat here. Let them try to move us.":"ত্রিশ বছর এখানে বসেছি। দেখি ওরা আমাদের সরাতে পারে কিনা।",
+"Rain on tin, ada in glass — a poem writes itself.":"টিনে বৃষ্টি, গ্লাসে আদা — কবিতা নিজেই লেখা হয়।",
+"Cricket is just poetry with worse rhyming.":"ক্রিকেট আসলে খারাপ ছন্দের কবিতা।",
+"If this stall falls, Dhaka loses a verse.":"এই টং পড়লে ঢাকা একটি পঙ্‌ক্তি হারাবে।",
+"Night shift done. Coffee and singara, please, before I fall asleep standing.":"রাতের শিফট শেষ। কফি আর সিঙাড়া দিন, দাঁড়িয়ে ঘুমিয়ে পড়ার আগে।",
+"Eid duty at the hospital. One strong cup first.":"হাসপাতালে ঈদের ডিউটি। আগে এক কাপ কড়া।",
+"The whole ward is rooting for this tong.":"পুরো ওয়ার্ড এই টংয়ের পক্ষে।",
+"I have judged cha from Sylhet to London. Let us see.":"সিলেট থেকে লন্ডন পর্যন্ত চা বিচার করেছি। দেখা যাক।",
+"I came back. That should tell you something.":"আমি ফিরে এসেছি। তাতেই বোঝা উচিত।",
+"Mama's Homecoming, judged by the man himself. No pressure.":"মামার হোমকামিং, বিচারক স্বয়ং তিনি। চাপ নেই।",
+"I would not miss lease day for Sylhet itself.":"সিলেটের জন্যও লিজের দিন মিস করব না।",
+"I quit BeanBros this morning. Their oat latte has no soul. Teach me real cha?":"আজ সকালে BeanBros ছেড়েছি। ওদের ওট লাতের আত্মা নেই। আসল চা শেখাবেন?",
+"Your cold coffee beats their whole menu. I checked twice.":"আপনার কোল্ড কফি ওদের পুরো মেনুকে হারায়। দুবার যাচাই করেছি।",
+"From their counter to yours. Best decision I ever made.":"ওদের কাউন্টার থেকে আপনারটায়। আমার সেরা সিদ্ধান্ত।",
+"Every rider in the para knows this counter now, bhai.":"পাড়ার প্রতিটি রাইডার এখন এই কাউন্টার চেনে ভাই।",
+"Boishakh deliveries are madness. Ada cha saves lives.":"বৈশাখের ডেলিভারি পাগলামি। আদা চা জীবন বাঁচায়।",
+"We riders pooled a little something for lease day. No, take it.":"আমরা রাইডাররা লিজের দিনের জন্য কিছু জমিয়েছি। না, নিন।",
+"BeanBros opened. I parked my rickshaw facing them. Let them look.":"BeanBros খুলেছে। রিকশাটা ওদের দিকে মুখ করে রেখেছি। দেখুক ওরা।",
+"Mama is home! The banyan tree looks taller today.":"মামা বাড়ি ফিরেছেন! আজ বটগাছটা আরও লম্বা লাগছে।",
+"Lease day, bhai. Whatever happens, we stand here.":"লিজের দিন ভাই। যাই হোক, আমরা এখানেই দাঁড়াব।",
+"I saw the viral video. I was in the background, revising!":"ভাইরাল ভিডিও দেখেছি। পেছনে আমি পড়ছিলাম!",
+"Exam done, stall saved — best month ever, in that order.":"পরীক্ষা শেষ, টং বাঁচল — সেরা মাস, এই ক্রমেই।",
+"Boishakh cha, baba. Sixty new years I have drunk here.":"বৈশাখের চা বাবা। ষাটটি নববর্ষ এখানে চা খেয়েছি।",
+"Buy the corner, baba. Then nobody can move us. Nobody.":"কোণাটা কিনে নাও বাবা। তারপর কেউ আমাদের সরাতে পারবে না। কেউ না।",
+"New year, old kettle. The finest rhyme in Dhaka.":"নতুন বছর, পুরনো কেটলি। ঢাকার সেরা ছন্দ।",
+"Today the poem gets a permanent address.":"আজ কবিতা স্থায়ী ঠিকানা পাবে।",
+"Mama discharged and already inspecting the kettle. He is fine.":"মামা ছাড়া পেয়েই কেটলি পরীক্ষা করছেন। তিনি ভালো আছেন।",
+/* seals */
+"First Perfect Pour":"প্রথম নিখুঁত ঢালাই","Ten Perfect Pours":"দশটি নিখুঁত ঢালাই","Combo ×5":"কম্বো ×5",
+"Impressed the Connoisseur":"বিশেষজ্ঞকে মুগ্ধ করেছেন","Nobody Left Thirsty":"কেউ তৃষ্ণার্ত ফেরেনি",
+"৳1,000 Day":"৳1,000-এর দিন","Perfect Tong Special":"নিখুঁত টং স্পেশাল","Six Regulars Served":"ছয় নিয়মিত খদ্দের পরিবেশন",
+"Into Week 2":"দ্বিতীয় সপ্তাহে","Adda Host — Group Order":"আড্ডার আয়োজক — গ্রুপ অর্ডার","Bazaar Haggler":"বাজারের দর-কষাকষি",
+"Quest Master":"কুয়েস্ট মাস্টার","Recipe Master":"রেসিপি মাস্টার","The Loyal Para":"অনুগত পাড়া",
+"Every Regular, Both Weeks":"প্রতিটি নিয়মিত খদ্দের, দুই সপ্তাহেই","Owner of the Corner":"কোণার মালিক",
+/* choices */
+"Rahim's punctured tyre":"রহিমের পাংচার টায়ার",
+"Rahim the rickshaw puller stands by his flat tyre, cap in hand. A repair costs ৳100 — a day's earnings for him. He has drunk at this tong for fifteen years.":"রিকশাচালক রহিম ফ্ল্যাট টায়ারের পাশে টুপি হাতে দাঁড়িয়ে। মেরামতে ৳100 — তার এক দিনের রোজগার। পনেরো বছর এই টংয়ে চা খেয়েছে।",
+"Lend him ৳100":"তাকে ৳100 ধার দিন","He will remember. Rickshaw pullers always remember.":"সে মনে রাখবে। রিকশাচালকরা সবসময় মনে রাখে।",
+"Shake your head":"মাথা নাড়ুন","Rent is rent. He nods and walks the rickshaw away.":"ভাড়া তো ভাড়াই। সে মাথা নেড়ে রিকশা ঠেলে চলে যায়।",
+"Priya forgot her wallet":"প্রিয়া মানিব্যাগ ভুলেছে",
+"Priya has been revising at the corner stool since dawn. She pats her pockets, goes red — her wallet is at home, and the malai cha is already poured.":"প্রিয়া ভোর থেকে কোণার টুলে পড়ছে। পকেট হাতড়ে লাল হয়ে যায় — মানিব্যাগ বাড়িতে, আর মালাই চা ঢালা হয়ে গেছে।",
+"“Exam first, taka later”":"“আগে পরীক্ষা, টাকা পরে”","Wave it off. Students talk, and word travels.":"মাফ করে দিন। ছাত্ররা কথা বলে, কথা ছড়ায়।",
+"Ask her to pay tomorrow":"কাল দিতে বলুন","Fair is fair. She promises, a little embarrassed.":"ন্যায্য তো ন্যায্যই। সে একটু লজ্জা পেয়ে প্রতিশ্রুতি দেয়।",
+"Candles for the dark":"অন্ধকারের জন্য মোমবাতি",
+"The load-shedding schedule says tonight will be black. A bundle of big candles and a hurricane lamp from the bazaar costs ৳60 — or you can brew slow in the dark.":"লোডশেডিংয়ের সূচি বলছে আজ রাত কালো হবে। বাজার থেকে বড় মোমবাতি আর হারিকেন ৳60 — নইলে অন্ধকারে ধীরে বানান।",
+"Buy candles — ৳60":"মোমবাতি কিনুন — ৳60","The kettle boils at full speed tonight, lamp-lit and cosy.":"আজ রাতে কেটলি পুরো গতিতে ফুটবে, বাতির আলোয় আরামে।",
+"Brew in the dark":"অন্ধকারে বানান","Save the taka. Boiling takes longer all shift.":"টাকা বাঁচান। পুরো শিফটে ফুটতে বেশি সময় লাগবে।",
+"The BeanBros offer":"BeanBros-এর প্রস্তাব",
+"A man in a BeanBros polo shirt slides a cheque across the counter: ৳1,600, today, if you sign the corner away and walk. “Think of it as a head start,” he says.":"BeanBros-এর পোলো পরা এক লোক কাউন্টারে চেক ঠেলে দেয়: ৳1,600, আজই, যদি কোণাটা সই করে ছেড়ে হেঁটে যান। “এটাকে এগিয়ে থাকা ভাবুন,” সে বলে।",
+"Tear up the cheque":"চেক ছিঁড়ে ফেলুন","“This corner has a name.” The whole para hears about it.":"“এই কোণার একটা নাম আছে।” পুরো পাড়া শুনে ফেলে।",
+"Take the ৳1,600":"৳1,600 নিন","Sign, walk away, and let the drive-through come.":"সই করুন, হেঁটে যান, ড্রাইভ-থ্রু আসুক।",
+"Kobi Saheb's signboard":"কবি সাহেবের সাইনবোর্ড",
+"The poet offers to paint a verse across your signboard — the kind of line people photograph. He asks ৳80 for paint and, as he puts it, “immortality.”":"কবি আপনার সাইনবোর্ডে একটি পঙ্‌ক্তি আঁকতে চান — যেমন লাইন মানুষ ছবি তোলে। রঙের জন্য ৳80, আর তাঁর ভাষায় “অমরত্বের” জন্য।",
+"Commission the verse — ৳80":"পঙ্‌ক্তি লেখান — ৳80","Tips rise 8% for the rest of the week. Poetry pays.":"সপ্তাহের বাকি দিন টিপস 8% বাড়বে। কবিতা পয়সা দেয়।",
+"Keep the plain board":"সাদামাটা বোর্ডই রাখুন","Cha is the poem here.":"এখানে চাই কবিতা।",
+"Nusrat defects":"নুসরাত দল বদলাল",
+"Nusrat, BeanBros' best barista, quit this morning and is standing at your counter with her apron in her bag. “Train me in real cha,” she says, “and I will tell you everything about their cold coffee.” A signing bonus of ৳150 seals it.":"BeanBros-এর সেরা বারিস্তা নুসরাত আজ সকালে চাকরি ছেড়ে ব্যাগে অ্যাপ্রন নিয়ে আপনার কাউন্টারে দাঁড়িয়ে। “আমাকে আসল চা শেখান,” সে বলে, “আমি ওদের কোল্ড কফির সব বলব।” ৳150 সাইনিং বোনাসে পাকা।",
+"Welcome her — ৳150":"তাকে স্বাগত জানান — ৳150","Coffee and cold coffee earn prouder tips all week.":"সারা সপ্তাহ কফি আর কোল্ড কফিতে গর্বের টিপস।",
+"Not today":"আজ নয়","The para whispers that you turned away a defector.":"পাড়া ফিসফিস করে, আপনি একজন দলবদলকারীকে ফিরিয়েছেন।",
+"Sponsor the para team":"পাড়ার দলকে স্পনসর করুন",
+"The para cricket team needs jerseys for the Boishakh tournament — ৳120, with TONG টং across the chest. Half the neighbourhood will see it. The other half will hear about it.":"বৈশাখী টুর্নামেন্টে পাড়ার ক্রিকেট দলের জার্সি লাগবে — ৳120, বুকে টং লেখা। অর্ধেক পাড়া দেখবে। বাকি অর্ধেক শুনবে।",
+"Sponsor them — ৳120":"স্পনসর করুন — ৳120","Reputation soars; the stools stay busy.":"সুনাম আকাশছোঁয়া; টুল ভরা থাকে।",
+"Keep the taka":"টাকা রাখুন","Jerseys do not boil water.":"জার্সি পানি ফোটায় না।",
+"The influencer's cup":"ইনফ্লুয়েন্সারের কাপ",
+"Tania Vlogs, two million followers, wants a free Tong Special “for exposure” — filmed, tagged, and posted before noon. Mama's rule was simple: nobody drinks free. Mama also never had two million followers.":"তানিয়া ভ্লগস, বিশ লাখ ফলোয়ার, “এক্সপোজারের” জন্য ফ্রি টং স্পেশাল চায় — ভিডিও, ট্যাগ, দুপুরের আগে পোস্ট। মামার নিয়ম সহজ: কেউ ফ্রি খায় না। মামার বিশ লাখ ফলোয়ারও ছিল না।",
+"On the house":"বাড়ির পক্ষ থেকে ফ্রি","The video brings a wave of new faces.":"ভিডিও নতুন মুখের ঢেউ আনে।",
+"“Exposure doesn't buy milk”":"“এক্সপোজারে দুধ কেনা যায় না”","Charge her like everyone. The para will quote you for weeks.":"সবার মতো দাম নিন। পাড়া সপ্তাহজুড়ে আপনাকে উদ্ধৃত করবে।",
+"The gur supplier":"গুড়ের সরবরাহকারী",
+"A farmer from Jessore offers a sack of date-palm gur and a basket of pudina at bazaar-bottom prices — ৳100 the lot, today only, because his van leaves at noon.":"যশোরের এক কৃষক খেজুরের গুড়ের বস্তা আর পুদিনার ঝুড়ি বাজারের সর্বনিম্ন দামে দিচ্ছে — সব মিলিয়ে ৳100, শুধু আজ, কারণ দুপুরে তার ভ্যান ছাড়বে।",
+"Buy the lot — ৳100":"সব কিনুন — ৳100","Gur and pudina stock up cheap for the fair.":"মেলার জন্য সস্তায় গুড় আর পুদিনা মজুত।",
+"Pass":"বাদ দিন","The van leaves. The bazaar keeps its prices.":"ভ্যান চলে যায়। বাজার তার দাম রাখে।",
+"Mama's homecoming":"মামার বাড়ি ফেরা",
+"Mama is home, thinner but grinning, and the regulars want to mark it. A proper armchair by the counter costs ৳100 — or you could add two more stools for the crowd he draws, ৳250.":"মামা বাড়ি ফিরেছেন, রোগা কিন্তু হাসিমুখ, নিয়মিত খদ্দেররা উদ্‌যাপন করতে চায়। কাউন্টারের পাশে ভালো আরামকেদারা ৳100 — অথবা তাঁর টানা ভিড়ের জন্য আরও দুটি টুল, ৳250।",
+"The armchair — ৳100":"আরামকেদারা — ৳100","A throne. Reputation rises while he holds court.":"সিংহাসন। তিনি দরবার বসালেই সুনাম বাড়ে।",
+"Two more stools — ৳250":"আরও দুটি টুল — ৳250","A bigger queue from today onward.":"আজ থেকে বড় সারি।",
+"The final briefcase":"শেষ ব্রিফকেস",
+"BeanBros' lawyer returns, alone this time, with a briefcase: ৳3,000 cash for the corner, today, no questions. Tomorrow the lease is auctioned and they intend to win it anyway, he says. He is sweating through his blazer.":"BeanBros-এর উকিল ফিরেছে, এবার একা, ব্রিফকেস নিয়ে: কোণার জন্য নগদ ৳3,000, আজই, কোনো প্রশ্ন নয়। কাল লিজের নিলাম, তারা যেভাবেই হোক জিতবে, সে বলে। ব্লেজার ভিজে ঘামছে।",
+"Tear up the offer":"প্রস্তাব ছিঁড়ে ফেলুন","“Tomorrow, then.” The whole street hears it.":"“তাহলে কাল।” পুরো রাস্তা শুনে ফেলে।",
+"Take the ৳3,000":"৳3,000 নিন","Sign, walk away, and let the glass box come.":"সই করুন, হেঁটে যান, কাচের বাক্স আসুক।",
+/* choice toasts */
+"Rahim grips your hand. “Day after tomorrow, bhai. Promise.”":"রহিম আপনার হাত ধরে। “পরশু, ভাই। কথা দিলাম।”",
+"Rahim walks his rickshaw into the rain. The para noticed.":"রহিম রিকশা ঠেলে বৃষ্টিতে চলে যায়। পাড়া লক্ষ করেছে।",
+"Priya beams. By evening, her whole study group knows your name.":"প্রিয়া ঝলমল করে। সন্ধ্যার মধ্যে তার পুরো স্টাডি গ্রুপ আপনার নাম জানে।",
+"She runs home and back with the taka, breathless. Fair, but cold.":"সে দৌড়ে বাড়ি গিয়ে টাকা নিয়ে ফেরে, হাঁপাতে হাঁপাতে। ন্যায্য, কিন্তু ঠান্ডা।",
+"Candles lit. The tong glows like a small lighthouse.":"মোমবাতি জ্বলল। টং ছোট বাতিঘরের মতো জ্বলছে।",
+"Dark it is. Mind the slow kettle tonight.":"অন্ধকারই হোক। আজ রাতে ধীর কেটলির দিকে খেয়াল রাখুন।",
+"You tear the cheque in half. Someone starts clapping. Then everyone does.":"আপনি চেক অর্ধেক ছিঁড়ে ফেলেন। কেউ হাততালি শুরু করে। তারপর সবাই।",
+"“Where steam rises, Dhaka remembers.” People stop to read it.":"“যেখানে বাষ্প ওঠে, ঢাকা মনে রাখে।” মানুষ থেমে পড়ে।",
+"Kobi Saheb shrugs and orders ada cha instead.":"কবি সাহেব কাঁধ ঝাঁকিয়ে বদলে আদা চা অর্ডার করেন।",
+"Nusrat ties on Mama's spare apron. “Now — show me the kettle.”":"নুসরাত মামার বাড়তি অ্যাপ্রন বাঁধে। “এবার — কেটলিটা দেখান।”",
+"Nusrat nods and drifts toward the bus stop. A missed ally.":"নুসরাত মাথা নেড়ে বাসস্টপের দিকে যায়। হারানো মিত্র।",
+"TONG টং across eleven chests. The para roars approval.":"এগারো বুকে টং। পাড়া সম্মতিতে গর্জে ওঠে।",
+"The team plays in plain shirts. They understand. Mostly.":"দল সাদামাটা শার্টে খেলে। তারা বোঝে। মোটামুটি।",
+"Posted before noon. By evening, strangers are asking for “the viral pour.”":"দুপুরের আগে পোস্ট। সন্ধ্যায় অপরিচিতরা “ভাইরাল ঢালাই” চাইছে।",
+"She pays, films anyway, and captions it: “Worth it.”":"সে দাম দেয়, তবু ভিডিও করে, ক্যাপশন: “সার্থক।”",
+"Sack of gur, basket of pudina. The fair will taste of Jessore.":"গুড়ের বস্তা, পুদিনার ঝুড়ি। মেলায় যশোরের স্বাদ।",
+"The van leaves in a cloud of dust and almost-cha.":"ভ্যান ধুলো আর প্রায়-চায়ের মেঘে চলে যায়।",
+"Mama settles in like a king reviewing his kingdom. Court is in session.":"মামা রাজার মতো বসেন, রাজ্য পরিদর্শনে। দরবার বসেছে।",
+"Two more stools under the banyan. The adda grows.":"বটগাছের নিচে আরও দুটি টুল। আড্ডা বড় হয়।",
+"You hand the briefcase back unopened. Someone starts clapping. Then everyone does — again.":"আপনি ব্রিফকেস না খুলেই ফেরত দেন। কেউ হাততালি শুরু করে। তারপর সবাই — আবার।",
+"Rahim repays ৳150 — the loan, plus interest in gratitude. His whole stand drinks here now.":"রহিম ৳150 ফেরত দেয় — ধার, সঙ্গে কৃতজ্ঞতার সুদ। তার পুরো স্ট্যান্ড এখন এখানে চা খায়।"
+});
+Object.assign(BN_DICT, {
+/* morning */
+"The para adores this tong":"পাড়া এই টংকে ভালোবাসে",
+"Some grumbling at the stools":"টুলে কিছু গুঞ্জন","BeanBros is circling. Careful.":"BeanBros ঘুরঘুর করছে। সাবধান।",
+"Lease deposit covered! The corner is as good as yours.":"লিজের জামানত উঠেছে! কোণাটা আপনারই বলা যায়।",
+"Rent covered! Every extra taka is gravy — or upgrades.":"ভাড়া উঠেছে! বাড়তি প্রতিটি টাকা লাভ — অথবা আপগ্রেড।",
+"Week 2 — BeanBros is open":"সপ্তাহ ২ — BeanBros খুলেছে","Mama is home":"মামা বাড়ি ফিরেছেন",
+"The kettle has its owner back. Today he teaches you the Homecoming Special.":"কেটলি তার মালিককে ফিরে পেয়েছে। আজ তিনি হোমকামিং স্পেশাল শেখাবেন।",
+"Sell 4 things from the glass case":"কাচের কেস থেকে ৪টি জিনিস বিক্রি করুন",
+"Serve 2 regulars (★)":"২ জন নিয়মিত খদ্দেরকে পরিবেশন করুন (★)",
+"Nobody walks away thirsty":"কেউ তৃষ্ণার্ত ফিরবে না","Build a combo of ×4":"×4 কম্বো গড়ুন",
+"Complete an adda group order":"একটি আড্ডার গ্রুপ অর্ডার শেষ করুন",
+"Haggling done for today — the bazaar has spoken.":"আজকের দর-কষাকষি শেষ — বাজার কথা বলেছে।",
+"Haggle once:":"একবার দর কষুন:",
+"Polite haggle — safe, small discount":"ভদ্র দর-কষাকষি — নিরাপদ, ছোট ছাড়",
+"Bold haggle — big discount or dearer prices":"সাহসী দর-কষাকষি — বড় ছাড় নয়তো বেশি দাম",
+"▲ dear today":"▲ আজ দামি","▼ cheap today":"▼ আজ সস্তা","Double bundle, 10% off":"ডবল বান্ডল, 10% ছাড়",
+"A smile, a salaam, a story about Mama — 8% off everything today.":"একটা হাসি, সালাম, মামার গল্প — আজ সবকিছুতে 8% ছাড়।",
+"The seller shrugs kindly. Prices stay as they are today.":"বিক্রেতা সদয়ভাবে কাঁধ ঝাঁকায়। আজ দাম যেমন আছে তেমনই।",
+"You haggle like Mama himself — 18% off everything today!":"আপনি মামার মতোই দর কষেন — আজ সবকিছুতে 18% ছাড়!",
+"Too bold. The bazaar raises its prices 10% and its eyebrows.":"বেশি সাহস। বাজার দাম 10% আর ভ্রু দুটোই তোলে।",
+/* shift */
+"chini chara — no sugar":"চিনি ছাড়া","double ada":"ডবল আদা","extra malai":"বাড়তি মালাই",
+"The kettle is already on for someone — pour first!":"কেটলি ইতিমধ্যে কারও জন্য চড়ানো — আগে ঢালুন!",
+"Steam rising…":"বাষ্প উঠছে…","Steam rising… wait for the whistle.":"বাষ্প উঠছে… বাঁশির অপেক্ষা করুন।",
+"The kettle whistles — pour now, in the green!":"কেটলি বাঁশি বাজাচ্ছে — এখনই ঢালুন, সবুজে!",
+"Careful — it is turning bitter…":"সাবধান — তেতো হয়ে যাচ্ছে…",
+"The kettle boiled over! Poured anyway — bitter, but served.":"কেটলি উপচে পড়ল! তবু ঢালা হলো — তেতো, কিন্তু পরিবেশন হলো।",
+"The cup is empty — add ingredients first.":"কাপ খালি — আগে উপকরণ দিন।",
+"left thirsty":"তৃষ্ণার্ত ফিরল",
+"The kettle is singing…":"কেটলি গান গাইছে…","pour inside the green zone":"সবুজ জোনে ঢালুন",
+"for a perfect cup. Too long and it turns bitter!":"নিখুঁত কাপের জন্য। বেশি দেরি হলে তেতো!",
+"No one at the stools. Stock up in your head — the next wave is coming.":"টুলে কেউ নেই। মনে মনে প্রস্তুতি নিন — পরের ঢেউ আসছে।",
+"Tap a customer to take their order.":"অর্ডার নিতে খদ্দেরে ট্যাপ করুন।",
+"That cup is exactly right for":"এই কাপটা ঠিকঠাক","Boil the kettle":"কেটলি ফোটান",
+"and pour in the green zone!":"আর সবুজ জোনে ঢালুন!",
+"on the tray, then":"ট্রেতে রাখুন, তারপর","Serve from tray":"ট্রে থেকে পরিবেশন",". No boiling needed.":"। ফোটানোর দরকার নেই।",
+": add":": দিন","and put a":"আর ট্রেতে রাখুন একটি","on the tray":"ট্রেতে",
+", then boil and pour in the green zone.":", তারপর ফুটিয়ে সবুজ জোনে ঢালুন।",
+"For":"",
+/* rush */
+"Rush surge!":"ভিড়ের ঢেউ!","the stools are already full!":"টুল ইতিমধ্যে ভরা!",
+"Adda buzz · tips +30%":"আড্ডার গুঞ্জন · টিপস +30%",
+"The adda catches fire — politics, cricket, somebody's wedding. Tips flow for a while.":"আড্ডায় আগুন ধরে — রাজনীতি, ক্রিকেট, কারও বিয়ে। কিছুক্ষণ টিপস বয়ে যায়।",
+"Radio calm · patience holds":"রেডিওর শান্তি · ধৈর্য থাকে",
+"A beloved old song drifts from a rickshaw radio. Nobody is in a hurry anymore.":"রিকশার রেডিও থেকে প্রিয় পুরনো গান ভেসে আসে। আর কারও তাড়া নেই।",
+"Kettle singing · wider perfect zone":"কেটলি গাইছে · বড় নিখুঁত জোন",
+"The kettle finds its note. The perfect-pour zone widens — pour like Mama.":"কেটলি তার সুর পায়। নিখুঁত ঢালাইয়ের জোন বড় হয় — মামার মতো ঢালুন।",
+"Snack craze · +৳15 a snack":"নাশতার হুজুগ · নাশতায় +৳15",
+"Someone opens the glass case and the whole queue remembers it is hungry.":"কেউ কাচের কেস খোলে আর পুরো সারির মনে পড়ে তারা ক্ষুধার্ত।",
+"BeanBros scout watching!":"BeanBros-এর গোয়েন্দা দেখছে!",
+"A BeanBros scout is pretending to read a menu across the street. Land a perfect pour and shame him.":"BeanBros-এর এক গোয়েন্দা রাস্তার ওপারে মেনু পড়ার ভান করছে। নিখুঁত ঢালাই করে তাকে লজ্জা দিন।",
+"WICKET! Tips +30%":"উইকেট! টিপস +30%",
+"WICKET! The para erupts. Every glass raised, every tip doubled in spirit.":"উইকেট! পাড়া ফেটে পড়ে। প্রতিটি গ্লাস উঁচু, প্রতিটি টিপস মনে মনে দ্বিগুণ।",
+"Rain burst · nobody leaves":"বৃষ্টির ঝাপটা · কেউ যায় না",
+"The rain doubles down. Under your tin roof is the driest, warmest place in Dhaka.":"বৃষ্টি দ্বিগুণ হয়। আপনার টিনের চালের নিচে ঢাকার সবচেয়ে শুকনো, উষ্ণ জায়গা।",
+"· candlelit":"· মোমবাতির আলোয়",
+/* summary */
+"The last glass is washed. Outside, the committee is setting up a table for the lease auction — and half the para is already there, glasses in hand.":"শেষ গ্লাস ধোয়া হলো। বাইরে কমিটি লিজ নিলামের টেবিল সাজাচ্ছে — আর অর্ধেক পাড়া ইতিমধ্যে সেখানে, হাতে গ্লাস।",
+"The last glass is washed. Outside, the committee man is crossing the road with his ledger under his arm — and half the para is crossing with him.":"শেষ গ্লাস ধোয়া হলো। বাইরে কমিটির লোক বগলে খাতা নিয়ে রাস্তা পার হচ্ছে — আর অর্ধেক পাড়া তার সঙ্গে পার হচ্ছে।",
+"A flawless day. Mama, from his hospital bed, will hear about this before you even call.":"নিখুঁত দিন। হাসপাতালের বিছানা থেকে মামা আপনার ফোনের আগেই শুনে ফেলবেন।",
+"Target met and the stools stayed full. The regulars' fund adds its bonus to your rent tin.":"লক্ষ্য পূরণ, টুল ভরা ছিল। নিয়মিতদের তহবিল আপনার ভাড়ার টিনে বোনাস যোগ করে।",
+"Too many walked away thirsty today. Word travels — tomorrow, serve faster or keep the queue shorter.":"আজ অনেকেই তৃষ্ণার্ত ফিরেছে। কথা ছড়ায় — কাল দ্রুত পরিবেশন করুন বা সারি ছোট রাখুন।",
+"The shutters come down on another day. The rent tin is heavier than it was at dawn, and that is what matters.":"আরেকটি দিনের ঝাঁপ নামল। ভাড়ার টিন ভোরের চেয়ে ভারী, আর সেটাই আসল।",
+"Served today":"আজ পরিবেশন","Target missed — no bonus":"লক্ষ্য মিস — বোনাস নেই",
+"Earned today":"আজ আয়","Perfect pours":"নিখুঁত ঢালাই","Walked away":"ফিরে গেছে",
+"Nobody left thirsty":"কেউ তৃষ্ণার্ত ফেরেনি","Reputation felt that":"সুনাম তা টের পেয়েছে",
+"Lease fund":"লিজের তহবিল","Rent fund":"ভাড়ার তহবিল","Deposit covered!":"জামানত উঠেছে!","Rent covered!":"ভাড়া উঠেছে!",
+"Face the landlord":"বাড়িওয়ালার মুখোমুখি হোন","Lease day — face the committee":"লিজের দিন — কমিটির মুখোমুখি হোন",
+"nobody left":"কেউ ফেরেনি","No days in the ledger yet.":"খাতায় এখনো কোনো দিন নেই।",
+/* endings */
+"Rahim parks his rickshaw out front like a guard dog.":" রহিম সামনে রিকশা পার্ক করে পাহারাদার কুকুরের মতো।",
+"Priya's study group has claimed the corner stool permanently.":" প্রিয়ার স্টাডি গ্রুপ কোণার টুল স্থায়ীভাবে দখল করেছে।",
+"Kobi Saheb's verse still stops passers-by.":" কবি সাহেবের পঙ্‌ক্তি এখনো পথচারী থামায়।",
+"The briefcase won":"ব্রিফকেস জিতল",
+"BeanBros gets the corner after all — but this time the whole para watched you sign. The ৳3,000 spends quickly. The empty corner, with its glass box and its loyalty app, does not forgive as quickly. Mama keeps his armchair facing the street, and says nothing at all.":"শেষ পর্যন্ত BeanBros কোণাটা পায় — কিন্তু এবার পুরো পাড়া আপনার সই দেখেছে। ৳3,000 দ্রুত খরচ হয়। খালি কোণা, তার কাচের বাক্স আর লয়্যালটি অ্যাপ, তত দ্রুত ক্ষমা করে না। মামা আরামকেদারা রাস্তার দিকে রেখে কিছুই বলেন না।",
+"The lease is signed":"লিজ সই হলো",
+"The deposit is paid, the papers are signed, and the banyan tree is yours for good. BeanBros keeps its glass box across the street, but the queue — the queue is on your side, where it always was. Mama raises the first glass of the new era: “Now we are not tenants. We are neighbours.”":"জামানত দেওয়া হলো, কাগজ সই হলো, বটগাছ চিরদিনের জন্য আপনার। BeanBros রাস্তার ওপারে কাচের বাক্স রাখে, কিন্তু সারি — সারি আপনার দিকেই, যেখানে সবসময় ছিল। মামা নতুন যুগের প্রথম গ্লাস তোলেন: “এখন আমরা ভাড়াটে নই। আমরা প্রতিবেশী।”",
+"Bought by the para":"পাড়া কিনল",
+"Tenants, still standing":"ভাড়াটে, তবু দাঁড়িয়ে",
+"The glass box wins":"কাচের বাক্স জিতল",
+"The deposit is too light and the briefcase too heavy. BeanBros takes the corner. But on the last evening the regulars load Mama's kettle, his armchair and the painted signboard onto a rickshaw van — and within a month the mobile tong is doing the rounds of the para, steam trailing like a flag, stopping wherever the adda gathers. Corners can be bought. Adda cannot.":"জামানত খুব হালকা, ব্রিফকেস খুব ভারী। BeanBros কোণাটা নেয়। কিন্তু শেষ সন্ধ্যায় নিয়মিত খদ্দেররা মামার কেটলি, আরামকেদারা আর রঙ করা সাইনবোর্ড রিকশা ভ্যানে তোলে — আর এক মাসের মধ্যে চলমান টং পাড়া ঘুরছে, পেছনে পতাকার মতো বাষ্প, যেখানে আড্ডা জমে সেখানেই থামে। কোণা কেনা যায়। আড্ডা যায় না।",
+"The cheque cleared":"চেক ভাঙল",
+"BeanBros opens in a month: oat lattes, loyalty points, a drive-through where the banyan tree stood. The ৳1,600 sits in your account, and some evenings you walk past the corner a little faster than you need to. Mama never asks about the stall. That is the worst part.":"এক মাসে BeanBros খোলে: ওট লাতে, লয়্যালটি পয়েন্ট, বটগাছের জায়গায় ড্রাইভ-থ্রু। ৳1,600 আপনার অ্যাকাউন্টে বসে থাকে, আর কিছু সন্ধ্যায় আপনি কোণাটা প্রয়োজনের চেয়ে একটু দ্রুত হেঁটে পার হন। মামা কখনো টংয়ের কথা জিজ্ঞেস করেন না। সেটাই সবচেয়ে খারাপ।",
+"Cha Legend of the Para":"পাড়ার চা-কিংবদন্তি","The tong stands":"টং দাঁড়িয়ে আছে",
+"The rent is paid, the ledger is signed, and the BeanBros polo shirts vanish back into their SUV. It was close — some nights the tin felt very light — but the kettle is still singing under the banyan tree, and Mama's corner keeps its name.":"ভাড়া দেওয়া হলো, খাতা সই হলো, BeanBros-এর পোলো শার্টগুলো SUV-তে মিলিয়ে গেল। কাছাকাছি ছিল — কিছু রাতে টিন খুব হালকা লাগত — কিন্তু কেটলি এখনো বটগাছের নিচে গাইছে, আর মামার কোণা তার নাম রাখল।",
+"Saved by the para":"পাড়া বাঁচাল","One week more":"আরেক সপ্তাহ","BeanBros takes the corner":"BeanBros কোণাটা নিল",
+"The tin is too light and the ledger is unforgiving. BeanBros gets the corner. But on the last evening, the regulars help you load Mama's kettle onto a rickshaw van — and by next month there is a little mobile tong doing the rounds of the para, steam trailing behind it like a flag. Corners can be taken. Adda cannot.":"টিন খুব হালকা, খাতা ক্ষমাহীন। BeanBros কোণাটা পায়। কিন্তু শেষ সন্ধ্যায় নিয়মিত খদ্দেররা মামার কেটলি রিকশা ভ্যানে তুলতে সাহায্য করে — আর পরের মাসে ছোট চলমান টং পাড়া ঘুরছে, পেছনে পতাকার মতো বাষ্প। কোণা নেওয়া যায়। আড্ডা যায় না।",
+"Cha Legend":"চা-কিংবদন্তি","Tong Master":"টং মাস্টার","Cha Keeper":"চায়ের রক্ষক","Kettle Hand":"কেটলির হাত","Still Learning":"এখনো শিখছেন",
+"Continue — Week 2: BeanBros opens across the street":"চালিয়ে যান — সপ্তাহ ২: রাস্তার ওপারে BeanBros খুলছে",
+"Use the extension — Week 2: one more week to save it":"বাড়তি সময় ব্যবহার করুন — সপ্তাহ ২: বাঁচাতে আরেক সপ্তাহ",
+"Final taka":"শেষ টাকা","Cups served":"পরিবেশিত কাপ","Tips earned":"অর্জিত টিপস",
+"the para's gratitude, in cash":"পাড়ার কৃতজ্ঞতা, নগদে","Not one thirsty soul":"একজনও তৃষ্ণার্ত নয়",
+"each one stings a little":"প্রতিটিই একটু কষ্ট দেয়","Quests finished":"শেষ করা কুয়েস্ট",
+"small promises, kept":"ছোট প্রতিশ্রুতি, রাখা হয়েছে","Adda group orders":"আড্ডার গ্রুপ অর্ডার",
+"Ledger downloaded. Mama will want to see every line.":"খাতা ডাউনলোড হলো। মামা প্রতিটি লাইন দেখতে চাইবেন।",
+/* recipe book */
+"Mama has not taught you this one yet.":"মামা এখনো এটা শেখাননি।",
+"The glass case is still empty here.":"কাচের কেসে এখানে এখনো খালি।",
+"Straight from the glass case onto the tray. No boiling.":"সরাসরি কাচের কেস থেকে ট্রেতে। ফোটাতে হয় না।",
+"Not yet served — watch for the ★.":"এখনো পরিবেশন হয়নি — ★ দেখুন।",
+"usual:":"সাধারণত:",
+/* misc toasts */
+"Language: English":"ভাষা: English","Language: Bangla":"ভাষা: বাংলা"
+});
+Object.assign(BN_DICT, {
+"Dusk":"সন্ধ্যা","The offer":"প্রস্তাব","The briefcase":"ব্রিফকেস","Lease day":"লিজের দিন",
+"Perfect pour!":"নিখুঁত ঢালাই!","(tip":"(টিপস","more cup(s) for the adda.":"আড্ডার জন্য আরও কাপ বাকি।",
+"(paid partly in verse — reputation rises)":"(আংশিক কবিতায় পরিশোধ — সুনাম বাড়ে)",
+"The BeanBros scout lowers his notebook, impressed (+৳40).":"BeanBros-এর গোয়েন্দা মুগ্ধ হয়ে নোটবুক নামায় (+৳40)।",
+"Snack craze bonus +৳15.":"নাশতার হুজুগ বোনাস +৳15।",
+"TONG টং — THE LAST CHA STALL":"টং — শেষ চায়ের টং",
+"Mama's ledger, kept by his nephew":"মামার খাতা, ভাগ্নের হাতে রাখা",
+"Where steam rises, Dhaka remembers.":"যেখানে বাষ্প ওঠে, ঢাকা মনে রাখে।",
+"none — pure kettle":"নেই — খাঁটি কেটলি","Seals: none":"সিল: নেই",
+"Shift status":"শিফটের অবস্থা","Difficulty":"কঠিনতা","Price stance":"দামের ধরন",
+"Title screen":"শিরোনাম পর্দা","Tea stall shift":"চায়ের টং শিফট","Day summary":"দিনের সারসংক্ষেপ",
+"Ending":"সমাপ্তি","Paused":"বিরতি","Customers waiting":"অপেক্ষমাণ খদ্দের",
+"Daily earnings chart":"প্রতিদিনের আয়ের চার্ট",
+"A beloved Dhaka tong cha stall at dawn, kettle steaming, rickshaw parked beside it":"ভোরে ঢাকার প্রিয় টং চায়ের দোকান, কেটলিতে বাষ্প, পাশে রিকশা",
+"Regulars raising glasses of cha outside the tong at golden dusk":"সোনালি সন্ধ্যায় টংয়ের বাইরে নিয়মিত খদ্দেরদের চায়ের গ্লাস তোলা",
+"The warm tong stall facing the cold glass BeanBros across the street":"রাস্তার ওপারে ঠান্ডা কাচের BeanBros-এর মুখোমুখি উষ্ণ টং",
+"Mama welcomed home to the tong with garlands and raised glasses of cha":"মালা আর তোলা চায়ের গ্লাসে টংয়ে মামার বাড়ি ফেরার স্বাগত"
+});
+var BN_PATTERNS = [
+[/(\d+):(\d+) AM/g,"সকাল $1:$2"],
+[/(\d+):(\d+) PM/g,function(){var h=+arguments[1];return (h===12||h<=4?"দুপুর":h<=7?"বিকেল":"রাত")+" "+arguments[1]+":"+arguments[2];}],
+[/^Morning bazaar · Week (\d+) · (.+)$/,"সকালের বাজার · সপ্তাহ $1 · $2"],
+[/^Day (\d+) — (.+), done$/,"দিন $1 — $2, শেষ"],
+[/^Day (\d+) — ([^.]+)$/,"দিন $1 — $2"],
+[/^Day (\d+) · ([^.]+)$/,"দিন $1 · $2"],
+[/^To the morning bazaar — Day (\d+)$/,"সকালের বাজারে যান — দিন $1"],
+[/^Serve (\d+) cups$/,"$1 কাপ পরিবেশন করুন"],
+[/^Land (\d+) perfect pours$/,"$1টি নিখুঁত ঢালাই করুন"],
+[/^Earn (৳[\d,]+) today$/,"আজ $1 আয় করুন"],
+[/^Reward (৳[\d,]+) at shutters-down( \(bicycle bonus included\))?$/,"ঝাঁপ বন্ধে পুরস্কার $1"],
+[/^Stock: (\d+) · on menu from Day (\d+)$/,"মজুত: $1 · মেনুতে দিন $2 থেকে"],
+[/^Stock: (\d+)$/,"মজুত: $1"],
+[/^(৳[\d,]+) for (\d+)$/,"$2টির জন্য $1"],
+[/^Buy (\d+) · (৳[\d,]+)$/,"কিনুন $1 · $2"],
+[/^Buy · (৳[\d,]+)$/,"কিনুন · $1"],
+[/^Week 2 · Day (\d+)$/,"সপ্তাহ ২ · দিন $1"],
+[/^Running low: (.+)\.$/,"কমে আসছে: $1।"],
+[/^(\d+) cups$/,"$1 কাপ"],
+[/^Hit it for a (৳[\d,]+) bonus from the regulars' fund$/,"পূরণ করলে নিয়মিতদের তহবিল থেকে $1 বোনাস"],
+[/^Perfect pours: (\d+) · Walked away: (\d+)$/,"নিখুঁত ঢালাই: $1 · ফিরে গেছে: $2"],
+[/^(৳[\d,]+) still to find for the (rent|lease deposit) · (\d+) days? left \(counting today\)$/,function(){var m=[null].concat([].slice.call(arguments,1));return (m[2]==="rent"?"ভাড়ার":"লিজের জামানতের")+" জন্য আরও "+m[1]+" বাকি · "+m[3]+" দিন বাকি (আজসহ)";}],
+[/^Queue: (\d+) \/ (\d+)$/,"সারি: $1 / $2"],
+[/^Ticket — (.+)$/,"টিকিট — $1"],
+[/^Adda order ×(\d+) · (\d+) to go$/,"আড্ডার অর্ডার ×$1 · $2 বাকি"],
+[/per cup · (\d+) of (\d+) left/g,"প্রতি কাপ · $2-এর মধ্যে $1 বাকি"],
+[/^Tray: (.+) — no drink in the cup\.$/,"ট্রে: $1 — কাপে পানীয় নেই।"],
+[/^Tray: (.+)$/,"ট্রে: $1"],
+[/\(from Day (\d+)\)/g,"(দিন $1 থেকে)"],
+[/\(stock (\d+)\)/g,"(মজুত $1)"],
+[/\(on tray — tap to take back\)/g,"(ট্রেতে আছে — ফেরত নিতে ট্যাপ করুন)"],
+[/^Add (.+), stock (\d+)$/,"$1 দিন, মজুত $2"],
+[/^Take back (.+)$/,"$1 ফেরত নিন"],
+[/^Customer (.+), (.+), orders (.+)$/,"খদ্দের $1, $2, অর্ডার $3"],
+[/^Loyalty (\d) of 5$/,"আনুগত্য ৫-এর মধ্যে $1"],
+[/— unlocks Day (\d+)/g,"— দিন $1-এ খুলবে"],
+[/— from Day (\d+)/g,"— দিন $1 থেকে"],
+[/Mastery ([★☆]+) \((\d+) served, (\d+) perfect, (\d+) served earns ★\)/g,"দক্ষতা $1 ($2 পরিবেশন, $3 নিখুঁত, $4 পরিবেশনে ★)"],
+[/Mastery ([★☆]+) \((\d+) served, (\d+) perfect, \+(\d+)% price\)/g,"দক্ষতা $1 ($2 পরিবেশন, $3 নিখুঁত, দামে +$4%)"],
+[/^Served (\d+) time\(s\)\. Loyalty brings patience and prouder tips\.$/,"$1 বার পরিবেশন। আনুগত্যে ধৈর্য আর গর্বের টিপস আসে।"],
+[/\(adda order — same cup (\d+) more times?\)/g,"(আড্ডার অর্ডার — একই কাপ আরও $1 বার)"],
+[/^That is quite enough (.+) for one glass\.$/,"এক গ্লাসের জন্য $1 যথেষ্ট হয়েছে।"],
+[/^Seal earned: (.+)$/,"সিল অর্জন: $1"],
+[/^(.+) installed\. Mama would approve\.$/,"$1 বসানো হলো। মামা অনুমোদন করতেন।"],
+[/^(.+) pushes the glass back: “This is not what I asked for, bhai\.” The cup is wasted — try again, quickly\.$/,"$1 গ্লাস ফিরিয়ে দেয়: “ভাই, আমি এটা চাইনি।” কাপটা নষ্ট — দ্রুত আবার চেষ্টা করুন।"],
+[/^(.+) gives up and leaves: “(.+)”$/,"$1 হাল ছেড়ে চলে যায়: “$2”"],
+[/^Raju serves (.+)'s (.+) himself\. Good lad\. \+(৳[\d,]+)$/,"রাজু নিজেই $1-এর $2 পরিবেশন করে। ভালো ছেলে। +$3"],
+[/^Raju brings (.+) a glass of water and a joke\. Patience restored\.$/,"রাজু $1-কে এক গ্লাস পানি আর একটা কৌতুক এনে দেয়। ধৈর্য ফিরল।"],
+[/^Mastery ★ — (.+) now sells for 5% more\. Mama nods\.$/,"দক্ষতা ★ — $1 এখন 5% বেশি দামে বিক্রি হয়। মামা মাথা নাড়েন।"],
+[/Adda order complete — group bonus (৳[\d,]+)!/g,"আড্ডার অর্ডার শেষ — গ্রুপ বোনাস $1!"],
+[/^Day (\d+) — (.+)\. Serve (\d+) for the regulars' bonus\. (Rent|Lease) fund: (৳[\d,]+) of (৳[\d,]+)\.$/,function(){var m=[null].concat([].slice.call(arguments,1));return "দিন "+m[1]+" — "+m[2]+"। নিয়মিতদের বোনাসের জন্য "+m[3]+" পরিবেশন করুন। "+(m[4]==="Rent"?"ভাড়ার":"লিজের")+" তহবিল: "+m[6]+"-এর মধ্যে "+m[5]+"।";}],
+[/^Week 2\. Rent paid, BeanBros open across the street\. Raise (৳[\d,]+) by Day 14 to buy the corner\. New on the menu: Gur Cha and Puri\.$/,"সপ্তাহ ২। ভাড়া দেওয়া, রাস্তার ওপারে BeanBros খুলেছে। কোণা কিনতে ১৪তম দিনের মধ্যে $1 তুলুন। মেনুতে নতুন: গুড় চা আর পুরি।"],
+[/^Morning bazaar, Day 1\. You start with Mama's stock and (৳[\d,]+)\. Buy what you need, then open the stall\.$/,"সকালের বাজার, ১ম দিন। মামার মজুত আর $1 নিয়ে শুরু। দরকারি জিনিস কিনে টং খুলুন।"],
+[/^Overnight spoilage \(no fridge\): (.+)\.$/,"রাতে নষ্ট (ফ্রিজ নেই): $1।"],
+[/^A bus unloads at the corner — (\d+) new face\(s\) at the stools!$/,"কোণায় বাস থেকে যাত্রী নামল — টুলে $1টি নতুন মুখ!"],
+[/^Target bonus \+(৳[\d,]+)$/,"লক্ষ্যের বোনাস +$1"],
+[/^of which tips (৳[\d,]+)$/,"যার মধ্যে টিপস $1"],
+[/^Best combo this week ×(\d+)$/,"এই সপ্তাহের সেরা কম্বো ×$1"],
+[/^(৳[\d,]+) to go · (\d+) day\(s\) after tonight$/,"আরও $1 বাকি · আজ রাতের পর $2 দিন"],
+[/^([\d.]+) of 5 in the para's eyes$/,"পাড়ার চোখে ৫-এর মধ্যে $1"],
+[/^(\d+) left$/,"$1 ফিরেছে"],
+[/^Day (\d+): (৳[\d,]+), (\d+) served$/,"দিন $1: $2, $3 পরিবেশন"],
+[/^Rank ([SABCD]) · (.+) · Score ([\d,]+)$/,"র‍্যাংক $1 · $2 · স্কোর $3"],
+[/^(Lease deposit of|Rent of) (৳[\d,]+) covered$/,function(){var m=[null].concat([].slice.call(arguments,1));return (m[1].indexOf("Lease")===0?"লিজের জামানত ":"ভাড়া ")+m[2]+" উঠেছে";}],
+[/^(৳[\d,]+) short of the (rent|lease deposit)$/,function(){var m=[null].concat([].slice.call(arguments,1));return (m[2]==="rent"?"ভাড়ার":"লিজের জামানতের")+" চেয়ে "+m[1]+" কম";}],
+[/^across (\d+) days at the tong$/,"টংয়ে $1 দিন জুড়ে"],
+[/^Best combo ×(\d+)$/,"সেরা কম্বো ×$1"],
+[/^([\d.]+) of 5 · (\d+) of (\d+) seals$/,"৫-এর মধ্যে $1 · $3টি সিলের $2টি"],
+[/^(\d+) snacks from the glass case$/,"কাচের কেস থেকে $1টি নাশতা"],
+[/^Rent paid\. Now raise the lease deposit of (৳[\d,]+) by Day 14 and buy the corner outright — with their glass box watching every pour\.$/,"ভাড়া দেওয়া হলো। এখন ১৪তম দিনের মধ্যে লিজের জামানত $1 তুলে কোণাটা পুরোপুরি কিনে নিন — ওদের কাচের বাক্স প্রতিটি ঢালাই দেখছে।"],
+[/^Day (\d+), (.+)\. Served (\d+) of (\d+) · (rent|lease deposit) fund (৳[\d,]+) of (৳[\d,]+)\. The kettle rests; nobody's patience is draining\.$/,function(){var m=[null].concat([].slice.call(arguments,1));return "দিন "+m[1]+", "+m[2]+"। "+m[4]+"-এর মধ্যে "+m[3]+" পরিবেশন · "+(m[5]==="rent"?"ভাড়ার":"লিজের জামানতের")+" তহবিল "+m[7]+"-এর মধ্যে "+m[6]+"। কেটলি বিশ্রামে; কারও ধৈর্য কমছে না।";}],
+[/^Best score this session: ([\d,]+)\. The kettle remembers\.$/,"এই সেশনের সেরা স্কোর: $1। কেটলি মনে রাখে।"],
+[/^You hand the committee man (৳[\d,]+) in front of a crowd, and the BeanBros lawyer quietly folds his folder\. Mr\. Chowdhury's review appears that weekend — one line: “The Tong Special is the finest glass in Dhaka\.” Mama comes home to a stall more famous than he left it, and pretends not to cry into his rong cha\.$/,"আপনি ভিড়ের সামনে কমিটির লোককে $1 দেন, BeanBros-এর উকিল চুপচাপ ফোল্ডার গুটিয়ে নেয়। সেই সপ্তাহান্তে মি. চৌধুরীর রিভিউ আসে — এক লাইন: “টং স্পেশাল ঢাকার সেরা গ্লাস।” মামা আগের চেয়ে বিখ্যাত টংয়ে বাড়ি ফেরেন, আর রং চায়ে কান্না লুকানোর ভান করেন।"],
+[/^Lease day\. BeanBros bids with a briefcase; you bid with (৳[\d,]+), fourteen days of steam, and a crowd that fills the street\. The committee signs the corner over to Mama's family — permanently\. Across the road, the glass box dims its lights early\. Mr\. Chowdhury's second review is one line: “The finest glass in Dhaka now owns its corner\.”$/,"লিজের দিন। BeanBros ব্রিফকেস নিয়ে দর দেয়; আপনি দর দেন $1, চৌদ্দ দিনের বাষ্প, আর রাস্তা ভরা ভিড় নিয়ে। কমিটি কোণাটা মামার পরিবারের নামে সই করে দেয় — চিরদিনের জন্য। রাস্তার ওপারে কাচের বাক্স তাড়াতাড়ি আলো কমায়। মি. চৌধুরীর দ্বিতীয় রিভিউ এক লাইন: “ঢাকার সেরা গ্লাস এখন তার কোণার মালিক।”"],
+[/^Owner of the Corner$/,"কোণার মালিক"],
+[/^You are (৳[\d,]+) short of the deposit, and the auctioneer is raising his hammer — when Shakil steps forward with the riders' pool\. Then Nusrat, then Priya's study group, Hasina Dadi's tin, Kobi Saheb's publisher advance\. The committee counts, recounts, and laughs: the corner now belongs to the whole para, with your name on the papers\. BeanBros' lawyer closes his briefcase very quietly\.$/,"জামানতের চেয়ে আপনার $1 কম, নিলামদার হাতুড়ি তুলছে — তখন শাকিল রাইডারদের জমানো টাকা নিয়ে এগিয়ে আসে। তারপর নুসরাত, প্রিয়ার স্টাডি গ্রুপ, হাসিনা দাদির টিন, কবি সাহেবের প্রকাশকের অগ্রিম। কমিটি গোনে, আবার গোনে, হাসে: কোণাটা এখন পুরো পাড়ার, কাগজে আপনার নাম। BeanBros-এর উকিল খুব চুপচাপ ব্রিফকেস বন্ধ করে।"],
+[/^The deposit falls (৳[\d,]+) short, so the corner stays rented — but the committee, eyeing your queue and BeanBros' empty glass box, renews Mama's lease for five years at the old rate\. Not ownership\. But the kettle boils tomorrow, and in this para that is how every victory starts\.$/,"জামানত $1 কম পড়ে, তাই কোণা ভাড়াই থাকে — কিন্তু কমিটি আপনার সারি আর BeanBros-এর খালি কাচের বাক্স দেখে পুরনো দামে মামার লিজ পাঁচ বছর বাড়িয়ে দেয়। মালিকানা নয়। কিন্তু কাল কেটলি ফুটবে, আর এই পাড়ায় প্রতিটি জয় এভাবেই শুরু হয়।"],
+[/^You are (৳[\d,]+) short, and you say so out loud\. That is when Rahim puts down a crumpled note\. Then Hasina Dadi\. Then Priya's whole study group, Kobi Saheb \(in verse and in cash\), Sharmin fresh off shift\. The committee man counts twice, shrugs, and stamps the ledger: PAID\. Some stalls sell cha\. Yours, apparently, sells belonging\.$/,"আপনার $1 কম, আর আপনি তা জোরে বলেন। তখনই রহিম একটা কুঁচকানো নোট রাখে। তারপর হাসিনা দাদি। তারপর প্রিয়ার পুরো স্টাডি গ্রুপ, কবি সাহেব (কবিতায় আর নগদে), শিফট শেষে শারমিন। কমিটির লোক দুবার গোনে, কাঁধ ঝাঁকায়, খাতায় সিল মারে: পরিশোধিত। কিছু টং চা বিক্রি করে। আপনারটা, মনে হয়, আপনত্ব বিক্রি করে।"],
+[/^You are (৳[\d,]+) short\. The committee man looks at the queue, at the regulars, at the BeanBros lawyer sweating in his blazer — and grants one week's extension, “for Mama's sake\.” It is not victory\. But the kettle boils tomorrow morning, and in this para, that is how every victory starts\.$/,"আপনার $1 কম। কমিটির লোক সারি, নিয়মিত খদ্দের, ব্লেজারে ঘামতে থাকা BeanBros-এর উকিলের দিকে তাকায় — আর এক সপ্তাহ বাড়িয়ে দেয়, “মামার জন্য।” এটা জয় নয়। কিন্তু কাল সকালে কেটলি ফুটবে, আর এই পাড়ায় প্রতিটি জয় এভাবেই শুরু হয়।"],
+[/^Difficulty: (.+)$/,"কঠিনতা: $1"],[/^Ending: (.+)$/,"সমাপ্তি: $1"],
+[/^Week reached: (\d+) of 2$/,"পৌঁছানো সপ্তাহ: ২-এর মধ্যে $1"],
+[/^Final taka: (৳[\d,]+) \((rent|lease deposit) (৳[\d,]+)\)$/,function(){var m=[null].concat([].slice.call(arguments,1));return "শেষ টাকা: "+m[1]+" ("+(m[2]==="rent"?"ভাড়া":"লিজের জামানত")+" "+m[3]+")";}],
+[/^Cups served: (\d+)$/,"পরিবেশিত কাপ: $1"],[/^Perfect pours: (\d+)$/,"নিখুঁত ঢালাই: $1"],
+[/^Best combo: x(\d+)$/,"সেরা কম্বো: x$1"],[/^Tips earned: (৳[\d,]+)$/,"অর্জিত টিপস: $1"],
+[/^Walked away thirsty: (\d+)$/,"তৃষ্ণার্ত ফিরেছে: $1"],[/^Quests finished: (\d+)$/,"শেষ করা কুয়েস্ট: $1"],
+[/^Adda group orders: (\d+)$/,"আড্ডার গ্রুপ অর্ডার: $1"],[/^Snacks sold: (\d+)$/,"বিক্রিত নাশতা: $1"],
+[/^Day by day: (.+)$/,"দিন অনুযায়ী: $1"],[/^Reputation: ([\d.]+) \/ 5$/,"সুনাম: $1 / 5"],
+[/^Seals: (.+)$/,"সিল: $1"],[/^Regulars served: (.+)$/,"পরিবেশিত নিয়মিত খদ্দের: $1"],
+[/^Upgrades: (.+)$/,"আপগ্রেড: $1"]
+];
+var BN_PHRASE_KEYS = Object.keys(BN_DICT).filter(function(k){return k.length>=3;})
+  .sort(function(a,b){return b.length-a.length;});
+function bnDigits(s){
+  return String(s).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});
+}
+function tongTranslate(orig){
+  if(TONG_LANG!=="bn" || orig==null) return orig;
+  var s = String(orig);
+  var clock = s.match(/^(\d+):(\d+) (AM|PM)$/);
+  if(clock){
+    var h = +clock[1], part = clock[3]==="AM" ? "সকাল" : h===12||h<=4 ? "দুপুর" : h<=7 ? "বিকেল" : "রাত";
+    return part + " " + bnDigits(clock[1]+":"+clock[2]);
+  }
+  if(!/[A-Za-z]/.test(s)) return bnDigits(s);
+  var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim();
+  if(BN_DICT[core]) return lead + bnDigits(BN_DICT[core]) + trail;
+  var out = core;
+  BN_PATTERNS.forEach(function(p){ out = out.replace(p[0],p[1]); });
+  BN_PHRASE_KEYS.forEach(function(k){
+    if(out.indexOf(k)!==-1) out = out.split(k).join(BN_DICT[k]);
+  });
+  return lead + bnDigits(out) + trail;
+}
+var tongOrig = new WeakMap(), tongAttrOrig = new WeakMap(), tongApplying = false;
+function tongProcessText(node){
+  if(!node.parentElement || node.parentElement.closest("#lang-toggle,script,style")) return;
+  var rec = tongOrig.get(node);
+  if(!rec || node.nodeValue!==rec.rendered) rec = {orig:node.nodeValue, rendered:node.nodeValue};
+  var next = TONG_LANG==="bn" ? tongTranslate(rec.orig) : rec.orig;
+  rec.rendered = next; tongOrig.set(node,rec);
+  if(node.nodeValue!==next) node.nodeValue = next;
+}
+function tongProcessEl(el){
+  if(el.closest && el.closest("#lang-toggle")) return;
+  ["aria-label","title","alt"].forEach(function(attr){
+    if(!el.hasAttribute || !el.hasAttribute(attr)) return;
+    var rec = tongAttrOrig.get(el) || {};
+    var cur = el.getAttribute(attr);
+    if(!rec[attr] || cur!==rec[attr].rendered) rec[attr] = {orig:cur, rendered:cur};
+    var next = TONG_LANG==="bn" ? tongTranslate(rec[attr].orig) : rec[attr].orig;
+    rec[attr].rendered = next; tongAttrOrig.set(el,rec);
+    if(cur!==next) el.setAttribute(attr,next);
+  });
+}
+function tongWalk(root){
+  if(!root) return;
+  if(root.nodeType===3){ tongProcessText(root); return; }
+  if(root.nodeType!==1) return;
+  tongProcessEl(root);
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  var n;
+  while((n = walker.nextNode())){
+    if(n.nodeType===3) tongProcessText(n); else tongProcessEl(n);
+  }
+}
+function tongApplyLang(){
+  tongApplying = true;
+  document.documentElement.lang = TONG_LANG==="bn" ? "bn" : "en";
+  document.body.classList.toggle("lang-bn", TONG_LANG==="bn");
+  document.title = TONG_LANG==="bn" ? "টং — শেষ চায়ের টং" : "TONG — The Last Cha Stall";
+  document.querySelectorAll("#lang-toggle button").forEach(function(b){
+    var on = b.getAttribute("data-lang")===TONG_LANG;
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
+  });
+  tongWalk(document.body);
+  tongApplying = false;
+}
+window.__tongTranslate = tongTranslate;
+window.__tongLang = function(){ return TONG_LANG; };
+document.querySelectorAll("#lang-toggle button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var next = b.getAttribute("data-lang");
+    if(next===TONG_LANG) return;
+    TONG_LANG = next;
+    tongApplyLang();
+    if(typeof toast==="function") toast(next==="bn" ? "Language: Bangla" : "Language: English");
+    if(typeof sfx==="function") sfx("click");
+  });
+});
+var tongPending = null;
+new MutationObserver(function(muts){
+  if(tongApplying) return;
+  var roots = [];
+  muts.forEach(function(m){
+    if(m.type==="characterData") roots.push(m.target);
+    m.addedNodes && m.addedNodes.forEach(function(n){ roots.push(n); });
+    if(m.type==="attributes") roots.push(m.target);
+  });
+  if(!roots.length) return;
+  tongApplying = true;
+  roots.forEach(tongWalk);
+  tongApplying = false;
+}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,
+  attributeFilter:["aria-label","title","alt"]});
 </script>
 </body>
 </html>
