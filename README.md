@@ -1,0 +1,25 @@
+# Imaginary Projects
+
+A growing collection of imaginary projects by [Md. Shourov](https://github.com/Shourov735) — playable prototypes, fictional products, and what-if worlds that do not exist (yet).
+
+Each project lives in its own folder and is meant to be opened, played with, and extended. New imaginary projects get added here over time.
+
+## Projects
+
+| Project | What it is | Status |
+| --- | --- | --- |
+| [Ulto Haat (উল্টো হাট)](./ulto-haat/) | A floating night market above Dhaka that appears only when it rains — except the rain stopped, you are stranded in the sky, and now *you* are the stall. Sell your own memories across three nights to earn the rickshaw fare home. | Playable prototype |
+
+## Adding a new imaginary project
+
+1. Copy [`_template/`](./_template/) to a new kebab-case folder, e.g. `my-new-world/`.
+2. Put the project inside that folder. A self-contained `index.html` is preferred for web prototypes so it runs anywhere with no build step.
+3. Fill in the folder's `README.md`: what it is, how to run/play it, and what could grow next.
+4. Add a row for it in the table above.
+
+## Conventions
+
+- One folder per project; projects do not depend on each other.
+- Prefer self-contained, dependency-light prototypes that run on modest hardware.
+- No secrets, credentials, or private data in any project folder.
+- Fictional is fine; fabricated real-world claims are not. If a project invents a world, it should say so.

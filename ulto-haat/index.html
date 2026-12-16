@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>HAAT: Ulto Haat — A Three-Night Campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  [hidden]{ display:none !important; }
+  :root{
+    --bg:#e9f1ee; --surface:#ffffff; --surface2:#f4f8f5; --ink:#12233a; --muted:#52657c;
+    --line:#cfddd6; --marigold:#c96a00; --marigold-bright:#f59e0b; --magenta:#b3125f;
+    --teal:#0b6e63; --teal-bright:#14b8a6; --indigo:#16294d; --good:#0b6e63; --bad:#b42318;
+    --shadow:0 10px 30px rgba(18,35,58,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081226; --surface:#101f3d; --surface2:#0c1930; --ink:#f4ecd9; --muted:#a9b8cf;
+      --line:#24365c; --marigold:#f5a623; --magenta:#f0568f; --teal:#2dd4bf; --good:#2dd4bf; --bad:#ff8a7a;
+      --shadow:0 12px 34px rgba(0,0,0,.45);
+    }
+  }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none!important; transition:none!important;} }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Hind Siliguri",system-ui,sans-serif; line-height:1.55; }
+  h1,h2,h3,.display{ font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif; line-height:1.05; margin:0; }
+  a{ color:var(--teal); }
+  button{ font:inherit; cursor:pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible{ outline:3px solid var(--marigold-bright); outline-offset:2px; }
+  #rain{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:60; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 20px; }
+
+  /* ---------- Hero: the market, literally upside down ---------- */
+  .hero{ position:relative; min-height:min(92svh,820px); display:flex; align-items:flex-end; overflow:hidden; background:#0a1730; }
+  .hero img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 38%; transform:scaleY(-1); }
+  .hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,14,34,.30) 0%, rgba(6,14,34,.05) 34%, rgba(6,14,34,.62) 68%, rgba(6,14,34,.94) 100%); }
+  .hero-inner{ position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; padding:110px 20px 44px; color:#fff8ea; text-shadow:0 2px 18px rgba(4,10,26,.75), 0 1px 4px rgba(4,10,26,.8); }
+  .hero-inner .btn, .hero-inner .hero-chips span{ text-shadow:none; }
+  .hero .bn{ font-size:1.05rem; font-weight:600; letter-spacing:.02em; color:#ffd88a; margin:0 0 6px; }
+  .hero h1{ font-size:clamp(3.4rem,11vw,8.2rem); font-weight:800; letter-spacing:-.01em; }
+  .hero h1 .bn-word{ color:#ffb020; }
+  .hero h1 .ulto{ display:inline-block; transform:rotate(180deg); color:#7ef0dd; }
+  .hero .tag{ font-size:clamp(1.15rem,2.6vw,1.55rem); max-width:660px; margin:14px 0 8px; font-weight:500; }
+  .hero .sub{ max-width:620px; color:#dbe7f5; margin:0 0 24px; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:999px; padding:12px 22px; font-weight:700; font-size:1rem; text-decoration:none; transition:transform .15s ease, background .15s ease; }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{ background:var(--marigold-bright); color:#241300; }
+  .btn-primary:hover{ background:#ffb020; }
+  .btn-ghost{ background:rgba(10,23,48,.55); color:#fff8ea; border:1.5px solid rgba(255,248,234,.55); backdrop-filter:blur(4px); }
+  .btn-ghost:hover{ border-color:#fff8ea; }
+  .hero-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .hero-chips span{ background:rgba(10,23,48,.6); border:1px solid rgba(255,216,138,.4); color:#ffe9bd; border-radius:999px; padding:5px 14px; font-size:.9rem; font-weight:600; backdrop-filter:blur(4px); }
+
+  /* ---------- Sections ---------- */
+  section{ padding:56px 0 8px; }
+  .sec-head{ max-width:740px; margin-bottom:26px; }
+  .sec-head h2{ font-size:clamp(1.9rem,4.5vw,2.7rem); font-weight:800; }
+  .sec-head p{ color:var(--muted); margin:10px 0 0; font-size:1.05rem; }
+  .sec-head .bn{ color:var(--magenta); font-weight:700; }
+
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .step{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow); }
+  .step .num{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.4rem; font-weight:800; color:var(--marigold); line-height:1; }
+  .step h3{ font-size:1.2rem; margin:10px 0 6px; }
+  .step p{ margin:0; color:var(--muted); }
+
+  .btn-small{ padding:9px 18px; font-size:.95rem; }
+  .btn-teal{ background:var(--teal); color:#fff; }
+  @media (prefers-color-scheme: dark){ .btn-teal{ color:#04231e; } }
+  .btn-magenta{ background:var(--magenta); color:#fff; }
+  @media (prefers-color-scheme: dark){ .btn-magenta{ color:#2b0416; } }
+  .btn-outline{ background:transparent; border:1.5px solid var(--line); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--marigold); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+  /* ---------- Fare bar ---------- */
+  .pocket-bar{ position:sticky; top:0; z-index:40; display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center;
+    background:var(--indigo); color:#fff3da; border-radius:16px; padding:12px 18px; margin-bottom:22px; box-shadow:var(--shadow); font-weight:600; }
+  .pocket-bar .big{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.35rem; color:#ffb020; }
+  .pocket-bar .spacer{ flex:1; }
+  .pocket-bar .disc{ color:#7ef0dd; }
+  .fare-track{ flex:1 1 160px; height:10px; border-radius:999px; background:rgba(255,243,218,.22); overflow:hidden; min-width:120px; }
+  .fare-fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--teal-bright),var(--marigold-bright)); transition:width .5s ease; }
+
+  /* ---------- Market layout ---------- */
+  .market{ display:grid; grid-template-columns:1fr 370px; gap:24px; align-items:start; padding-bottom:10px; }
+  .stalls{ display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:18px; }
+  .stall{ background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; transition:box-shadow .2s ease, transform .2s ease, filter .3s ease; }
+  .stall.wanted{ box-shadow:0 0 0 3px var(--marigold-bright), var(--shadow); transform:translateY(-3px); }
+  .stall.sold{ filter:grayscale(.75); }
+  .stall.sold .desc, .stall.sold .quote{ filter:blur(3px); opacity:.55; user-select:none; }
+  .stall.sold h3{ text-decoration:line-through; text-decoration-thickness:2px; }
+  .canopy{ height:44px; position:relative; flex:none; }
+  .canopy::after{ content:""; position:absolute; left:0; right:0; bottom:-9px; height:18px;
+    background:radial-gradient(circle at 14px -2px, transparent 13px, var(--surface) 14px); background-size:28px 18px; }
+  .stall-body{ padding:20px 20px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .stall-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .stall-icon{ width:52px; height:52px; border-radius:16px; display:grid; place-items:center; flex:none; }
+  .stall-icon svg{ width:30px; height:30px; }
+  .hearts{ text-align:right; color:var(--magenta); font-size:1.05rem; letter-spacing:2px; line-height:1.2; }
+  .hearts .unit{ display:block; font-size:.75rem; color:var(--muted); font-weight:600; letter-spacing:0; }
+  .stall h3{ font-size:1.3rem; font-weight:700; }
+  .keeper{ font-size:.92rem; font-weight:700; color:var(--magenta); }
+  .keeper .cat{ color:var(--muted); font-weight:600; }
+  .stall .desc{ color:var(--muted); margin:0; flex:1; }
+  .stall .quote{ font-style:italic; color:var(--ink); opacity:.85; margin:0; font-size:.95rem; }
+  .status-badge{ display:inline-flex; justify-content:center; margin-top:8px; padding:10px; border-radius:999px; font-weight:700; text-align:center; }
+  .status-badge.on-stall{ background:var(--surface2); border:1.5px dashed var(--line); color:var(--muted); }
+  .status-badge.wanted-now{ background:var(--marigold-bright); color:#241300; border:1.5px solid var(--marigold-bright); }
+  .status-badge.forgotten{ background:var(--surface2); border:1.5px dashed var(--bad); color:var(--bad); }
+  .status-badge.kept{ background:var(--surface2); border:1.5px dashed var(--teal); color:var(--teal); }
+  .core-tag{ display:inline-block; background:var(--magenta); color:#fff; border-radius:999px; padding:2px 10px; font-size:.78rem; font-weight:700; vertical-align:middle; margin-left:6px; }
+  @media (prefers-color-scheme: dark){ .core-tag{ color:#2b0416; } }
+
+  /* ---------- Customer counter ---------- */
+  .counter-col{ position:sticky; top:76px; display:flex; flex-direction:column; gap:18px; }
+  .counter{ scroll-margin-top:96px; background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); overflow:hidden; }
+  .counter-canopy{ height:40px; position:relative; }
+  .counter-canopy::after{ content:""; position:absolute; left:0; right:0; bottom:-9px; height:18px;
+    background:radial-gradient(circle at 14px -2px, transparent 13px, var(--surface) 14px); background-size:28px 18px; }
+  .counter-body{ padding:20px 22px 22px; }
+  .counter-kicker{ font-size:.85rem; font-weight:700; color:var(--muted); margin:0 0 2px; }
+  .counter-body h3{ font-size:1.55rem; font-weight:800; }
+  .counter-wants{ color:var(--magenta); font-weight:700; margin:4px 0 12px; }
+  .speech{ background:var(--surface2); border:1px solid var(--line); border-radius:16px; padding:14px 16px; font-size:1.03rem; min-height:84px; }
+  .speech .who{ display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:3px; }
+  .mood-row{ display:flex; align-items:center; gap:10px; margin:16px 0 4px; font-size:.9rem; font-weight:700; color:var(--muted); }
+  .mood-dots{ display:flex; gap:5px; }
+  .mood-dots i{ width:14px; height:14px; border-radius:50%; background:var(--line); display:block; }
+  .mood-dots i.on{ background:var(--marigold-bright); }
+  .ask-row{ display:flex; justify-content:space-between; align-items:baseline; margin:12px 0 2px; }
+  .ask-row .ask{ font-family:"Bricolage Grotesque",sans-serif; font-size:2rem; font-weight:800; color:var(--marigold); }
+  .offer-row{ display:flex; align-items:center; gap:14px; margin-top:8px; }
+  .offer-row input[type="range"]{ flex:1; accent-color:var(--magenta); height:40px; min-width:0; }
+  .offer-val{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.5rem; font-weight:800; min-width:80px; text-align:right; }
+  .offer-val small{ display:block; font-family:"Hind Siliguri",sans-serif; font-size:.72rem; color:var(--muted); font-weight:600; }
+  .counter-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .counter-actions .btn{ flex:1 1 auto; justify-content:center; }
+  .counter-note{ font-size:.88rem; color:var(--muted); margin:14px 0 0; text-align:center; }
+
+  .ledger{ background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px 22px; }
+  .ledger h3{ font-size:1.3rem; font-weight:800; margin-bottom:6px; }
+  .ledger p{ margin:0 0 12px; color:var(--muted); font-size:.95rem; }
+  .total-row{ display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px; }
+  .total-row.remain{ color:var(--muted); font-weight:600; margin-bottom:14px; }
+  .ledger .btn{ width:100%; justify-content:center; margin-top:8px; }
+
+  /* ---------- Receipt / ending ---------- */
+  .receipt{ display:none; max-width:600px; margin:34px auto 0; background:var(--surface); border:1px solid var(--line);
+    border-radius:6px; box-shadow:var(--shadow); padding:30px 30px 24px; position:relative; }
+  .receipt.show{ display:block; }
+  .receipt::before,.receipt::after{ content:""; position:absolute; left:0; right:0; height:10px;
+    background:radial-gradient(circle at 10px 5px, transparent 6px, var(--bg) 7px); background-size:20px 10px; }
+  .receipt::before{ top:-5px; } .receipt::after{ bottom:-5px; }
+  .receipt h3{ text-align:center; font-size:1.7rem; font-weight:800; }
+  .receipt .r-sub{ text-align:center; color:var(--muted); margin:4px 0 18px; font-size:.92rem; }
+  .receipt h4{ margin:20px 0 4px; font-size:1rem; }
+  .receipt table{ width:100%; border-collapse:collapse; }
+  .receipt td{ padding:7px 0; border-bottom:1px dashed var(--line); }
+  .receipt td:last-child{ text-align:right; font-weight:700; white-space:nowrap; }
+  .receipt .kept-list{ margin:4px 0 0; padding-left:20px; color:var(--muted); }
+  .receipt .fortune{ text-align:center; font-style:italic; margin:18px 0 4px; color:var(--magenta); font-weight:600; }
+  .receipt-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+
+  /* ---------- Pitch / roadmap ---------- */
+  .pitch{ display:grid; grid-template-columns:1.2fr .8fr; gap:24px; padding-bottom:20px; }
+  .pitch-card{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
+  .pitch-card h3{ font-size:1.4rem; font-weight:800; margin-bottom:10px; }
+  .pitch-card p{ color:var(--muted); margin:0 0 12px; }
+  .pitch-card p:last-child{ margin-bottom:0; }
+  .road{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .road li{ display:flex; gap:12px; }
+  .road .dot{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--marigold-bright); color:#241300; font-weight:800; display:grid; place-items:center; font-size:.9rem; margin-top:2px; }
+  .road strong{ display:block; }
+  .road span{ color:var(--muted); font-size:.95rem; }
+
+  /* ---------- Campaign chapters ---------- */
+  .chapters{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .chapter{ background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .chapter img{ width:100%; height:190px; object-fit:cover; display:block; }
+  .chapter.locked img{ filter:grayscale(.8) brightness(.75); }
+  .chapter-body{ padding:20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .chapter-body h3{ font-size:1.35rem; font-weight:800; }
+  .chapter-body p{ margin:0; color:var(--muted); flex:1; }
+  .chapter .night{ font-weight:800; color:var(--magenta); font-size:.9rem; letter-spacing:.04em; }
+  .status-pill{ align-self:flex-start; border-radius:999px; padding:4px 13px; font-size:.85rem; font-weight:700; background:var(--surface2); border:1.5px dashed var(--line); color:var(--muted); }
+  .status-pill.live{ background:var(--marigold-bright); border-color:var(--marigold-bright); color:#241300; }
+  .status-pill.done{ background:var(--teal); border-color:var(--teal); color:#fff; }
+  @media (prefers-color-scheme: dark){ .status-pill.done{ color:#04231e; } }
+  .chapter .btn{ justify-content:center; margin-top:6px; }
+
+  /* ---------- Stock your stall ---------- */
+  .stock-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; }
+  .panel{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:var(--shadow); }
+  .panel h3{ font-size:1.35rem; font-weight:800; margin-bottom:8px; }
+  .panel p{ color:var(--muted); margin:0 0 14px; }
+  .field{ display:block; margin-bottom:14px; font-weight:700; }
+  .field input[type="text"], .field textarea, .field select{ display:block; width:100%; margin-top:6px; padding:11px 13px; border:1.5px solid var(--line);
+    border-radius:12px; background:var(--surface2); color:var(--ink); font:inherit; font-weight:500; }
+  .field textarea{ min-height:74px; resize:vertical; }
+  .field input[type="range"]{ width:100%; min-width:0; accent-color:var(--magenta); height:40px; }
+  .field .hint{ display:block; font-size:.86rem; color:var(--muted); font-weight:600; margin-top:2px; }
+  .custom-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .custom-list li{ background:var(--surface2); border:1px dashed var(--line); border-radius:14px; padding:12px 15px; }
+  .custom-list strong{ display:block; }
+  .custom-list span{ color:var(--muted); font-size:.92rem; }
+  .empty-note{ color:var(--muted); font-style:italic; margin:0; }
+
+  /* ---------- Codex / achievements / endings ---------- */
+  .codex{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .keeper-card{ background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
+  .keeper-card .canopy{ height:30px; }
+  .keeper-body{ padding:16px 18px 18px; }
+  .keeper-body h3{ font-size:1.15rem; font-weight:800; }
+  .keeper-body .trait{ color:var(--magenta); font-weight:700; font-size:.88rem; }
+  .keeper-body p{ color:var(--muted); margin:7px 0 10px; font-size:.94rem; }
+  .rel{ font-size:.88rem; font-weight:700; border-radius:999px; padding:4px 12px; display:inline-block; background:var(--surface2); border:1.5px dashed var(--line); color:var(--muted); }
+  .rel.good{ border-color:var(--teal); color:var(--teal); }
+  .rel.bad{ border-color:var(--bad); color:var(--bad); }
+  .rel.warm{ border-color:var(--marigold); color:var(--marigold); }
+  .duo{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+  .ach-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .ach-list li{ display:flex; gap:12px; align-items:flex-start; background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:12px 15px; opacity:.55; }
+  .ach-list li.unlocked{ opacity:1; border-color:var(--marigold); }
+  .ach-list .seal{ flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:var(--line); color:var(--muted); font-weight:800; }
+  .ach-list li.unlocked .seal{ background:var(--marigold-bright); color:#241300; }
+  .ach-list strong{ display:block; }
+  .ach-list span{ color:var(--muted); font-size:.9rem; }
+  .ending-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .ending-list li{ background:var(--surface2); border:1px dashed var(--line); border-radius:14px; padding:12px 15px; color:var(--muted); }
+  .ending-list li.unlocked{ border-style:solid; border-color:var(--teal); color:var(--ink); }
+  .ending-list strong{ display:block; }
+  .ending-list span{ font-size:.9rem; color:var(--muted); }
+
+  /* ---------- Night II / III ---------- */
+  .night-banner{ border-radius:20px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:24px; position:relative; }
+  .night-banner img{ width:100%; height:min(46vw,380px); object-fit:cover; display:block; }
+  .night-banner figcaption{ position:absolute; left:0; right:0; bottom:0; padding:44px 24px 18px; color:#fff8ea; font-weight:600;
+    background:linear-gradient(180deg,transparent,rgba(6,14,34,.88)); text-shadow:0 1px 6px rgba(4,10,26,.8); }
+  .locked-note{ background:var(--surface); border:1.5px dashed var(--line); border-radius:20px; padding:26px; color:var(--muted); text-align:center; font-size:1.05rem; }
+  .fate-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .fate{ text-align:left; background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:22px; box-shadow:var(--shadow); color:var(--ink); }
+  .fate:hover{ border-color:var(--marigold); }
+  .fate.chosen{ border-color:var(--marigold-bright); box-shadow:0 0 0 3px var(--marigold-bright), var(--shadow); }
+  .fate h3{ font-size:1.3rem; font-weight:800; margin-bottom:8px; }
+  .fate p{ margin:0; color:var(--muted); }
+  .epilogue{ margin-top:24px; background:var(--indigo); color:#f4ecd9; border-radius:20px; padding:30px; box-shadow:var(--shadow); }
+  .epilogue h3{ font-size:1.8rem; font-weight:800; color:#ffb020; margin-bottom:12px; }
+  .epilogue p{ margin:0 0 12px; max-width:760px; }
+  .epilogue .btn{ margin-top:8px; margin-right:10px; }
+  .stats-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+  .stat{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); text-align:center; }
+  .stat .n{ font-family:"Bricolage Grotesque",sans-serif; font-size:2rem; font-weight:800; color:var(--marigold); line-height:1; }
+  .stat .l{ color:var(--muted); font-weight:600; font-size:.9rem; margin-top:5px; }
+
+  footer{ margin-top:64px; background:var(--indigo); color:#c9d8ef; padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  footer .wrap{ display:flex; flex-wrap:wrap; gap:12px 30px; align-items:center; justify-content:space-between; }
+  footer .f-title{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.4rem; font-weight:800; color:#fff3da; }
+  footer p{ margin:0; max-width:520px; font-size:.95rem; }
+
+  #toast{ position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%, 90px); z-index:80; background:var(--indigo); color:#fff3da; font-weight:600;
+    padding:13px 22px; border-radius:24px; box-shadow:0 16px 40px rgba(0,0,0,.4); transition:transform .35s ease;
+    max-width:min(440px, calc(100vw - 32px)); text-align:center; opacity:0; visibility:hidden; }
+  #toast.show{ transform:translate(-50%,0); opacity:1; visibility:visible; }
+
+  @media (max-width:900px){
+    .market{ grid-template-columns:1fr; }
+    .counter-col{ position:static; order:-1; }
+    .pitch{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .chapters, .stock-grid, .duo, .fate-grid{ grid-template-columns:1fr; }
+    .stats-row{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:560px){
+    .hero-inner{ padding-top:70px; }
+    section{ padding-top:42px; }
+    .stalls{ grid-template-columns:1fr; }
+    .counter-body{ padding:18px 18px 20px; }
+    .receipt{ padding:26px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <img class="bg" src="assets/night-1-stall.webp" alt="Illustration of the floating night market above Dhaka, shown upside down — striped stalls, lanterns and flying rickshaws inverted in the monsoon sky" />
+  <div class="hero-inner">
+    <p class="bn">তিন রাতের হাট · আজ রাতে হাট উল্টো · দোকানদার তুমি</p>
+    <h1>HAAT <span class="bn-word">হাট</span> <span class="ulto" aria-hidden="true">উল্টো</span></h1>
+    <p class="tag">A three-night campaign in the sky. Tonight the haat is upside down: you are not the customer. You are the stall.</p>
+    <p class="sub">The rain stopped at midnight and stranded you above Dhaka. The last rickshaw down costs <strong>90 smriti</strong> — and you have none. So the nine stall-keepers are coming to <em>your</em> stall, to buy memories from your life. Sell enough to get home. Then, on a later rainy night, come back and haggle to buy back what you sold. On the third night, dawn asks what you intend to become.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#market">Open your stall ↓</a>
+      <button class="btn btn-ghost" id="soundBtn" type="button" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13" opacity=".35"/></svg>
+        <span id="soundLabel">Hear the rain fade</span>
+      </button>
+    </div>
+    <div class="hero-chips">
+      <span>Night I: sell to get home</span><span>Night II: buy it all back</span><span>Night III: choose your fate</span><span>Stock your own memories</span><span>11 endings to find</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="how-h">
+    <div class="sec-head">
+      <h2 id="how-h">How the upside-down haat works</h2>
+      <p><span class="bn">দরদাম</span> again — but this time the bargaining is over pieces of your own life.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">১</div>
+        <h3>The rain stopped</h3>
+        <p>No rain, no market — and no way down. Each customer who leaves takes a little more of the rain with them. When the ninth is gone, dawn decides where you live.</p>
+      </div>
+      <div class="step">
+        <div class="num">২</div>
+        <h3>Keepers come to buy</h3>
+        <p>Each keeper wants one specific memory from your stall and opens with a low offer. Opening offers are never their best. Counter higher — but push too greedily and they walk away, and that memory earns nothing.</p>
+      </div>
+      <div class="step">
+        <div class="num">৩</div>
+        <h3>Choose what to forget</h3>
+        <p>Hearts show how much a memory matters to you. Earn 90 smriti and the rickshaw takes you home — but the last customer wants your core memory, and she can pay more than anyone. Refusing her is allowed. It just costs you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="chapters-h">
+    <div class="sec-head">
+      <h2 id="chapters-h">Three nights, one stall</h2>
+      <p><span class="bn">তিন রাত</span> — what you sell on the first night is waiting for you, at keeper's prices, on the second. Finish a night to open the next.</p>
+    </div>
+    <div class="chapters">
+      <article class="chapter" id="chapter1">
+        <img src="assets/night-1-stall.webp" alt="The floating night market above Dhaka, inverted in the monsoon sky" style="transform:scaleY(-1)">
+        <div class="chapter-body">
+          <span class="night">NIGHT I · উল্টো হাট</span>
+          <h3>You are the stall</h3>
+          <p>The rain stopped and stranded you. Nine keepers come to buy nine memories from your life — plus any of your own you stock below. Earn the rickshaw fare before dawn, or stay in the sky.</p>
+          <span class="status-pill live" id="chapter1Status">In progress</span>
+          <a class="btn btn-primary btn-small" href="#market">Open your stall</a>
+        </div>
+      </article>
+      <article class="chapter locked" id="chapter2">
+        <img src="assets/night-2-buyback.webp" alt="Illustration of the floating market in heavy rain, bottled memories glowing on a stall as a visitor haggles with a keeper">
+        <div class="chapter-body">
+          <span class="night">NIGHT II · ফেরত হাট</span>
+          <h3>The buy-back</h3>
+          <p>It rains again, and you return as a customer with whatever smriti you carried away. The keepers kept everything you sold — labelled, wrapped, and repriced. Haggle it back, or spend the purse on impossible things instead.</p>
+          <span class="status-pill" id="chapter2Status">Locked — finish Night I</span>
+          <a class="btn btn-outline btn-small" href="#buyback">Go to Night II</a>
+        </div>
+      </article>
+      <article class="chapter locked" id="chapter3">
+        <img src="assets/night-3-dawn.webp" alt="Illustration of one last stall on a cloud platform at dawn, a rickshaw waiting at the edge above Dhaka">
+        <div class="chapter-body">
+          <span class="night">NIGHT III · ভোরের হাট</span>
+          <h3>The tenth stall</h3>
+          <p>Dawn, one rickshaw, and a canopy with your name already stitched into it. Leave the sky forever, stay and become a keeper, or do the one thing no keeper has tried: share the stall.</p>
+          <span class="status-pill" id="chapter3Status">Locked — finish Night II</span>
+          <a class="btn btn-outline btn-small" href="#finale">Go to Night III</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="stock-h">
+    <div class="sec-head">
+      <h2 id="stock-h">Stock your own stall</h2>
+      <p>The nine memories below are the ones the haat found in you. Add up to three of your own — real ones, invented ones — and a buyer will come for each. A heavier stall means a higher fare: <strong>+8 smriti per memory you add</strong>.</p>
+    </div>
+    <div class="stock-grid">
+      <form class="panel" id="stockForm">
+        <h3>Put a memory up for sale</h3>
+        <p>Write it the way you'd want to remember it. That is the version you will lose.</p>
+        <label class="field">Name of the memory
+          <input type="text" id="customTitle" maxlength="60" placeholder="e.g. The last train ride with my father" required>
+        </label>
+        <label class="field">What it holds
+          <textarea id="customDesc" maxlength="240" placeholder="Two sentences is plenty. The buyer will read it twice."></textarea>
+        </label>
+        <label class="field">How much it matters to you: <span id="customAttachVal">♥♥♥♡♡</span>
+          <input type="range" id="customAttach" min="1" max="5" step="1" value="3">
+          <span class="hint">More hearts, higher prices — and a harder goodbye.</span>
+        </label>
+        <label class="field">Bottle it as
+          <select id="customIcon">
+            <option value="bottle">A bottled feeling</option>
+            <option value="star">A small bright thing</option>
+            <option value="note">A tune</option>
+            <option value="umbrella">A rainy day</option>
+            <option value="moon">A quiet hour</option>
+            <option value="compass">A place only you know</option>
+            <option value="flame">A moment of courage</option>
+            <option value="cloud">A smell of home</option>
+            <option value="wheel">A road</option>
+          </select>
+        </label>
+        <button class="btn btn-magenta" type="submit" id="customAddBtn">Add to my stall &amp; restart Night I</button>
+        <p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:10px;">Adding a memory restarts the night so its buyer can join the queue before the core memory.</p>
+      </form>
+      <div class="panel">
+        <h3>Your additions</h3>
+        <p id="customSummary">Nothing of your own on the stall yet. The haat is patient.</p>
+        <ul class="custom-list" id="customList"></ul>
+        <button class="btn btn-outline btn-small" type="button" id="customClearBtn" hidden style="margin-top:14px;">Clear my additions</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="market" aria-labelledby="market-h">
+    <div class="sec-head">
+      <h2 id="market-h">Your stall, tonight</h2>
+      <p>Nine memories, laid out under a borrowed canopy. The customer at your counter is highlighted below — the rest is your life, waiting to be priced.</p>
+    </div>
+
+    <div class="pocket-bar" aria-live="polite">
+      <span>Earned: <span class="big" id="earnedLabel">0</span> / <span id="fareLabel">90</span> smriti</span>
+      <span class="fare-track" role="progressbar" aria-label="Progress toward the rickshaw fare" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="fareTrack"><span class="fare-fill" id="fareFill" style="display:block"></span></span>
+      <span id="customersLabel">9 customers to dawn</span>
+      <span class="disc" id="rainLabel">Rain: fading</span>
+    </div>
+
+    <div class="market">
+      <div class="stalls" id="stalls"></div>
+
+      <div class="counter-col">
+        <aside class="counter" aria-labelledby="counterName">
+          <div class="counter-canopy" id="counterCanopy"></div>
+          <div class="counter-body">
+            <p class="counter-kicker" id="counterKicker">Customer 1 of 9</p>
+            <h3 id="counterName"></h3>
+            <p class="counter-wants" id="counterWants"></p>
+            <div class="speech"><span class="who" id="counterWho"></span><span id="counterSpeech"></span></div>
+            <div id="haggleControls">
+              <div class="mood-row">Buyer's patience <span class="mood-dots" id="moodDots" aria-hidden="true"></span> <span id="moodWord"></span></div>
+              <div class="ask-row"><span>Their offer</span><span class="ask" id="offerLabel"></span></div>
+              <div class="offer-row">
+                <label for="priceRange" style="font-weight:700;">Your price</label>
+                <input type="range" id="priceRange" min="2" max="20" value="10">
+                <span class="offer-val"><span id="priceVal">10</span><small>smriti</small></span>
+              </div>
+              <div class="counter-actions">
+                <button class="btn btn-magenta" id="counterBtn" type="button">Counter</button>
+                <button class="btn btn-primary" id="acceptBtn" type="button">Accept</button>
+                <button class="btn btn-outline" id="refuseBtn" type="button">Refuse — keep it</button>
+              </div>
+            </div>
+            <div class="counter-actions" id="outcomeActions" hidden></div>
+            <p class="counter-note" id="counterNote"></p>
+          </div>
+        </aside>
+
+        <aside class="ledger" aria-labelledby="ledger-h">
+          <h3 id="ledger-h">The way home</h3>
+          <p>Jalal Mama's cousin waits at the edge of the cloud with one rickshaw and no patience for credit.</p>
+          <div class="total-row"><span>Rickshaw fare</span><span id="fareValue">90 smriti</span></div>
+          <div class="total-row remain"><span id="shortLabel">Still short</span><span id="shortValue">90 smriti</span></div>
+          <button class="btn btn-primary" id="homeBtn" type="button" disabled>Take the rickshaw home</button>
+          <button class="btn btn-outline" id="endBtn" type="button">End the night here</button>
+          <button class="btn btn-outline" id="resetBtn" type="button">Start a new night</button>
+        </aside>
+      </div>
+    </div>
+
+    <div class="receipt" id="receipt" aria-live="polite"></div>
+  </section>
+
+  <section id="buyback" aria-labelledby="buyback-h">
+    <div class="sec-head">
+      <h2 id="buyback-h">Night II — the buy-back</h2>
+      <p><span class="bn">ফেরত হাট</span> · It rains again. Everything you sold is on the keepers' shelves, labelled in their handwriting, priced in their favour. Your purse is what Night I left you, plus 25 smriti you found in a coat pocket you don't remember owning.</p>
+    </div>
+    <figure class="night-banner">
+      <img src="assets/night-2-buyback.webp" alt="Illustration of the floating market in heavy monsoon rain, bottled memories glowing on a stall while a visitor haggles with a keeper, flying rickshaws above the Buriganga">
+      <figcaption>The haat, right side up again — and your memories in the window.</figcaption>
+    </figure>
+    <div class="locked-note" id="buybackLocked">The rain hasn't returned yet. Finish Night I — sell, refuse, or stay in the sky — and this night opens.</div>
+    <div id="buybackGame" hidden>
+      <div class="pocket-bar" aria-live="polite">
+        <span>Purse: <span class="big" id="purseLabel">0</span> smriti</span>
+        <span id="recoveredLabel">Recovered: 0</span>
+        <span class="disc" id="buybackRainLabel">Rain: pouring</span>
+      </div>
+      <div class="market">
+        <div class="stalls" id="buybackStalls"></div>
+        <div class="counter-col">
+          <aside class="counter" aria-labelledby="bbName">
+            <div class="counter-canopy" id="bbCanopy"></div>
+            <div class="counter-body">
+              <p class="counter-kicker" id="bbKicker">Seller 1</p>
+              <h3 id="bbName"></h3>
+              <p class="counter-wants" id="bbWants"></p>
+              <div class="speech"><span class="who" id="bbWho"></span><span id="bbSpeech"></span></div>
+              <div id="bbControls">
+                <div class="mood-row">Seller's patience <span class="mood-dots" id="bbMoodDots" aria-hidden="true"></span> <span id="bbMoodWord"></span></div>
+                <div class="ask-row"><span>Their price</span><span class="ask" id="bbAskLabel"></span></div>
+                <div class="offer-row">
+                  <label for="bbRange" style="font-weight:700;">Your offer</label>
+                  <input type="range" id="bbRange" min="2" max="20" value="10">
+                  <span class="offer-val"><span id="bbVal">10</span><small>smriti</small></span>
+                </div>
+                <div class="counter-actions">
+                  <button class="btn btn-magenta" id="bbCounterBtn" type="button">Offer</button>
+                  <button class="btn btn-primary" id="bbAcceptBtn" type="button">Pay their price</button>
+                  <button class="btn btn-outline" id="bbRefuseBtn" type="button">Walk away</button>
+                </div>
+              </div>
+              <div class="counter-actions" id="bbOutcome" hidden></div>
+              <p class="counter-note" id="bbNote"></p>
+            </div>
+          </aside>
+          <aside class="ledger">
+            <h3>What the rain brought back</h3>
+            <p id="bbSummary">Nothing yet. The shelves are full and the keepers are smiling.</p>
+            <button class="btn btn-outline" id="bbEndBtn" type="button">Leave the buy-back early</button>
+          </aside>
+        </div>
+      </div>
+      <div class="receipt" id="bbReceipt" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="finale" aria-labelledby="finale-h">
+    <div class="sec-head">
+      <h2 id="finale-h">Night III — the tenth stall</h2>
+      <p><span class="bn">ভোরের হাট</span> · Dawn, and the haat is folding itself into the clouds. One rickshaw waits. So does a canopy with your name stitched into the hem — the keepers are not subtle people.</p>
+    </div>
+    <figure class="night-banner">
+      <img src="assets/night-3-dawn.webp" alt="Illustration of one last striped stall on a cloud platform at dawn, a rickshaw and its puller waiting at the edge above a misty Dhaka">
+      <figcaption>The last stall, the last rickshaw, the first light.</figcaption>
+    </figure>
+    <div class="locked-note" id="finaleLocked">Dawn hasn't come yet. Finish Night II and the keepers will make their offer.</div>
+    <div id="finaleGame" hidden>
+      <div class="stats-row" id="campaignStats"></div>
+      <div class="fate-grid" role="group" aria-label="Choose your fate">
+        <button class="fate" type="button" data-fate="leave">
+          <h3>Take the rickshaw, forever</h3>
+          <p>Go down and never look up when it rains. Whatever you recovered is yours; whatever is still on their shelves stays there.</p>
+        </button>
+        <button class="fate" type="button" data-fate="stay">
+          <h3>Become the tenth keeper</h3>
+          <p>Hang your canopy, learn the prices, and wait for the next stranded stranger to arrive with a life laid out for sale.</p>
+        </button>
+        <button class="fate" type="button" data-fate="share">
+          <h3>Share the stall</h3>
+          <p>The thing no keeper has tried: a stall that gives memories back at cost, run by someone who knows exactly what selling one feels like.</p>
+        </button>
+      </div>
+      <div class="epilogue" id="epilogue" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="codex-h">
+    <div class="sec-head">
+      <h2 id="codex-h">The keepers</h2>
+      <p>Nine stall-keepers, three temperaments, long memories. How you treated them on Night I is written here — and they will remember it on Night II.</p>
+    </div>
+    <div class="codex" id="codex"></div>
+  </section>
+
+  <section aria-labelledby="trophies-h">
+    <div class="sec-head">
+      <h2 id="trophies-h">Seals &amp; endings</h2>
+      <p>The haat keeps score in its own way. Eleven endings hide across the three nights; find them by haggling differently, not by playing longer.</p>
+    </div>
+    <div class="duo">
+      <div class="panel">
+        <h3>Seals of the haat</h3>
+        <p id="achSummary">No seals yet. The first sale is always the hardest.</p>
+        <ul class="ach-list" id="achList"></ul>
+      </div>
+      <div class="panel">
+        <h3>Endings found</h3>
+        <p id="endingSummary">None yet. Dawn is still deciding.</p>
+        <ul class="ending-list" id="endingList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pitch-h">
+    <div class="sec-head">
+      <h2 id="pitch-h">How it grew</h2>
+      <p>HAAT began as a market where you bought impossible things with memories. Ulto Haat flipped the stall around. Now it is a three-night campaign about the whole life of a sale: making it, regretting it, and deciding who you are afterwards.</p>
+    </div>
+    <div class="pitch">
+      <div class="pitch-card">
+        <h3>One economy, three pressures</h3>
+        <p><strong>Night I</strong> prices your life under a deadline: opening offers never cover the fare, greed empties patience, and the richest buyer arrives last, asking for the core memory. <strong>Night II</strong> reverses the haggle — the same keepers, the same temperaments, but now their floors are secret and your purse is whatever regret you can afford. <strong>Night III</strong> removes prices entirely and asks the only question left.</p>
+        <p>Everything carries: memories you stock yourself join the queue, keepers remember how you treated them, events interrupt the bargaining, and seals and endings track the shape of your choices across all three nights.</p>
+        <p><strong>Who it's for:</strong> anyone who has ever priced a memory in a negotiation — with an employer, a city, or themselves — and then wondered what it would cost to buy it back.</p>
+      </div>
+      <div class="pitch-card">
+        <h3>Still on the horizon</h3>
+        <ul class="road">
+          <li><span class="dot">1</span><div><strong>Two stalls, one dawn</strong><span>Two stranded sellers, the same nine buyers, one rickshaw seat each — undercut your friend or share the fare.</span></div></li>
+          <li><span class="dot">2</span><div><strong>A haat that keeps your ledger</strong><span>What you sold last season is gone from your stall forever, and keepers greet you by what you're missing.</span></div></li>
+          <li><span class="dot">3</span><div><strong>Other cities, other rains</strong><span>A haat above Chattogram that trades in sea-smells; one above Sylhet that only opens during load-shedding.</span></div></li>
+          <li><span class="dot">4</span><div><strong>The keepers' own stalls</strong><span>Play a night as Rina Apa or Jalal Mama, buying memories you will one day have to sell to get home yourself.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="f-title">HAAT হাট · উল্টো</div>
+      <p>An imaginary project, grown into three nights. No memories were harmed; several were sold, and some were bought back at a markup.</p>
+    </div>
+    <p>Open whenever it rains.<br>Tonight, it stopped. Tomorrow, who knows.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var FARE = 90;
+
+  var ICONS = {
+    umbrella:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8Z" fill="currentColor" fill-opacity=".18"/><path d="M12 3v13a3 3 0 0 0 6 0"/></svg>',
+    wheel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 3.5v7M12 13.5v7M3.5 12h7M13.5 12h7M6 6l4.5 4.5M13.5 13.5 18 18M18 6l-4.5 4.5M10.5 13.5 6 18"/></svg>',
+    note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor" fill-opacity=".2"/><circle cx="16.5" cy="16" r="2.8" fill="currentColor" fill-opacity=".2"/></svg>',
+    flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5-3.5 5.5-3.5 9a3.6 3.6 0 0 0 7 0c0-1.5-1-2.6-1.8-3.8C15.6 9.6 17 11 17 13.5A5.2 5.2 0 0 1 6.8 14C6.4 8.8 11 6.6 12 3Z" fill="currentColor" fill-opacity=".18"/></svg>',
+    cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.5 8 3.8 3.8 0 0 1 17.5 15H7Z" fill="currentColor" fill-opacity=".18"/><path d="M8 18.5l-.8 2M12.5 18.5l-.8 2M17 18.5l-.8 2"/></svg>',
+    moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor" fill-opacity=".18"/></svg>',
+    bottle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10.5 3v4L8 10v9a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-9l-2.5-3V3"/><path d="M12 17.5s-2.4-1.6-2.4-3.2c0-.9.7-1.5 1.4-1.5.4 0 .8.2 1 .6.2-.4.6-.6 1-.6.7 0 1.4.6 1.4 1.5 0 1.6-2.4 3.2-2.4 3.2Z" fill="currentColor" fill-opacity=".25"/></svg>',
+    compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor" fill-opacity=".2"/></svg>',
+    star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z" fill="currentColor" fill-opacity=".18"/></svg>'
+  };
+
+  /* Your stall. Customers arrive in this order; the core memory is asked for last. */
+  var MEMORIES = [
+    { id:"dream", title:"Last Night's Dream, Whole", attach:1, icon:"star",
+      c1:"#4527a0", c2:"#ede7f6", ink:"#4527a0",
+      desc:"The flying rickshaw, the flooded classroom, the person whose face you almost saw. Still warm. By tomorrow it would be gone anyway.",
+      keeper:"Maya", mood:"soft", open:7, max:13,
+      want:"You look tired, love. Sell me the dream and sleep properly tonight — I'll keep it somewhere safe." },
+    { id:"shortcut", title:"A Shortcut Only You Know", attach:1, icon:"compass",
+      c1:"#2e7d32", c2:"#e8f5e9", ink:"#2e7d32",
+      desc:"Three alleys, one bakery smell, zero traffic. You've never shown anyone. Some evenings it is the only thing in Dhaka that is entirely yours.",
+      keeper:"Rifat", mood:"playful", open:7, max:12,
+      want:"A shortcut nobody else knows? Oh, I collect those. Name your price — no, wait, I'll name mine first." },
+    { id:"song", title:"A Song Only You Still Hum", attach:2, icon:"note",
+      c1:"#7b1fa2", c2:"#f3e5f5", ink:"#7b1fa2",
+      desc:"From a childhood kitchen radio. Everyone else who heard it has forgotten the tune. You hum the part everyone else got wrong, correctly.",
+      keeper:"Pori", mood:"playful", open:8, max:14,
+      want:"Hum me three notes. …There it is. That's the one I've been missing for thirty years. What do you want for it?" },
+    { id:"rain", title:"The First Rain You Ran Through", attach:2, icon:"umbrella",
+      c1:"#d81b60", c2:"#fff3e0", ink:"#b3125f",
+      desc:"Bare feet, warm street, somebody shouting your name from a doorway and you pretending not to hear. The city smelled new.",
+      keeper:"Rina Apa", mood:"soft", open:9, max:16,
+      want:"Aiyo, look at that one. First rain, bare feet. I sell dry afternoons, baba — but this, this I want for myself." },
+    { id:"hour", title:"An Hour You Wasted Happily", attach:2, icon:"moon",
+      c1:"#283593", c2:"#e8eaf6", ink:"#283593",
+      desc:"Rooftop, tea going cold, no phone, nothing achieved. You have never once regretted it. That is rarer than it sounds.",
+      keeper:"Buri Ma", mood:"stubborn", open:10, max:18,
+      want:"Everyone sells me their busy hours. Yours was wasted happily — that's the valuable kind. Don't be greedy." },
+    { id:"road", title:"The Road to Your Childhood Home", attach:3, icon:"wheel",
+      c1:"#0b6e63", c2:"#e0f2f1", ink:"#0b6e63",
+      desc:"Every turn by heart, eyes closed: the tea stall, the broken footpath, the gate that squeaked. You could walk it in your sleep. You do.",
+      keeper:"Jalal Mama", mood:"stubborn", open:10, max:18,
+      want:"Forty years I have pedalled this sky, and I have forgotten every road I ever loved. Sell me yours. Fair price." },
+    { id:"pass", title:"The Moment You Knew You'd Passed", attach:3, icon:"flame",
+      c1:"#c62828", c2:"#ffebee", ink:"#c62828",
+      desc:"Before the result, before anyone told you — the quiet second in the exam hall when you put the pen down and simply knew.",
+      keeper:"Mizan Sir", mood:"stubborn", open:11, max:20,
+      want:"I sell courage for vivas, but certainty? Certainty is rarer. That moment of yours — I have students who need it." },
+    { id:"cooking", title:"Friday Cooking Smells, From the Stairs", attach:4, icon:"cloud",
+      c1:"#1565c0", c2:"#e3f2fd", ink:"#1565c0",
+      desc:"Halfway up the stairs, before the door even opens: fried onion, green chilli, home. You always slow down on the last flight to make it last.",
+      keeper:"Sumon", mood:"soft", open:12, max:22,
+      want:"I bottle the smell of rain on tin, but this… this is the smell of being expected somewhere. Please. Name it gently." },
+    { id:"voice", title:"Your Grandmother's Voice Saying Your Name", attach:5, core:true, icon:"bottle",
+      c1:"#e65100", c2:"#fff3e0", ink:"#d84315",
+      desc:"Not a recording — the real thing, kept exactly as she said it, scolding and all. It is the last place in the world where your name sounds like that.",
+      keeper:"Jahanara Nani", mood:"soft", open:16, max:30,
+      want:"Careful, careful with that one. I know what it is. I have buried voices like it. I will pay more than anyone tonight — but only if you can bear it." }
+  ];
+
+  var LINES = {
+    soft:{
+      greedy:["Aiyo… that much? My heart is big, love, but my purse is not.",
+              "You price it like a keeper already. A little mercy, hmm?"],
+      counter:"I can do {p} smriti. For you, because the rain brought you to my side of the stall.",
+      accept:"Done. I will keep it carefully — wrapped, labelled, loved. Go home safe.",
+      refuse:"…Good. Some things should stay where they belong. I respect it, even if I wanted it.",
+      leave:"Oh… my patience is gone, love. The memory stays yours, and so does the sky."
+    },
+    stubborn:{
+      greedy:["I am buying a memory, not the whole sky. Try again, properly.",
+              "That price has no spine. Neither, apparently, does your arithmetic."],
+      counter:"{p}. Not a smriti more. Well — that is what I said last time too. {p}.",
+      accept:"Hmph. A fair deal. Do not tell the other keepers I paid it.",
+      refuse:"Suit yourself. Keep it. Sentiment is a heavy thing to carry down, mind you.",
+      leave:"Enough. I came to buy, not to be robbed politely. Walk home, then."
+    },
+    playful:{
+      greedy:["Ha! You bargain like a keeper. Careful — the haat recruits people like you.",
+              "Bold. Wrong, but bold. The clouds are laughing — hear them?"],
+      counter:"{p} smriti and a smile. The smile is non-negotiable.",
+      accept:"Sold! To the keeper with the borrowed canopy. It suits you, you know.",
+      refuse:"Refused! Dramatic. I love it. Keep your treasure, soggy stranger.",
+      leave:"And… scene. My patience has left the stall. So have I."
+    }
+  };
+
+  var state, cur;
+  function freshState(){
+    return { earned:0, idx:0, sold:{}, kept:{}, walked:{}, over:false, rain:80,
+             eventsDone:{}, patienceBonus:0, hintNext:false, acceptedOpen:0, hardDeals:0 };
+  }
+  state = freshState();
+
+  /* Campaign progress persists across restarts within this visit. */
+  var campaign = { night1Done:false, night2Done:false, night3Done:false,
+                   achievements:{}, endings:{}, recovered:{}, waresBought:{},
+                   bbPurse:0, bbSpent:0, fate:null, customCount:0 };
+
+  var ACHIEVEMENTS = [
+    { id:"first-sale", title:"First Sale", desc:"Sell a memory on Night I. The stall is real now." },
+    { id:"hard-bargain", title:"Hard Bargainer", desc:"Close a Night I sale within 1 smriti of a buyer's secret maximum." },
+    { id:"generous", title:"Easy to Trade With", desc:"Accept opening offers three times in one night." },
+    { id:"greedy", title:"Priced Out of the Sky", desc:"Push a buyer until they walk away with nothing." },
+    { id:"core-keeper", title:"Core Keeper", desc:"Cover the rickshaw fare without selling the core memory." },
+    { id:"own-memory", title:"Your Own Handwriting", desc:"Sell a memory you stocked on the stall yourself." },
+    { id:"buyback", title:"Bought Back", desc:"Recover a sold memory on Night II." },
+    { id:"core-returned", title:"The Voice, Returned", desc:"Buy back your grandmother's voice saying your name." },
+    { id:"impossible", title:"Impossible Things", desc:"Buy one of the keepers' impossible wares on Night II." },
+    { id:"three-nights", title:"Three Nights", desc:"Reach an ending on Night III." }
+  ];
+  var ALL_ENDINGS = [
+    { id:"n1-home-self", night:"Night I", title:"Home, and still yourself" },
+    { id:"n1-home-name", night:"Night I", title:"Home, but a name is missing" },
+    { id:"n1-home-light", night:"Night I", title:"Home, travelling light" },
+    { id:"n1-halfway", night:"Night I", title:"Halfway down" },
+    { id:"n1-keeper", night:"Night I", title:"Keeper of the tenth stall" },
+    { id:"n2-whole", night:"Night II", title:"Whole again, mostly" },
+    { id:"n2-patched", night:"Night II", title:"Patched with other people's weather" },
+    { id:"n2-shelves", night:"Night II", title:"Still on their shelves" },
+    { id:"n3-leave", night:"Night III", title:"The one who never looks up" },
+    { id:"n3-stay", night:"Night III", title:"The tenth keeper" },
+    { id:"n3-share", night:"Night III", title:"The stall that gives back" }
+  ];
+  var KEEPER_BIO = {
+    "Maya":"Sells bottled sleep and keeps other people's dreams in a biscuit tin, sorted by weather.",
+    "Rifat":"Collects shortcuts, rumours and other people's shortcuts to rumours. Laughs before the joke lands.",
+    "Pori":"Trades in half-remembered tunes. Can hum any song you have ever forgotten, in the wrong key, on purpose.",
+    "Rina Apa":"Sells dry afternoons and warm doorways. Mothers the entire haat and denies it.",
+    "Buri Ma":"The oldest keeper. Prices everything by how much of your life it took, not what it is worth.",
+    "Jalal Mama":"Pedalled the sky for forty years. His rickshaw bells are tuned; his patience is not.",
+    "Mizan Sir":"Sells courage for vivas and certainty for exam halls. Marks every bargain out of ten, silently.",
+    "Sumon":"Bottles smells: rain on tin, frying onion, the stairwell before home. Gentlest haggle in the sky.",
+    "Jahanara Nani":"Keeps voices. Buries some, guards others. The richest buyer in the haat, and the saddest."
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stallsEl=$("stalls"), toastEl=$("toast");
+  var toastTimer=null, toastQueue=[], toastShowing=false;
+  function toast(msg){
+    toastQueue.push(msg);
+    if(toastShowing) return;
+    (function next(){
+      var m=toastQueue.shift();
+      if(m===undefined){ toastShowing=false; return; }
+      toastShowing=true;
+      toastEl.textContent=m; toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(function(){
+        toastEl.classList.remove("show");
+        setTimeout(next, 380);
+      }, 3200);
+    })();
+  }
+  function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function hearts(n){
+    var s=""; for(var i=1;i<=5;i++) s += i<=n ? "♥" : "♡";
+    return s;
+  }
+
+  function unlockAchievement(id){
+    if(campaign.achievements[id]) return;
+    campaign.achievements[id]=true;
+    var a=ACHIEVEMENTS.filter(function(x){return x.id===id;})[0];
+    if(a) toast("Seal earned: "+a.title+". "+a.desc);
+    renderTrophies();
+  }
+  function unlockEnding(id){
+    if(campaign.endings[id]) return;
+    campaign.endings[id]=true;
+    renderTrophies();
+  }
+  function renderChapters(){
+    var c1=$("chapter1Status"), c2=$("chapter2Status"), c3=$("chapter3Status");
+    c1.textContent = campaign.night1Done ? "Complete ✓" : "In progress";
+    c1.className = "status-pill "+(campaign.night1Done?"done":"live");
+    c2.textContent = campaign.night2Done ? "Complete ✓" : campaign.night1Done ? "Open — the rain returned" : "Locked — finish Night I";
+    c2.className = "status-pill "+(campaign.night2Done?"done":campaign.night1Done?"live":"");
+    $("chapter2").classList.toggle("locked", !campaign.night1Done);
+    c3.textContent = campaign.night3Done ? "Complete ✓" : campaign.night2Done ? "Open — dawn is waiting" : "Locked — finish Night II";
+    c3.className = "status-pill "+(campaign.night3Done?"done":campaign.night2Done?"live":"");
+    $("chapter3").classList.toggle("locked", !campaign.night2Done);
+  }
+  function relationship(m){
+    if(campaign.recovered[m.id]) return { cls:"good", text:"Sold it back to you — with respect" };
+    if(state.sold[m.id]) return { cls:"warm", text:"Bought from you for "+state.sold[m.id].price+" smriti" };
+    if(state.walked[m.id]) return { cls:"bad", text:"Walked away from your prices" };
+    if(state.kept[m.id]) return { cls:"good", text:"You refused; they respect it" };
+    return { cls:"", text:"Hasn't reached your stall yet" };
+  }
+  function renderCodex(){
+    var seen={}, cards=[];
+    MEMORIES.forEach(function(m){
+      if(seen[m.keeper]) return; seen[m.keeper]=true;
+      var rel=relationship(m);
+      var bio=KEEPER_BIO[m.keeper]||"A keeper who came for a memory you wrote yourself. The haat sent someone who would understand it.";
+      cards.push('<article class="keeper-card"><div class="canopy" style="background:repeating-linear-gradient(90deg,'+m.c1+' 0 26px,'+m.c2+' 26px 52px)"></div>'+
+        '<div class="keeper-body"><h3>'+esc(m.keeper)+'</h3><span class="trait">'+esc(m.mood)+' bargainer · wants “'+esc(m.title)+'”</span>'+
+        '<p>'+esc(bio)+'</p><span class="rel '+rel.cls+'">'+esc(rel.text)+'</span></div></article>');
+    });
+    $("codex").innerHTML=cards.join("");
+  }
+  function renderTrophies(){
+    var got=ACHIEVEMENTS.filter(function(a){return campaign.achievements[a.id];}).length;
+    $("achSummary").textContent = got===0 ? "No seals yet. The first sale is always the hardest."
+      : got+" of "+ACHIEVEMENTS.length+" seals earned. The haat is watching, kindly.";
+    $("achList").innerHTML=ACHIEVEMENTS.map(function(a){
+      var on=!!campaign.achievements[a.id];
+      return '<li class="'+(on?"unlocked":"")+'"><span class="seal" aria-hidden="true">'+(on?"✓":"?")+'</span><div><strong>'+esc(a.title)+'</strong><span>'+esc(a.desc)+'</span></div></li>';
+    }).join("");
+    var found=ALL_ENDINGS.filter(function(e){return campaign.endings[e.id];}).length;
+    $("endingSummary").textContent = found===0 ? "None yet. Dawn is still deciding."
+      : found+" of "+ALL_ENDINGS.length+" endings found.";
+    $("endingList").innerHTML=ALL_ENDINGS.map(function(e){
+      var on=!!campaign.endings[e.id];
+      return '<li class="'+(on?"unlocked":"")+'"><strong>'+(on?esc(e.title):"· · ·")+'</strong><span>'+esc(e.night)+(on?"":" — not found yet")+'</span></li>';
+    }).join("");
+  }
+
+  /* ---------- Your stall ---------- */
+  function renderStall(){
+    stallsEl.innerHTML="";
+    MEMORIES.forEach(function(m,i){
+      var card=document.createElement("article");
+      var isWanted = !state.over && cur && cur.idx===i && !cur.resolved;
+      var status, cls;
+      if(campaign.recovered[m.id]){ status="Recovered on Night II — yours again ✓"; cls="kept"; }
+      else if(state.sold[m.id]){ status="Sold — you no longer remember this"; cls="forgotten"; }
+      else if(isWanted){ status=m.keeper+" is at your counter now"; cls="wanted-now"; }
+      else if(state.kept[m.id]){ status="Still yours ✓"; cls="kept"; }
+      else { status="On your stall"; cls="on-stall"; }
+      card.className="stall"+(isWanted?" wanted":"")+((state.sold[m.id]&&!campaign.recovered[m.id])?" sold":"");
+      card.id="memory-"+m.id;
+      card.innerHTML=
+        '<div class="canopy" style="background:repeating-linear-gradient(90deg,'+m.c1+' 0 26px,'+m.c2+' 26px 52px)"></div>'+
+        '<div class="stall-body">'+
+          '<div class="stall-top">'+
+            '<div class="stall-icon" style="background:'+m.c2+';color:'+m.ink+'">'+ICONS[m.icon]+'</div>'+
+            '<div class="hearts" role="img" aria-label="How much this memory matters to you: '+m.attach+' of 5">'+hearts(m.attach)+'<span class="unit">matters to you</span></div>'+
+          '</div>'+
+          '<h3>'+esc(m.title)+(m.core?'<span class="core-tag">core memory</span>':'')+'</h3>'+
+          '<div class="keeper">Wanted by '+esc(m.keeper)+'</div>'+
+          '<p class="desc">'+esc(m.desc)+'</p>'+
+          '<span class="status-badge '+cls+'">'+esc(status)+'</span>'+
+        '</div>';
+      stallsEl.appendChild(card);
+    });
+  }
+
+  /* ---------- Fare bar / ledger ---------- */
+  function renderLedger(){
+    $("earnedLabel").textContent=state.earned;
+    $("fareLabel").textContent=FARE;
+    $("fareValue").textContent=FARE+" smriti";
+    $("fareTrack").setAttribute("aria-valuemax", FARE);
+    var pct=Math.min(100, Math.round(state.earned/FARE*100));
+    $("fareFill").style.width=pct+"%";
+    $("fareTrack").setAttribute("aria-valuenow", Math.min(state.earned,FARE));
+    var left=MEMORIES.length-state.idx-(cur&&!cur.resolved?0:0);
+    var remaining=MEMORIES.length-Math.min(state.idx+(cur&&cur.resolved?1:0),MEMORIES.length);
+    $("customersLabel").textContent = state.over ? "The night is over"
+      : remaining===1 ? "Last customer before dawn"
+      : remaining+" customers to dawn";
+    $("rainLabel").textContent = "Rain: " + (state.rain>55?"fading":state.rain>30?"thinning":state.rain>12?"barely a drizzle":"almost gone");
+    var short=FARE-state.earned;
+    if(short>0){ $("shortLabel").textContent="Still short"; $("shortValue").textContent=short+" smriti"; }
+    else { $("shortLabel").textContent="Fare covered"; $("shortValue").textContent="+"+(state.earned-FARE)+" to spare"; }
+    $("homeBtn").disabled = state.earned<FARE || state.over;
+    $("endBtn").disabled = state.over;
+  }
+  function renderAll(){ renderStall(); renderLedger(); renderCodex(); renderChapters(); }
+
+  /* ---------- Customer encounter ---------- */
+  function moodWord(m){ return ["Gone","Offended","Wary","Warm","Patient","Beaming"][m]||""; }
+  function drawMood(){
+    var dots=$("moodDots"); dots.innerHTML="";
+    for(var i=1;i<=5;i++){ var d=document.createElement("i"); if(i<=cur.mood)d.className="on"; dots.appendChild(d); }
+    $("moodWord").textContent=moodWord(cur.mood);
+  }
+  function say(text){ $("counterSpeech").textContent=text; }
+
+  function startCustomer(idx){
+    var m=MEMORIES[idx];
+    cur={ idx:idx, memory:m, offer:m.open,
+          mood:Math.min(5,(m.mood==="soft"?5:m.mood==="playful"?4:3)+state.patienceBonus),
+          rounds:0, resolved:false };
+    state.patienceBonus=0;
+    $("counterCanopy").style.background="repeating-linear-gradient(90deg,"+m.c1+" 0 26px,"+m.c2+" 26px 52px)";
+    $("counterKicker").textContent="Customer "+(idx+1)+" of "+MEMORIES.length+(m.core?" · the last one":"");
+    $("counterName").textContent=m.keeper;
+    $("counterWants").textContent="Wants: "+m.title;
+    $("counterWho").textContent=m.keeper+" says";
+    say(m.want+" My offer: "+m.open+" smriti.");
+    $("haggleControls").hidden=false;
+    $("outcomeActions").hidden=true;
+    $("offerLabel").textContent=m.open+" smriti";
+    $("acceptBtn").textContent="Accept "+m.open;
+    var range=$("priceRange");
+    range.min=m.open+1;
+    range.max=Math.ceil(m.open*2.3);
+    range.value=Math.min(range.max, Math.round(m.open*1.4));
+    $("priceVal").textContent=range.value;
+    $("counterBtn").textContent="Counter at "+range.value;
+    $("counterNote").textContent="Earned so far: "+state.earned+" of "+FARE+" smriti. Opening offers are never their best."+
+      (state.hintNext ? " Sumon's rumour: "+m.keeper+" would go as high as "+m.max+" smriti for this one." : "");
+    state.hintNext=false;
+    drawMood();
+    renderAll();
+  }
+
+  /* Interludes between customers: small choices with real prices. */
+  var EVENTS = [
+    { after:3, id:"gust", title:"A gust through the haat",
+      text:"Wind rolls across the cloud and every canopy in the haat flaps at once. Loose smriti — somebody's change — skitters across the planks toward the edge.",
+      choices:[
+        { label:"Chase the loose smriti (+5)", apply:function(){ state.earned+=5; state.rain=Math.max(6,state.rain-6); return "You catch five smriti and nearly follow them over the edge. The next keeper pretends not to have seen."; } },
+        { label:"Hold your canopy down (next buyer is patient)", apply:function(){ state.patienceBonus=2; return "You hold the stall together while other keepers chase their stock. Word travels: this seller is steady. The next buyer arrives patient."; } }
+      ] },
+    { after:6, id:"tea", title:"Sumon brings tea",
+      text:"Sumon sets a glass of tea on your counter without being asked. “On the house,” he says, which in the haat means it costs something else. “I could also tell you what the next one can really pay.”",
+      choices:[
+        { label:"Take the rumour (learn the next buyer's maximum)", apply:function(){ state.hintNext=true; return "Sumon leans in and tells you exactly how high the next buyer will go. The tea is excellent. The guilt is mild."; } },
+        { label:"Just the tea (next buyer is patient)", apply:function(){ state.patienceBonus=2; return "You drink slowly, like a keeper. The next buyer, watching, decides you are not desperate — and bargains gently."; } }
+      ] }
+  ];
+  function maybeEvent(nextIdx){
+    var ev=null;
+    EVENTS.forEach(function(e){ if(e.after===nextIdx && !state.eventsDone[e.id]) ev=e; });
+    if(!ev) return false;
+    state.eventsDone[ev.id]=true;
+    $("counterKicker").textContent="Between customers";
+    $("counterName").textContent=ev.title;
+    $("counterWants").textContent="";
+    $("counterWho").textContent="The haat says";
+    say(ev.text);
+    $("haggleControls").hidden=true;
+    var box=$("outcomeActions");
+    box.innerHTML=""; box.hidden=false;
+    ev.choices.forEach(function(choice){
+      var b=document.createElement("button");
+      b.type="button"; b.className="btn btn-outline";
+      b.textContent=choice.label;
+      b.addEventListener("click",function(){
+        toast(choice.apply());
+        state.idx=nextIdx;
+        startCustomer(state.idx);
+      });
+      box.appendChild(b);
+    });
+    $("counterNote").textContent="Earned so far: "+state.earned+" of "+FARE+" smriti. "+(MEMORIES.length-nextIdx)+" customers still to come.";
+    renderAll();
+    if(window.innerWidth<=900) document.querySelector(".counter").scrollIntoView({behavior:"smooth",block:"center"});
+    return true;
+  }
+
+  function resolveOutcome(speech, note){
+    cur.resolved=true;
+    state.rain=Math.max(6, state.rain-9);
+    setRainGain();
+    say(speech);
+    $("haggleControls").hidden=true;
+    var box=$("outcomeActions");
+    box.innerHTML=""; box.hidden=false;
+    var isLast = cur.idx>=MEMORIES.length-1;
+    if(state.earned>=FARE){
+      var home=document.createElement("button");
+      home.type="button"; home.className="btn btn-primary";
+      home.textContent="Take the rickshaw home ("+state.earned+" smriti)";
+      home.addEventListener("click",function(){ endNight(); });
+      box.appendChild(home);
+    }
+    if(!isLast){
+      var next=document.createElement("button");
+      next.type="button"; next.className="btn "+(state.earned>=FARE?"btn-outline":"btn-primary");
+      next.textContent=state.earned>=FARE?"Keep selling anyway →":"Next customer →";
+      next.addEventListener("click",function(){
+        var nextIdx=cur.idx+1;
+        if(maybeEvent(nextIdx)) return;
+        state.idx=nextIdx;
+        startCustomer(state.idx);
+        var el=$("memory-"+MEMORIES[state.idx].id);
+        if(el && window.innerWidth<=900) el.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      box.appendChild(next);
+    } else {
+      var end=document.createElement("button");
+      end.type="button"; end.className="btn btn-primary";
+      end.textContent="See how the night ends";
+      end.addEventListener("click",function(){ endNight(); });
+      box.appendChild(end);
+    }
+    $("counterNote").textContent=note;
+    renderAll();
+  }
+
+  function sell(price){
+    var m=cur.memory;
+    state.earned+=price;
+    state.sold[m.id]={price:price, keeper:m.keeper};
+    unlockAchievement("first-sale");
+    if(price>=m.max-1) unlockAchievement("hard-bargain");
+    if(m.custom) unlockAchievement("own-memory");
+    if(state.earned>=FARE && !state.sold["voice"]) unlockAchievement("core-keeper");
+    toast(m.title+" — sold for "+price+" smriti. You can already feel it going blurry.");
+    resolveOutcome(LINES[m.mood].accept,
+      "Sold for "+price+" smriti. Earned: "+state.earned+" of "+FARE+"."+(m.core?" The stall feels very quiet now.":""));
+  }
+  function keepIt(speech, note){
+    var m=cur.memory;
+    state.kept[m.id]=true;
+    resolveOutcome(speech, note);
+  }
+
+  $("priceRange").addEventListener("input",function(e){
+    $("priceVal").textContent=e.target.value;
+    $("counterBtn").textContent="Counter at "+e.target.value;
+  });
+
+  $("acceptBtn").addEventListener("click",function(){
+    if(!cur||cur.resolved||state.over) return;
+    if(cur.rounds===0){ state.acceptedOpen++; if(state.acceptedOpen>=3) unlockAchievement("generous"); }
+    sell(cur.offer);
+  });
+
+  $("refuseBtn").addEventListener("click",function(){
+    if(!cur||cur.resolved||state.over) return;
+    var m=cur.memory;
+    toast("You keep “"+m.title+"”. "+m.keeper+" steps back into the thinning rain.");
+    keepIt(LINES[m.mood].refuse,
+      "Kept. Earned stays "+state.earned+" of "+FARE+" — the fare must come from somewhere else, or not at all.");
+  });
+
+  $("counterBtn").addEventListener("click",function(){
+    if(!cur||cur.resolved||state.over) return;
+    var m=cur.memory, lines=LINES[m.mood];
+    var ask=+$("priceRange").value;
+    if(ask<=m.max){ sell(ask); return; }
+    cur.rounds++;
+    var insulting = ask > m.max*1.3;
+    cur.mood -= insulting?2:1;
+    drawMood();
+    if(cur.mood<=0){
+      state.walked[m.id]=true;
+      unlockAchievement("greedy");
+      toast(m.keeper+" walks away. “"+m.title+"” earns nothing tonight.");
+      keepIt(lines.leave,
+        "Priced too greedily — "+m.keeper+" is gone, and the memory with its price tag still on it stays yours.");
+      return;
+    }
+    var step = m.mood==="soft"?0.6 : m.mood==="playful"?0.5 : 0.35;
+    var raised=Math.min(m.max, cur.offer+Math.max(1, Math.ceil((m.max-cur.offer)*step)));
+    cur.offer=raised;
+    say(lines.greedy[Math.min(cur.rounds-1, lines.greedy.length-1)]+" "+lines.counter.split("{p}").join(raised));
+    $("offerLabel").textContent=raised+" smriti";
+    $("acceptBtn").textContent="Accept "+raised;
+    var range=$("priceRange");
+    range.min=raised+1;
+    if(+range.value<=raised){ range.value=raised+1; }
+    $("priceVal").textContent=range.value;
+    $("counterBtn").textContent="Counter at "+range.value;
+    $("counterNote").textContent="Their patience is "+moodWord(cur.mood).toLowerCase()+". Push again and they may leave with nothing — and so may you.";
+  });
+
+  /* ---------- Ending ---------- */
+  function ending(){
+    var soldIds=Object.keys(state.sold);
+    var coreSold=!!state.sold["voice"];
+    var attachSold=MEMORIES.reduce(function(a,m){ return a+(state.sold[m.id]?m.attach:0); },0);
+    if(state.earned>=FARE && !coreSold && attachSold<=9)
+      return { id:"n1-home-self", title:"Home, and still yourself",
+        text:"The rickshaw drops you on a wet street as the first rickshaw bells of morning start. You sold the small things, haggled like a keeper, and kept the voice. Somewhere above the clouds, nine stalls are packing up — and one of them has your name on the canopy now." };
+    if(state.earned>=FARE && coreSold)
+      return { id:"n1-home-name", title:"Home, but a name is missing",
+        text:"You make it down with smriti to spare. The street is wet, the tea stall is opening, everything is ordinary — except that when you try to hear your name the way she said it, there is only the sound of rain stopping. Jahanara Nani keeps it safe. That will have to be enough." };
+    if(state.earned>=FARE)
+      return { id:"n1-home-light", title:"Home, travelling light",
+        text:"The fare is paid and the rickshaw descends through thinning cloud. You arrive home lighter than you left — whole shelves of you now labelled and wrapped in other people's stalls. Dhaka looks the same. You are not sure you do." };
+    if(state.earned>=55)
+      return { id:"n1-halfway", title:"Halfway down",
+        text:"It is not the full fare, but it is not nothing. The rickshaw-wallah sighs, takes what you have, and drops you on a rooftop in Old Dhaka as dawn breaks. You climb down through somebody's drying laundry, owing the sky an explanation." };
+    return { id:"n1-keeper", title:"Keeper of the tenth stall",
+      text:"Dawn comes, the rain does not, and the haat folds itself into the clouds — with you in it. By next monsoon there will be a tenth stall above the Buriganga, and a keeper who haggles gently and never, ever sells the voice. Perhaps that is not the worst ending. Perhaps it is a beginning." };
+  }
+
+  function receiptText(){
+    var e=ending();
+    var lines=["HAAT হাট · উল্টো — ledger from your stall","Above the Buriganga, the night the rain stopped","",
+      "Ending: "+e.title,""];
+    var sold=MEMORIES.filter(function(m){return state.sold[m.id];});
+    if(sold.length){
+      lines.push("Sold (and forgotten):");
+      sold.forEach(function(m){ lines.push("• "+m.title+" → "+m.keeper+" — "+state.sold[m.id].price+" smriti"); });
+    } else lines.push("Sold: nothing. The stall was a museum.");
+    var kept=MEMORIES.filter(function(m){return !state.sold[m.id];});
+    lines.push("","Still yours:");
+    kept.forEach(function(m){ lines.push("• "+m.title); });
+    lines.push("","Earned: "+state.earned+" smriti","Rickshaw fare: "+FARE+" smriti","",e.text);
+    return lines.join("\n");
+  }
+
+  function endNight(){
+    if(state.over) return;
+    state.over=true;
+    state.rain=4; setRainGain();
+    var e=ending();
+    unlockEnding(e.id);
+    campaign.night1Done=true;
+    buildBuyback();
+    $("counterKicker").textContent="Dawn";
+    $("counterName").textContent="The night is over";
+    $("counterWants").textContent=e.title;
+    $("counterWho").textContent="The haat says";
+    say(e.text);
+    $("haggleControls").hidden=true;
+    $("outcomeActions").hidden=true;
+    $("counterNote").textContent="Your ledger is below. Start a new night whenever the rain — or its absence — calls.";
+    var sold=MEMORIES.filter(function(m){return state.sold[m.id];});
+    var kept=MEMORIES.filter(function(m){return !state.sold[m.id];});
+    var rows=sold.map(function(m){
+      return "<tr><td>"+esc(m.title)+"<br><small style='color:var(--muted)'>to "+esc(m.keeper)+"</small></td><td>"+state.sold[m.id].price+" smriti</td></tr>";
+    }).join("");
+    var r=$("receipt");
+    r.innerHTML="<h3>"+esc(e.title)+"</h3><p class='r-sub'>Ledger from your stall · above the Buriganga, the night the rain stopped</p>"+
+      (sold.length? "<h4>Sold — and forgotten</h4><table>"+rows+"</table>" : "<p style='text-align:center;color:var(--muted)'>You sold nothing. The stall was a museum.</p>")+
+      "<h4>Still yours</h4><ul class='kept-list'>"+kept.map(function(m){return "<li>"+esc(m.title)+(m.core?" (core memory)":"")+"</li>";}).join("")+"</ul>"+
+      "<table style='margin-top:16px'><tr><td><strong>Earned</strong></td><td>"+state.earned+" smriti</td></tr>"+
+      "<tr><td>Rickshaw fare</td><td>"+FARE+" smriti</td></tr></table>"+
+      "<p class='fortune'>“"+esc(e.text)+"”</p>"+
+      "<div class='receipt-actions'>"+
+        "<button class='btn btn-teal btn-small' id='dlReceipt' type='button'>Download ledger</button>"+
+        "<button class='btn btn-outline btn-small' id='copyReceipt' type='button'>Copy ledger</button>"+
+        "<button class='btn btn-primary btn-small' id='toNight2Btn' type='button'>Night II: the buy-back ↓</button>"+
+        "<button class='btn btn-outline btn-small' id='againBtn' type='button'>Replay Night I</button>"+
+      "</div>";
+    r.classList.add("show");
+    renderAll();
+    r.scrollIntoView({behavior:"smooth",block:"center"});
+    toast(e.title+".");
+    $("dlReceipt").addEventListener("click",function(){
+      var blob=new Blob([receiptText()],{type:"text/plain;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob); a.download="ulto-haat-ledger.txt";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+    });
+    $("copyReceipt").addEventListener("click",function(){
+      var done=function(){ toast("Ledger copied. Frame it next to the memories you kept."); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(receiptText()).then(done,function(){ toast("Copy failed here — the download button works."); });
+      } else toast("Copy is not available here — the download button works.");
+    });
+    $("againBtn").addEventListener("click",resetNight);
+    $("toNight2Btn").addEventListener("click",function(){
+      state.rain=100; setRainGain();
+      document.getElementById("buyback").scrollIntoView({behavior:"smooth"});
+    });
+  }
+
+  function resetNight(){
+    state=freshState();
+    $("receipt").classList.remove("show");
+    $("receipt").innerHTML="";
+    setRainGain();
+    startCustomer(0);
+    toast("A new night, rain already stopping. "+MEMORIES.length+" customers, one rickshaw, your whole life on the stall.");
+    document.getElementById("market").scrollIntoView({behavior:"smooth"});
+  }
+
+  $("homeBtn").addEventListener("click",function(){ if(state.earned>=FARE) endNight(); });
+  $("endBtn").addEventListener("click",function(){ endNight(); });
+  $("resetBtn").addEventListener("click",resetNight);
+
+  /* ---------- Stock your own stall ---------- */
+  var CUSTOM_BUYERS = [
+    { keeper:"The Old Ferryman", mood:"soft", c1:"#00695c", c2:"#e0f2f1", ink:"#00695c",
+      want:"I ferry people across and they leave things in the boat. Yours, though — yours I would keep dry. What will you take for it?" },
+    { keeper:"The Kite Girl", mood:"playful", c1:"#ad1457", c2:"#fce4ec", ink:"#ad1457",
+      want:"Ooh, a homemade one. The keepers' stock is all second-hand. Yours still smells like a real life. Price it, price it!" },
+    { keeper:"The Clock Mender", mood:"stubborn", c1:"#4e342e", c2:"#efebe9", ink:"#4e342e",
+      want:"I mend hours for a living, so I know what a memory costs in time. Yours is well-kept. Do not insult us both with the price." }
+  ];
+  var customMemories=[];
+  function renderCustomList(){
+    var list=$("customList");
+    $("customSummary").textContent = customMemories.length===0
+      ? "Nothing of your own on the stall yet. The haat is patient."
+      : customMemories.length+" of your own memories on the stall. Fare tonight: "+FARE+" smriti.";
+    list.innerHTML=customMemories.map(function(m){
+      return "<li><strong>"+esc(m.title)+"</strong><span>"+hearts(m.attach)+" · wanted by "+esc(m.keeper)+" · opens at "+m.open+" smriti</span></li>";
+    }).join("");
+    $("customClearBtn").hidden = customMemories.length===0;
+    $("customAddBtn").disabled = customMemories.length>=3;
+    $("customAddBtn").textContent = customMemories.length>=3
+      ? "Your stall is full (3 of your own)"
+      : "Add to my stall & restart Night I";
+  }
+  $("customAttach").addEventListener("input",function(e){
+    $("customAttachVal").textContent=hearts(+e.target.value);
+  });
+  $("stockForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(customMemories.length>=3) return;
+    var title=$("customTitle").value.trim();
+    if(!title){ toast("Name the memory first — the buyer needs something to ask for."); return; }
+    var attach=+$("customAttach").value;
+    var buyer=CUSTOM_BUYERS[customMemories.length];
+    var m={ id:"custom-"+Date.now()+"-"+customMemories.length, custom:true,
+      title:title, attach:attach, icon:$("customIcon").value,
+      c1:buyer.c1, c2:buyer.c2, ink:buyer.ink,
+      desc:$("customDesc").value.trim()||"You did not write this one down. That may be exactly why it is worth something.",
+      keeper:buyer.keeper, mood:buyer.mood,
+      open:5+attach*2, max:10+attach*4, want:buyer.want };
+    customMemories.push(m);
+    campaign.customCount=customMemories.length;
+    MEMORIES.splice(MEMORIES.length-1,0,m); /* core memory stays last */
+    FARE=90+customMemories.length*8;
+    $("customTitle").value=""; $("customDesc").value="";
+    renderCustomList();
+    resetCampaignProgress();
+    resetNight();
+    toast("“"+title+"” is on your stall. "+buyer.keeper+" is already on the way. Fare is now "+FARE+" smriti.");
+  });
+  $("customClearBtn").addEventListener("click",function(){
+    customMemories.forEach(function(m){
+      var i=MEMORIES.indexOf(m); if(i>=0) MEMORIES.splice(i,1);
+      delete campaign.recovered[m.id];
+    });
+    customMemories=[]; campaign.customCount=0; FARE=90;
+    renderCustomList();
+    resetCampaignProgress();
+    resetNight();
+    toast("Your additions are off the stall. Back to the nine the haat found in you.");
+  });
+
+  /* ---------- Night II: the buy-back ---------- */
+  var WARES = [
+    { id:"ware-hour", ware:true, title:"An Extra Hour After Midnight", icon:"moon",
+      c1:"#283593", c2:"#e8eaf6", ink:"#283593", keeper:"Buri Ma", mood:"stubborn",
+      desc:"Sixty minutes that belong to no clock. Spend it sleeping, writing, or sitting on a roof doing nothing, royally.",
+      ask:26, floor:17, greeting:"Back so soon? Everyone comes back. The hour is still here; you are the one who changed." },
+    { id:"ware-laugh", ware:true, title:"A Bottled Grandmother's Laugh", icon:"bottle",
+      c1:"#d81b60", c2:"#fff3e0", ink:"#b3125f", keeper:"Rina Apa", mood:"soft",
+      desc:"Not yours — a spare, from a grandmother in Barisal who laughed more than she needed. Open on bad days only.",
+      ask:24, floor:15, greeting:"Aiyo, look who the rain brought. This laugh is not the one you sold, baba. But it is a good one." },
+    { id:"ware-courage", ware:true, title:"Courage, Borrowed for One Viva", icon:"flame",
+      c1:"#c62828", c2:"#ffebee", ink:"#c62828", keeper:"Mizan Sir", mood:"stubborn",
+      desc:"Enough nerve for one examination, one confession, or one difficult phone call. Return what you don't use.",
+      ask:22, floor:14, greeting:"You survived the night, then. Courage is on sale. For you — a returning customer — almost a fair price." }
+  ];
+  var bb=null; /* { items, idx, purse, spent, recoveredCount, over, cur:{item,ask,mood,rounds,resolved} } */
+  function buildBuyback(){
+    var soldItems=MEMORIES.filter(function(m){return state.sold[m.id] && !campaign.recovered[m.id];})
+      .map(function(m){
+        var paid=state.sold[m.id].price;
+        return { id:m.id, title:m.title, icon:m.icon, c1:m.c1, c2:m.c2, ink:m.ink,
+          keeper:m.keeper, mood:m.mood, attach:m.attach, core:!!m.core, soldFor:paid,
+          desc:"You sold this for "+paid+" smriti on Night I. "+m.keeper+" kept it wrapped, labelled, and — judging by the price — treasured.",
+          ask:Math.ceil(paid*1.8)+2, floor:Math.ceil(paid*1.2)+1,
+          greeting:"You came back for it. They always do. I kept it safe, didn't I? Safe things cost more." };
+      });
+    bb={ items:soldItems.concat(WARES.map(function(w){ return Object.assign({},w); })), idx:0, purse:state.earned+25, spent:0,
+         recoveredCount:0, waresCount:0, over:false, cur:null };
+    campaign.bbPurse=bb.purse; campaign.bbSpent=0;
+    $("buybackLocked").hidden=true;
+    $("buybackGame").hidden=false;
+    $("bbReceipt").classList.remove("show");
+    $("bbReceipt").innerHTML="";
+    state.rain=45; setRainGain();
+    renderBuybackStalls();
+    startSeller(0);
+    renderChapters();
+  }
+  function renderBuybackStalls(){
+    $("purseLabel").textContent=bb.purse;
+    $("recoveredLabel").textContent="Recovered: "+bb.recoveredCount+" · Impossible things: "+bb.waresCount;
+    $("buybackRainLabel").textContent="Rain: "+(state.rain>55?"pouring":state.rain>30?"steady":state.rain>12?"thinning":"almost gone");
+    $("bbSummary").textContent = bb.recoveredCount+bb.waresCount===0
+      ? "Nothing yet. The shelves are full and the keepers are smiling."
+      : "In your jhola: "+bb.recoveredCount+" recovered memories, "+bb.waresCount+" impossible things. Spent "+bb.spent+" smriti; "+bb.purse+" remain.";
+    $("buybackStalls").innerHTML=bb.items.map(function(it,i){
+      var isNow=bb.cur && bb.cur.idx===i && !bb.cur.resolved && !bb.over;
+      var status, cls;
+      if(it.bought){ status=it.ware?"In your jhola ✓":"Yours again ✓"; cls="kept"; }
+      else if(isNow){ status=it.keeper+" is showing you this now"; cls="wanted-now"; }
+      else if(it.passed){ status="Left on the shelf"; cls="forgotten"; }
+      else { status=it.ware?"For sale — an impossible thing":"For sale — it was yours once"; cls="on-stall"; }
+      return '<article class="stall'+(isNow?" wanted":"")+'">'+
+        '<div class="canopy" style="background:repeating-linear-gradient(90deg,'+it.c1+' 0 26px,'+it.c2+' 26px 52px)"></div>'+
+        '<div class="stall-body"><div class="stall-top">'+
+          '<div class="stall-icon" style="background:'+it.c2+';color:'+it.ink+'">'+ICONS[it.icon]+'</div>'+
+          (it.attach?'<div class="hearts" role="img" aria-label="How much this memory matters to you: '+it.attach+' of 5">'+hearts(it.attach)+'<span class="unit">matters to you</span></div>':"")+
+        '</div><h3>'+esc(it.title)+(it.core?'<span class="core-tag">core memory</span>':'')+'</h3>'+
+        '<div class="keeper">Sold by '+esc(it.keeper)+'</div>'+
+        '<p class="desc">'+esc(it.desc)+'</p>'+
+        '<span class="status-badge '+cls+'">'+esc(status)+'</span></div></article>';
+    }).join("");
+  }
+  function bbDrawMood(){
+    var dots=$("bbMoodDots"); dots.innerHTML="";
+    for(var i=1;i<=5;i++){ var d=document.createElement("i"); if(i<=bb.cur.mood)d.className="on"; dots.appendChild(d); }
+    $("bbMoodWord").textContent=moodWord(bb.cur.mood);
+  }
+  function bbSay(t){ $("bbSpeech").textContent=t; }
+  function startSeller(idx){
+    var it=bb.items[idx];
+    bb.idx=idx;
+    bb.cur={ idx:idx, item:it, ask:it.ask, rounds:0, resolved:false,
+             mood:(it.mood==="soft"?5:it.mood==="playful"?4:3) };
+    $("bbCanopy").style.background="repeating-linear-gradient(90deg,"+it.c1+" 0 26px,"+it.c2+" 26px 52px)";
+    $("bbKicker").textContent="Seller "+(idx+1)+" of "+bb.items.length+(it.ware?" · an impossible thing":" · your own memory");
+    $("bbName").textContent=it.keeper;
+    $("bbWants").textContent="Selling: "+it.title;
+    $("bbWho").textContent=it.keeper+" says";
+    bbSay(it.greeting+" My price: "+it.ask+" smriti.");
+    $("bbControls").hidden=false;
+    $("bbOutcome").hidden=true;
+    $("bbAskLabel").textContent=it.ask+" smriti";
+    $("bbAcceptBtn").textContent="Pay "+it.ask;
+    $("bbAcceptBtn").disabled = it.ask>bb.purse;
+    var range=$("bbRange");
+    range.max=it.ask-1;
+    range.min=Math.max(2,Math.floor(it.ask*0.35));
+    range.value=Math.max(range.min, Math.round(it.ask*0.7));
+    $("bbVal").textContent=range.value;
+    $("bbCounterBtn").textContent="Offer "+range.value;
+    $("bbNote").textContent="Purse: "+bb.purse+" smriti. Keeper's prices are never their floor — but insult them and the shutter comes down.";
+    bbDrawMood();
+    renderBuybackStalls();
+  }
+  function bbResolve(speech, note){
+    bb.cur.resolved=true;
+    state.rain=Math.max(8,state.rain-10); setRainGain();
+    bbSay(speech);
+    $("bbControls").hidden=true;
+    var box=$("bbOutcome"); box.innerHTML=""; box.hidden=false;
+    var isLast=bb.idx>=bb.items.length-1;
+    if(!isLast){
+      var next=document.createElement("button");
+      next.type="button"; next.className="btn btn-primary"; next.textContent="Next stall →";
+      next.addEventListener("click",function(){ startSeller(bb.idx+1); });
+      box.appendChild(next);
+    }
+    var end=document.createElement("button");
+    end.type="button"; end.className="btn "+(isLast?"btn-primary":"btn-outline");
+    end.textContent=isLast?"See how Night II ends":"End Night II here";
+    end.addEventListener("click",endBuyback);
+    box.appendChild(end);
+    $("bbNote").textContent=note;
+    renderBuybackStalls();
+    renderAll();
+  }
+  function bbBuy(price){
+    var it=bb.cur.item;
+    if(price>bb.purse){ toast("Your purse holds "+bb.purse+" smriti. Even the haat cannot sell you what you cannot pay for."); return; }
+    bb.purse-=price; bb.spent+=price; campaign.bbSpent=bb.spent;
+    it.bought=true; it.boughtFor=price;
+    if(it.ware){
+      bb.waresCount++; campaign.waresBought[it.id]=price;
+      unlockAchievement("impossible");
+      toast(it.title+" — yours for "+price+" smriti. Use it well; it expires beautifully.");
+    } else {
+      bb.recoveredCount++; campaign.recovered[it.id]=price;
+      unlockAchievement("buyback");
+      if(it.core) unlockAchievement("core-returned");
+      toast(it.title+" — yours again for "+price+" smriti. It comes back all at once, like weather.");
+    }
+    bbResolve(LINES[it.mood].accept.replace("Go home safe.","Take care of it this time."),
+      "Bought for "+price+" smriti. Purse: "+bb.purse+" smriti.");
+  }
+  $("bbRange").addEventListener("input",function(e){
+    $("bbVal").textContent=e.target.value;
+    $("bbCounterBtn").textContent="Offer "+e.target.value;
+  });
+  $("bbAcceptBtn").addEventListener("click",function(){
+    if(!bb||!bb.cur||bb.cur.resolved||bb.over) return;
+    bbBuy(bb.cur.ask);
+  });
+  $("bbRefuseBtn").addEventListener("click",function(){
+    if(!bb||!bb.cur||bb.cur.resolved||bb.over) return;
+    var it=bb.cur.item; it.passed=true;
+    toast("You walk away from “"+it.title+"”. "+it.keeper+" puts it back on the shelf, slowly.");
+    bbResolve(LINES[it.mood].refuse, "Left on the shelf. Purse still "+bb.purse+" smriti.");
+  });
+  $("bbCounterBtn").addEventListener("click",function(){
+    if(!bb||!bb.cur||bb.cur.resolved||bb.over) return;
+    var it=bb.cur.item, offer=+$("bbRange").value;
+    if(offer>bb.purse){ toast("You cannot offer "+offer+" from a purse of "+bb.purse+". The keepers can count; it is their whole job."); return; }
+    if(offer>=it.floor){ bbBuy(offer); return; }
+    bb.cur.rounds++;
+    var insulting = offer < it.floor*0.7;
+    bb.cur.mood -= insulting?2:1;
+    bbDrawMood();
+    if(bb.cur.mood<=0){
+      it.passed=true;
+      toast(it.keeper+" brings the shutter down. “"+it.title+"” stays on the shelf.");
+      bbResolve(LINES[it.mood].leave, "Priced too low, too often. The shutter is down and the rain is thinning.");
+      return;
+    }
+    var step = it.mood==="soft"?0.55 : it.mood==="playful"?0.45 : 0.3;
+    var lowered=Math.max(it.floor, bb.cur.ask-Math.max(1,Math.ceil((bb.cur.ask-it.floor)*step)));
+    bb.cur.ask=lowered;
+    bbSay(LINES[it.mood].greedy[Math.min(bb.cur.rounds-1,LINES[it.mood].greedy.length-1)]+
+      " "+LINES[it.mood].counter.split("{p}").join(lowered));
+    $("bbAskLabel").textContent=lowered+" smriti";
+    $("bbAcceptBtn").textContent="Pay "+lowered;
+    $("bbAcceptBtn").disabled = lowered>bb.purse;
+    var range=$("bbRange");
+    range.max=lowered-1;
+    if(+range.value>=lowered) range.value=lowered-1;
+    $("bbVal").textContent=range.value;
+    $("bbCounterBtn").textContent="Offer "+range.value;
+    $("bbNote").textContent="Their patience is "+moodWord(bb.cur.mood).toLowerCase()+". Lowball again and the shutter may come down.";
+  });
+  function buybackEnding(){
+    var soldCount=Object.keys(state.sold).length;
+    var coreBack=!!campaign.recovered["voice"];
+    var coreSold=!!state.sold["voice"];
+    if(soldCount>0 && bb.recoveredCount>=Math.ceil(soldCount*0.7) && (!coreSold||coreBack))
+      return { id:"n2-whole", title:"Whole again, mostly",
+        text:"You walk the wet planks with your jhola heavy and your head full of returning weather. Not everything came back — some of it you chose to leave — but what matters most is yours again, and it cost exactly what regret costs." };
+    if(bb.waresCount>=2 || (bb.recoveredCount>0 && bb.waresCount>=1))
+      return { id:"n2-patched", title:"Patched with other people's weather",
+        text:"You did not recover everything. Instead your jhola holds an extra hour, a borrowed laugh, a little courage — other people's leavings, stitched into the gaps. It is not the life you sold. It might be an interesting one." };
+    return { id:"n2-shelves", title:"Still on their shelves",
+      text:"The rain thins and the keepers begin packing up, your memories among the stock. They are safe there, labelled and loved, which is its own kind of loss. Some nights you come back just to look at the window." };
+  }
+  function endBuyback(){
+    if(!bb||bb.over) return;
+    bb.over=true;
+    campaign.night2Done=true;
+    state.rain=18; setRainGain();
+    var e=buybackEnding();
+    unlockEnding(e.id);
+    $("bbKicker").textContent="The rain thins";
+    $("bbName").textContent="Night II is over";
+    $("bbWants").textContent=e.title;
+    $("bbWho").textContent="The haat says";
+    bbSay(e.text);
+    $("bbControls").hidden=true;
+    $("bbOutcome").hidden=true;
+    $("bbNote").textContent="Dawn is coming, and with it the keepers' offer. Night III is open below.";
+    var bought=bb.items.filter(function(it){return it.bought;});
+    var r=$("bbReceipt");
+    r.innerHTML="<h3>"+esc(e.title)+"</h3><p class='r-sub'>Ledger from the buy-back · the night it rained again</p>"+
+      (bought.length? "<h4>Carried home in your jhola</h4><table>"+bought.map(function(it){
+        return "<tr><td>"+esc(it.title)+"<br><small style='color:var(--muted)'>from "+esc(it.keeper)+"</small></td><td>"+it.boughtFor+" smriti</td></tr>";
+      }).join("")+"</table>" : "<p style='text-align:center;color:var(--muted)'>You bought nothing back. The window-shopping was free; it did not feel free.</p>")+
+      "<table style='margin-top:16px'><tr><td><strong>Spent</strong></td><td>"+bb.spent+" smriti</td></tr>"+
+      "<tr><td>Left in your purse</td><td>"+bb.purse+" smriti</td></tr></table>"+
+      "<p class='fortune'>“"+esc(e.text)+"”</p>"+
+      "<div class='receipt-actions'><button class='btn btn-primary btn-small' id='toNight3Btn' type='button'>Night III: the tenth stall ↓</button></div>";
+    r.classList.add("show");
+    renderBuybackStalls(); renderAll(); buildFinale();
+    r.scrollIntoView({behavior:"smooth",block:"center"});
+    toast(e.title+".");
+    $("toNight3Btn").addEventListener("click",function(){
+      document.getElementById("finale").scrollIntoView({behavior:"smooth"});
+    });
+  }
+  $("bbEndBtn").addEventListener("click",endBuyback);
+
+  /* ---------- Night III: the tenth stall ---------- */
+  function resetCampaignProgress(){
+    campaign.night1Done=false; campaign.night2Done=false; campaign.night3Done=false;
+    campaign.recovered={}; campaign.waresBought={}; campaign.fate=null; campaign.bbSpent=0;
+    $("buybackGame").hidden=true; $("buybackLocked").hidden=false;
+    $("finaleGame").hidden=true; $("finaleLocked").hidden=false;
+    $("epilogue").hidden=true;
+    Array.prototype.forEach.call(document.querySelectorAll(".fate"),function(b){ b.classList.remove("chosen"); });
+  }
+  function campaignStats(){
+    var sold=Object.keys(state.sold).length;
+    var recovered=Object.keys(campaign.recovered).length;
+    var wares=Object.keys(campaign.waresBought).length;
+    var seals=Object.keys(campaign.achievements).length;
+    return [
+      { n:sold, l:"memories sold" },
+      { n:recovered, l:"memories recovered" },
+      { n:wares, l:"impossible things bought" },
+      { n:seals, l:"seals of the haat" }
+    ];
+  }
+  function buildFinale(){
+    $("finaleLocked").hidden=true;
+    $("finaleGame").hidden=false;
+    $("campaignStats").innerHTML=campaignStats().map(function(s){
+      return '<div class="stat"><div class="n">'+s.n+'</div><div class="l">'+esc(s.l)+'</div></div>';
+    }).join("");
+    renderChapters();
+  }
+  var FATES = {
+    leave:{ id:"n3-leave", title:"The one who never looks up",
+      text:function(){
+        var core = campaign.recovered["voice"] ? "On the way down you hum nothing, say nothing — you just listen to your name the way she said it, all the way to the wet street."
+          : state.sold["voice"] ? "On the way down you try once more to hear your name the way she said it. There is only rain. You decide the street below is enough, and mostly, it is."
+          : "You kept the voice through every night the haat offered. On the way down it says your name once, approvingly.";
+        return ["The rickshaw bells fade into morning traffic. "+core,
+          "When it rains now, you make tea and stay in. Somewhere above the clouds a stall packs up without you, and that is exactly the arrangement you chose. Home, finally, is a place you do not have to buy back."];
+      } },
+    stay:{ id:"n3-stay", title:"The tenth keeper",
+      text:function(){
+        return ["You hang the canopy yourself. It fits your hands like it was measured — because it was, on the first night, while you were busy pricing your life.",
+          "By next monsoon there is a tenth stall above the Buriganga, and a keeper who haggles gently, never lowballs a stranger, and keeps one shelf permanently empty, for whatever they will one day need to buy back."];
+      } },
+    share:{ id:"n3-share", title:"The stall that gives back",
+      text:function(){
+        var wares=Object.keys(campaign.waresBought).length;
+        return ["The keepers laugh, then stop laughing. Your stall sells memories back at the price they were bought for — no markup, no shutter, no games. "+(wares?"You stock it first with the impossible things you carried home.":"You stock it first with your own patience."),
+          "It should not work. It works the way rain works: slowly, and on everyone. Stranded strangers leave with their lives intact, and the haat — upside down, right side up, whatever the weather — is never quite the same market again."];
+      } }
+  };
+  function campaignLedgerText(){
+    var lines=["HAAT হাট · উল্টো — the three-night ledger",""];
+    lines.push("Night I — sold:");
+    MEMORIES.forEach(function(m){
+      if(state.sold[m.id]) lines.push("• "+m.title+" → "+state.sold[m.id].keeper+" — "+state.sold[m.id].price+" smriti"+(campaign.recovered[m.id]?" (recovered Night II for "+campaign.recovered[m.id]+" smriti)":""));
+    });
+    lines.push("","Still yours:");
+    MEMORIES.forEach(function(m){ if(!state.sold[m.id]||campaign.recovered[m.id]) lines.push("• "+m.title); });
+    var wares=WARES.filter(function(w){return campaign.waresBought[w.id];});
+    if(wares.length){ lines.push("","Impossible things in your jhola:");
+      wares.forEach(function(w){ lines.push("• "+w.title+" — "+campaign.waresBought[w.id]+" smriti"); }); }
+    lines.push("","Earned Night I: "+state.earned+" smriti (fare "+FARE+")",
+      "Spent Night II: "+campaign.bbSpent+" smriti",
+      "Seals earned: "+Object.keys(campaign.achievements).length+" of "+ACHIEVEMENTS.length,
+      "Endings found: "+Object.keys(campaign.endings).length+" of "+ALL_ENDINGS.length);
+    if(campaign.fate) lines.push("","Final fate: "+FATES[campaign.fate].title);
+    return lines.join("\n");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".fate"),function(btn){
+    btn.addEventListener("click",function(){
+      var fate=btn.getAttribute("data-fate");
+      campaign.fate=fate;
+      campaign.night3Done=true;
+      unlockEnding(FATES[fate].id);
+      unlockAchievement("three-nights");
+      Array.prototype.forEach.call(document.querySelectorAll(".fate"),function(b){
+        b.classList.toggle("chosen", b===btn);
+      });
+      state.rain=0; setRainGain();
+      buildFinale();
+      var e=$("epilogue");
+      e.innerHTML="<h3>"+esc(FATES[fate].title)+"</h3>"+
+        FATES[fate].text().map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+
+        "<button class='btn btn-primary btn-small' id='dlCampaign' type='button'>Download the three-night ledger</button>"+
+        "<button class='btn btn-ghost btn-small' id='copyCampaign' type='button'>Copy ledger</button>"+
+        "<button class='btn btn-ghost btn-small' id='replayCampaign' type='button'>Play the three nights again</button>";
+      e.hidden=false;
+      renderChapters(); renderTrophies();
+      e.scrollIntoView({behavior:"smooth",block:"center"});
+      toast(FATES[fate].title+".");
+      $("dlCampaign").addEventListener("click",function(){
+        var blob=new Blob([campaignLedgerText()],{type:"text/plain;charset=utf-8"});
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob); a.download="ulto-haat-three-nights.txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+      });
+      $("copyCampaign").addEventListener("click",function(){
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(campaignLedgerText()).then(
+            function(){ toast("Ledger copied. Three nights, one page."); },
+            function(){ toast("Copy failed here — the download button works."); });
+        } else toast("Copy is not available here — the download button works.");
+      });
+      $("replayCampaign").addEventListener("click",function(){
+        resetCampaignProgress();
+        resetNight();
+        toast("The rain stops again. Three nights, from the top — seals and endings you found stay found.");
+      });
+    });
+  });
+
+  /* ---------- Rain canvas (fading as customers leave) ---------- */
+  var canvas=$("rain"), ctx=canvas.getContext("2d"), drops=[], W=0, H=0;
+  var reduced=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sizeCanvas(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  sizeCanvas(); window.addEventListener("resize",sizeCanvas);
+  function makeDrop(anywhere){
+    return { x:Math.random()*(W+200)-100, y:anywhere?Math.random()*H:-30,
+             len:12+Math.random()*20, sp:9+Math.random()*9, drift:2.2 };
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    var target=reduced?0:Math.round(state.rain*2.2);
+    while(drops.length<target) drops.push(makeDrop(true));
+    if(drops.length>target) drops.length=target;
+    ctx.strokeStyle="rgba(165,215,240,.45)"; ctx.lineWidth=1.1; ctx.lineCap="round";
+    ctx.beginPath();
+    for(var i=0;i<drops.length;i++){
+      var d=drops[i];
+      ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-d.drift, d.y+d.len);
+      d.y+=d.sp; d.x-=d.drift*0.55;
+      if(d.y>H+30){ drops[i]=makeDrop(false); }
+    }
+    ctx.stroke();
+    requestAnimationFrame(tick);
+  }
+  if(!reduced) requestAnimationFrame(tick);
+
+  /* ---------- Rain sound (synthesised, no audio file) ---------- */
+  var audioCtx=null, rainGain=null, soundOn=false;
+  function setRainGain(){
+    if(rainGain && audioCtx){
+      rainGain.gain.setTargetAtTime(soundOn ? 0.02+(state.rain/100)*0.11 : 0, audioCtx.currentTime, 0.25);
+    }
+  }
+  $("soundBtn").addEventListener("click",function(){
+    if(!audioCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC){ toast("This browser keeps its rain silent."); return; }
+      audioCtx=new AC();
+      var len=audioCtx.sampleRate*2;
+      var buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+      var data=buffer.getChannelData(0), last=0;
+      for(var i=0;i<len;i++){
+        var white=Math.random()*2-1;
+        last=(last+0.03*white)/1.03;
+        data[i]=last*3.2;
+      }
+      var src=audioCtx.createBufferSource(); src.buffer=buffer; src.loop=true;
+      var filter=audioCtx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=1400;
+      rainGain=audioCtx.createGain(); rainGain.gain.value=0;
+      src.connect(filter); filter.connect(rainGain); rainGain.connect(audioCtx.destination);
+      src.start();
+    }
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    soundOn=!soundOn;
+    setRainGain();
+    this.setAttribute("aria-pressed", soundOn?"true":"false");
+    $("soundLabel").textContent=soundOn?"Silence the rain":"Hear the rain fade";
+    var waves=this.querySelector(".sound-waves");
+    if(waves) waves.setAttribute("opacity", soundOn?"1":".35");
+    toast(soundOn?"Rain, already stopping. It thins with every customer who leaves.":"The rain goes quiet. The stall stays.");
+  });
+
+  renderTrophies();
+  renderCustomList();
+  startCustomer(0);
+})();
+</script>
+</body>
+</html>
