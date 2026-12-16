@@ -12,6 +12,7 @@ Each project lives in its own folder and is meant to be opened, played with, and
 - [Play NEON VESPER: PROTOCOL MIRAGE](https://shourov735.github.io/imaginary-projects/neon-vesper-protocol-mirage/)
 - [Play BRISHTI RUN](https://shourov735.github.io/imaginary-projects/brishti-run/)
 - [Play Island Zero](https://shourov735.github.io/imaginary-projects/island-zero/)
+- [Play TONG](https://shourov735.github.io/imaginary-projects/tong/)
 
 ## Projects
 
@@ -21,6 +22,7 @@ Each project lives in its own folder and is meant to be opened, played with, and
 | [NEON VESPER: PROTOCOL MIRAGE](./neon-vesper-protocol-mirage/) | A high-tech, gritty twin-stick action/shooter/RPG across eight districts — Neon Vesper, Chrome Drifter, Synth-Null, Cyber-Relic, Volt & Ash, Protocol: Mirage, Sub-Zero Sector, and Iron Mirage. Classes, augments, a black market, a Humanity meter, and a mech named after your worst day. | Playable prototype |
 | [BRISHTI RUN (বৃষ্টি রান)](./brishti-run/) | A Three.js driving game: Dhaka's last yellow taxi on a rain-slick elevated expressway at midnight. Pick up stranded passengers, near-miss traffic for cha-nitro, honk rickshaws aside, and race checkpoints from Farmgate toward Jatrabari. | Playable prototype |
 | [Island Zero](./island-zero/) | Md. Shourov's offline 3D battle royale, built with the Godot engine — single-player against AI bots on a shrinking island. Loot, fight, and be the last one standing. This folder is the Godot Web export; the game source is not in this repo. | Playable web build |
+| [TONG (টং) — The Last Cha Stall](./tong/) | A 7-day tea-stall management game: your uncle's Dhaka tong needs ৳2,000 rent in seven days or the BeanBros coffee chain takes the corner. Morning bazaar, perfect pours, regulars, upgrades, and a different Dhaka every day. | Playable prototype |
 
 ## Adding a new imaginary project
 

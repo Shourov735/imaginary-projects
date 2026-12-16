@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; Brishti Run, a Three.js night-taxi driving game through rainy Dhaka; or Island Zero, a Godot 3D battle royale against AI bots." />
+<meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; Brishti Run, a Three.js night-taxi driving game through rainy Dhaka; Island Zero, a Godot 3D battle royale against AI bots; or Tong, a 7-day Dhaka cha-stall management game." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E" />
 <title>Imaginary Projects — Pick a Game</title>
 <style>
@@ -48,6 +48,7 @@
   .card.neon:hover,.card.neon:focus-visible{border-color:rgba(255,42,109,.65);box-shadow:0 18px 44px rgba(255,42,109,.16)}
   .card.brishti:hover,.card.brishti:focus-visible{border-color:rgba(255,210,63,.7);box-shadow:0 18px 44px rgba(255,210,63,.15)}
   .card.island:hover,.card.island:focus-visible{border-color:rgba(52,211,153,.7);box-shadow:0 18px 44px rgba(52,211,153,.15)}
+  .card.tong:hover,.card.tong:focus-visible{border-color:rgba(251,146,60,.7);box-shadow:0 18px 44px rgba(251,146,60,.15)}
   .art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0e1320}
   .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .card:hover .art img{transform:scale(1.04)}
@@ -56,7 +57,7 @@
     font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     background:rgba(5,8,14,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);
   }
-  .ulto .badge{color:var(--amber)} .neon .badge{color:var(--pink)} .brishti .badge{color:#ffd23f} .island .badge{color:#34d399}
+  .ulto .badge{color:var(--amber)} .neon .badge{color:var(--pink)} .brishti .badge{color:#ffd23f} .island .badge{color:#34d399} .tong .badge{color:#fb923c}
   .key{
     position:absolute;top:14px;right:14px;width:34px;height:34px;display:grid;place-items:center;
     border-radius:10px;background:rgba(5,8,14,.78);border:1px solid rgba(255,255,255,.18);
@@ -64,7 +65,7 @@
   }
   .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
   h2{margin:0;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.12;letter-spacing:-.01em}
-  .ulto h2 .accent{color:var(--amber)} .neon h2 .accent{color:var(--pink)} .brishti h2 .accent{color:#ffd23f} .island h2 .accent{color:#34d399}
+  .ulto h2 .accent{color:var(--amber)} .neon h2 .accent{color:var(--pink)} .brishti h2 .accent{color:#ffd23f} .island h2 .accent{color:#34d399} .tong h2 .accent{color:#fb923c}
   .desc{margin:0;color:var(--muted);line-height:1.6}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
   .tags li{
@@ -75,7 +76,7 @@
     margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;
     font-weight:800;font-size:1.05rem;
   }
-  .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f} .island .play{color:#34d399}
+  .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f} .island .play{color:#34d399} .tong .play{color:#fb923c}
   .play .arrow{transition:transform .18s ease}
   .card:hover .play .arrow{transform:translateX(5px)}
   footer{margin-top:clamp(30px,5vw,48px);text-align:center;color:var(--muted);font-size:.95rem;line-height:1.7}
@@ -96,7 +97,7 @@
   <header>
     <span class="kicker">Imaginary Projects · কাল্পনিক প্রকল্প</span>
     <h1>Which game do<br />you want to <span class="bn">play?</span></h1>
-    <p class="question">Four worlds in one collection. <strong>Pick one</strong> — the market above the rain, the districts below the neon, the taxi through the storm, or the island where only one walks away.</p>
+    <p class="question">Five worlds in one collection. <strong>Pick one</strong> — the market above the rain, the districts below the neon, the taxi through the storm, the island where only one walks away, or the cha stall that must not fall.</p>
   </header>
 
   <section class="games" aria-label="Choose a game">
@@ -163,11 +164,27 @@
         <span class="play">Play Island Zero <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
+
+    <a class="card tong" href="./tong/" aria-label="Play Tong, The Last Cha Stall">
+      <div class="art">
+        <img src="./tong/assets/dawn-stall.webp" alt="A beloved Dhaka cha stall at dawn, kettle steaming as the city wakes" loading="eager" />
+        <span class="badge">Game 05 · Management / Cha</span>
+        <span class="key" aria-hidden="true">5</span>
+      </div>
+      <div class="body">
+        <h2>TONG <span class="accent">টং</span></h2>
+        <p class="desc">Your uncle's beloved Dhaka cha stall needs ৳2,000 rent in seven days — or the BeanBros coffee chain takes the corner. Work the morning bazaar, build each cup, hit the perfect pour, and keep the regulars coming through rain, load-shedding and Eid rush.</p>
+        <ul class="tags">
+          <li>7 days</li><li>8 recipes</li><li>6 regulars</li><li>6 endings</li><li>Keyboard / touch</li>
+        </ul>
+        <span class="play">Play Tong <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </section>
 
   <footer>
     <p>Imaginary Projects by <a href="https://github.com/Shourov735">Md. Shourov</a> · <a href="https://github.com/Shourov735/imaginary-projects">Source on GitHub</a></p>
-    <p class="hint">Tip: press <strong>1</strong>–<strong>4</strong> on your keyboard to jump straight into a game. More imaginary worlds will move in here over time.</p>
+    <p class="hint">Tip: press <strong>1</strong>–<strong>5</strong> on your keyboard to jump straight into a game. More imaginary worlds will move in here over time.</p>
   </footer>
 </main>
 <script>
@@ -177,6 +194,7 @@
     if (event.key === '2') window.location.href = './neon-vesper-protocol-mirage/';
     if (event.key === '3') window.location.href = './brishti-run/';
     if (event.key === '4') window.location.href = './island-zero/';
+    if (event.key === '5') window.location.href = './tong/';
   });
 </script>
 </body>
