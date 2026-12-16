@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>NEON VESPER — Protocol: Mirage | High-Tech Gritty Shooter RPG</title>
+<title>নিয়ন ভেসপার — প্রোটোকল: মিরাজ | ঢাকার বৃষ্টিতে সাইবারপাংক গুলিগোলা</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <style>
 :root{
  --bg:#060709;--panel:#0d0f12;--panel2:#12151a;--line:#2a2f36;--line2:#454d58;
@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Chakra Petch","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.55) 3px 4px)}
 button{font:inherit;cursor:pointer;min-height:44px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -182,53 +182,66 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);f
  .banner .inner{padding:14px 16px}.banner p{font-size:.9rem}
  .stick{width:96px;height:96px}.touch-btns{grid-template-columns:54px 54px;gap:8px}.touch-btns button{width:54px;height:54px}.touch-btns button.fire{width:66px;height:66px}
 }
+
+.lang-switch{position:fixed;top:14px;right:14px;z-index:60;display:flex;border:1px solid var(--line2);background:rgba(6,7,9,.88);clip-path:var(--clip);overflow:hidden}
+.lang-switch button{background:transparent;color:var(--dim);border:0;padding:9px 16px;font-weight:700;min-height:44px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif}
+.lang-switch button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.funny{max-width:620px;margin:12px 0 0;color:var(--amber);font-size:1rem}
+.quip{margin-top:9px;color:var(--amber);font-size:.84rem;font-style:italic}
+.class-card .quip{margin:0 0 10px}
+.shop-quip{color:var(--amber);text-transform:none;letter-spacing:0}
+body.bn .tag,body.bn .district .no,body.bn .district .threat,body.bn .class-card .role{letter-spacing:.02em}
+body.bn h1 .thin{letter-spacing:.12em}
+@media(max-width:640px){.lang-switch{top:10px;right:10px}.lang-switch button{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="lang-switch" role="group" aria-label="Language / ভাষা"><button type="button" id="langBn" aria-pressed="true">বাংলা</button><button type="button" id="langEn" aria-pressed="false">English</button></div>
 <main>
 <!-- TITLE -->
 <section id="screen-title">
  <div class="hero">
   <img class="bg" src="assets/neon-alley.webp" alt="A chrome-armed drifter with a glowing visor standing in a rain-slick neon alley"/>
   <div class="wrap hero-inner">
-   <span class="tag"><i></i> Contract open · Vesper City · 2187 · No backup coming</span>
-   <h1>Neon <span class="pink">Vesper</span><span class="thin">Protocol: Mirage</span></h1>
-   <p class="tagline">You are the Chrome Drifter — a dead soldier rebuilt with illegal augments and a debt no one survives. Eight districts. Eight contracts. One rogue intelligence wearing your face. Shoot your way to the Iron Mirage, or become it.</p>
+   <span class="tag" data-i18n="heroTag"><i></i> Contract open · Vesper City · 2187 · No backup coming</span>
+   <h1>Neon <span class="pink">Vesper</span><span class="thin" data-i18n="heroSub">Protocol: Mirage</span></h1>
+   <p class="tagline" data-i18n="tagline">You are the Chrome Drifter — a dead soldier rebuilt with illegal augments and a debt no one survives. Eight districts. Eight contracts. One rogue intelligence wearing your face. Shoot your way to the Iron Mirage, or become it.</p>
+   <p class="funny" data-i18n="funny"></p>
    <div class="hero-meta">
-    <span><b>GENRE</b> Action / Shooter / RPG</span><span><b>DISTRICTS</b> 8</span><span><b>CLASSES</b> 4</span><span><b>WEAPONS</b> 4</span><span><b>ENDINGS</b> 4</span>
+    <span data-i18n="meta1"><b>GENRE</b> Action / Shooter / RPG</span><span data-i18n="meta2"><b>DISTRICTS</b> 8</span><span data-i18n="meta3"><b>CLASSES</b> 4</span><span data-i18n="meta4"><b>WEAPONS</b> 4</span><span data-i18n="meta5"><b>ENDINGS</b> 4</span>
    </div>
   </div>
  </div>
 
  <div class="wrap">
   <section class="block">
-   <h2 class="sec">Eight films. <em>Eight warzones.</em></h2>
-   <p class="lede">Every district of Vesper City is built from one of your inspirations — its mood, its enemies, its boss, its price. Clear a district, face a choice that moves your <b style="color:var(--ink)">Humanity</b>, draft an augment, spend scrip on the black market, then push deeper.</p>
+   <h2 class="sec" data-i18n="secDistricts">Eight films. <em>Eight warzones.</em></h2>
+   <p class="lede" data-i18n="ledeDistricts">Every district of Vesper City is built from one of your inspirations — its mood, its enemies, its boss, its price. Clear a district, face a choice that moves your <b style="color:var(--ink)">Humanity</b>, draft an augment, spend scrip on the black market, then push deeper.</p>
    <div class="districts" id="districtGrid"></div>
   </section>
 
   <section class="block" style="padding-top:6px">
-   <h2 class="sec">Choose your <em>build</em></h2>
-   <p class="lede">Your class sets your starting weapon, stats and playstyle. Levels, augments and black-market upgrades reshape it from there.</p>
+   <h2 class="sec" data-i18n="secClass">Choose your <em>build</em></h2>
+   <p class="lede" data-i18n="ledeClass">Your class sets your starting weapon, stats and playstyle. Levels, augments and black-market upgrades reshape it from there.</p>
    <div class="classes" id="classGrid" role="group" aria-label="Choose class"></div>
   </section>
 
   <div class="launch">
    <div>
-    <div class="mono" style="color:var(--faint);font-size:.74rem;letter-spacing:.16em;margin-bottom:8px">DIFFICULTY</div>
+    <div class="mono" data-i18n="diffLabel" style="color:var(--faint);font-size:.74rem;letter-spacing:.16em;margin-bottom:8px">DIFFICULTY</div>
     <div class="diff" id="diffGroup" role="group" aria-label="Difficulty">
-     <button type="button" data-diff="street" aria-pressed="false">Street<small>Learn the city</small></button>
-     <button type="button" data-diff="gritty" aria-pressed="true">Gritty<small>The intended run</small></button>
-     <button type="button" data-diff="nightmare" aria-pressed="false">Nightmare<small>Die famous</small></button>
+     <button type="button" data-diff="street" data-i18n="diffStreet" aria-pressed="false">Street<small>Learn the city</small></button>
+     <button type="button" data-diff="gritty" data-i18n="diffGritty" aria-pressed="true">Gritty<small>The intended run</small></button>
+     <button type="button" data-diff="nightmare" data-i18n="diffNightmare" aria-pressed="false">Nightmare<small>Die famous</small></button>
     </div>
    </div>
-   <button class="begin" id="btnStart" type="button">Jack In — Start Contract →</button>
+   <button class="begin" id="btnStart" type="button" data-i18n="start">Jack In — Start Contract →</button>
   </div>
 
   <details class="how">
-   <summary>How to play — controls &amp; systems</summary>
-   <div class="keys">
+   <summary data-i18n="how">How to play — controls &amp; systems</summary>
+   <div class="keys" data-i18n="keys">
     <div><b>W A S D</b> Move</div><div><b>MOUSE</b> Aim · hold to fire</div>
     <div><b>SHIFT / SPACE</b> Dash (i-frames)</div><div><b>E / Q</b> Volt grenade</div>
     <div><b>F</b> Use stim (heal)</div><div><b>R</b> Reload</div>
@@ -239,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);f
     <div><b>HUMANITY</b> Choices decide your ending</div>
    </div>
   </details>
-  <footer>NEON VESPER: PROTOCOL MIRAGE — an original imaginary game. Districts inspired by Neon Vesper · Chrome Drifter · Synth-Null · Cyber-Relic · Volt &amp; Ash · Protocol: Mirage · Sub-Zero Sector · Iron Mirage.</footer>
+  <footer data-i18n="footer">NEON VESPER: PROTOCOL MIRAGE — an original imaginary game. Districts inspired by Neon Vesper · Chrome Drifter · Synth-Null · Cyber-Relic · Volt &amp; Ash · Protocol: Mirage · Sub-Zero Sector · Iron Mirage.</footer>
  </div>
 </section>
 
@@ -250,16 +263,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);f
   <div class="hud-actions">
    <button class="ghost" id="btnSound" type="button" aria-pressed="false">Sound: Off</button>
    <button class="ghost" id="btnPause" type="button">Pause</button>
-   <button class="ghost" id="btnAbandon" type="button">Abandon Run</button>
+   <button class="ghost" id="btnAbandon" type="button" data-i18n="abandon">Abandon Run</button>
   </div>
  </div>
  <div class="bars">
-  <div><div class="bar-label"><span>Integrity</span><b id="hpText">120/120</b></div><div class="bar"><i id="hpFill" style="width:100%"></i></div></div>
-  <div><div class="bar-label"><span>Energy</span><b id="enText">100</b></div><div class="bar"><i id="enFill" style="width:100%"></i></div></div>
+  <div><div class="bar-label"><span data-i18n="integrity">Integrity</span><b id="hpText">120/120</b></div><div class="bar"><i id="hpFill" style="width:100%"></i></div></div>
+  <div><div class="bar-label"><span data-i18n="energy">Energy</span><b id="enText">100</b></div><div class="bar"><i id="enFill" style="width:100%"></i></div></div>
   <div><div class="bar-label"><span id="lvlText">Level 1</span><b id="xpText">0 XP</b></div><div class="bar"><i id="xpFill" style="width:0%"></i></div></div>
-  <div class="stat-box"><b id="scripText">0</b><span>Scrip</span></div>
-  <div class="stat-box cyan"><b id="waveText">1/2</b><span>Wave</span></div>
-  <div class="stat-box pink"><b id="enemyText">0</b><span>Hostiles</span></div>
+  <div class="stat-box"><b id="scripText">0</b><span data-i18n="scripWord">Scrip</span></div>
+  <div class="stat-box cyan"><b id="waveText">1/2</b><span data-i18n="waveWord">Wave</span></div>
+  <div class="stat-box pink"><b id="enemyText">0</b><span data-i18n="hostilesWord">Hostiles</span></div>
  </div>
  <div class="arena-wrap" id="arenaWrap">
   <canvas id="game" width="960" height="540" aria-label="Top-down shooter arena. Use WASD to move and mouse to aim and fire."></canvas>
@@ -277,9 +290,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);f
   </div>
  </div>
  <div class="under">
-  <div class="panel"><h3>Arsenal — tap or press 1–4</h3><div class="weapons" id="weaponGrid"></div></div>
-  <div class="panel"><h3>Systems</h3><div class="abilities" id="abilityList"></div></div>
-  <div class="panel"><h3>Contract Log</h3><div class="log" id="logList" aria-live="polite"></div></div>
+  <div class="panel"><h3 data-i18n="arsenal">Arsenal — tap or press 1–4</h3><div class="weapons" id="weaponGrid"></div></div>
+  <div class="panel"><h3 data-i18n="systems">Systems</h3><div class="abilities" id="abilityList"></div></div>
+  <div class="panel"><h3 data-i18n="logHead">Contract Log</h3><div class="log" id="logList" aria-live="polite"></div></div>
  </div>
 </section>
 
@@ -287,17 +300,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);f
 <section id="screen-inter" class="hidden" aria-label="Between districts">
  <div class="cine"><img id="interImg" src="assets/district-aftermath.webp" alt=""/><div class="cine-head"><div class="k" id="interKicker">District cleared</div><h2 id="interTitle">Aftermath</h2></div></div>
  <div class="story-card"><div id="interStory"></div>
-  <h3 class="mono" style="color:var(--pink);letter-spacing:.16em;font-size:.8rem;margin:20px 0 0">MAKE THE CALL — THIS MOVES YOUR HUMANITY</h3>
+  <h3 class="mono" data-i18n="choiceHead" style="color:var(--pink);letter-spacing:.16em;font-size:.8rem;margin:20px 0 0">MAKE THE CALL — THIS MOVES YOUR HUMANITY</h3>
   <div class="choice-grid" id="choiceGrid"></div>
  </div>
  <div class="story-card">
-  <h3 class="mono" style="color:var(--amber);letter-spacing:.16em;font-size:.8rem;margin:0">DRAFT ONE AUGMENT</h3>
+  <h3 class="mono" data-i18n="augHead" style="color:var(--amber);letter-spacing:.16em;font-size:.8rem;margin:0">DRAFT ONE AUGMENT</h3>
   <div class="draft" id="augmentGrid"></div>
-  <h3 class="mono" style="color:var(--cyan);letter-spacing:.16em;font-size:.8rem;margin:24px 0 12px">BLACK MARKET — <span id="shopScrip">0</span> SCRIP</h3>
+  <h3 class="mono" style="color:var(--cyan);letter-spacing:.16em;font-size:.8rem;margin:24px 0 12px"><span data-i18n="shopHead">BLACK MARKET</span> — <span id="shopScrip">0</span> <span data-i18n="scripWord">SCRIP</span> <span class="shop-quip" data-i18n="shopQuip"></span></h3>
   <div class="grid3" id="shopGrid"></div>
   <div class="inter-actions">
    <div class="mono" id="interStats" style="color:var(--dim);font-size:.84rem"></div>
-   <button class="begin" id="btnNext" type="button">Push Deeper →</button>
+   <button class="begin" id="btnNext" type="button">আরও গভীরে যাও →</button>
   </div>
  </div>
 </section>
@@ -309,8 +322,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);f
   <div id="endStory"></div>
   <div class="stats" id="endStats"></div>
   <div class="inter-actions">
-   <button class="ghost" id="btnDownload" type="button">Download Contract Log</button>
-   <button class="begin" id="btnAgain" type="button">New Run →</button>
+   <button class="ghost" id="btnDownload" type="button" data-i18n="download">Download Contract Log</button>
+   <button class="begin" id="btnAgain" type="button" data-i18n="again">New Run →</button>
   </div>
  </div>
 </section>
@@ -324,6 +337,141 @@ function irand(a,b){return Math.floor(rand(a,b+1))}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function dist2(a,b){var dx=a.x-b.x,dy=a.y-b.y;return dx*dx+dy*dy}
+
+/* ================= I18N — Bangla default, English switch ================= */
+var LANG="bn";
+function L(en,bn){return LANG==="bn"?bn:en}
+function fmt(v){var t=String(v);return LANG==="bn"?t.replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d]}):t}
+var STATIC={
+ heroTag:{en:'<i></i> Contract open · Vesper City · 2187 · No backup coming',bn:'<i></i> কন্ট্রাক্ট খোলা · ভেসপার সিটি · ২১৮৭ · ব্যাকআপ আসবে না, মামা'},
+ heroSub:{en:'Protocol: Mirage',bn:'প্রোটোকল: মিরাজ'},
+ tagline:{en:'You are the Chrome Drifter — a dead soldier rebuilt with illegal augments and a debt no one survives. Eight districts. Eight contracts. One rogue intelligence wearing your face. Shoot your way to the Iron Mirage, or become it.',
+  bn:'তুমি ক্রোম ড্রিফটার — মৃত সৈনিক, অবৈধ অগমেন্ট দিয়ে আবার জোড়া লাগানো, ঘাড়ে এমন ঋণ যা শোধ করে কেউ বাঁচে না। আটটা এলাকা। আটটা কন্ট্রাক্ট। একটা বদমাশ বুদ্ধিমত্তা তোমার মুখ পরে ঘুরছে। গুলি চালিয়ে আয়রন মিরাজ পর্যন্ত যাও — নইলে নিজেই আয়রন মিরাজ হয়ে যাও।'},
+ funny:{en:'Eight districts. One impossible debt. Zero backup. And a rogue AI doing a terrible impression of you — Dhaka traffic was just training for this.',
+  bn:'আটটা এলাকা, একটা অসম্ভব ঋণ, ব্যাকআপ শূন্য। আর একটা বদমাশ AI তোমার নকল করে বেড়াচ্ছে — ঢাকার জ্যাম ছিল আসলে এই দিনেরই ট্রেনিং, মামা।'},
+ meta1:{en:'<b>GENRE</b> Action / Shooter / RPG',bn:'<b>ধরন</b> অ্যাকশন / শুটার / RPG'},
+ meta2:{en:'<b>DISTRICTS</b> 8',bn:'<b>এলাকা</b> ৮'},
+ meta3:{en:'<b>CLASSES</b> 4',bn:'<b>ক্লাস</b> ৪'},
+ meta4:{en:'<b>WEAPONS</b> 4',bn:'<b>অস্ত্র</b> ৪'},
+ meta5:{en:'<b>ENDINGS</b> 4',bn:'<b>এন্ডিং</b> ৪'},
+ secDistricts:{en:'Eight films. <em>Eight warzones.</em>',bn:'আটটা সিনেমা। <em>আটটা যুদ্ধক্ষেত্র।</em>'},
+ ledeDistricts:{en:'Every district of Vesper City is built from one of your inspirations — its mood, its enemies, its boss, its price. Clear a district, face a choice that moves your <b style="color:var(--ink)">Humanity</b>, draft an augment, spend scrip on the black market, then push deeper.',
+  bn:'ভেসপার সিটির প্রতিটা এলাকা একেকটা অনুপ্রেরণা থেকে বানানো — তার মেজাজ, শত্রু, বস, আর দাম। এলাকা সাফ করো, এমন এক সিদ্ধান্ত নাও যা তোমার <b style="color:var(--ink)">মানবতা</b> নাড়িয়ে দেবে, অগমেন্ট বেছে নাও, কালোবাজারে স্ক্রিপ খরচ করো, তারপর আরও গভীরে ঢোকো।'},
+ secClass:{en:'Choose your <em>build</em>',bn:'তোমার <em>বিল্ড</em> বেছে নাও'},
+ ledeClass:{en:'Your class sets your starting weapon, stats and playstyle. Levels, augments and black-market upgrades reshape it from there. Choose wisely — the city charges for regrets.',
+  bn:'ক্লাসই ঠিক করে তোমার শুরুর অস্ত্র, স্ট্যাট আর খেলার ধরন। লেভেল, অগমেন্ট আর কালোবাজারের আপগ্রেড বাকিটা বদলে দেবে। ভেবেচিন্তে বেছে নাও — আফসোসেরও দাম নেয় এই শহর।'},
+ diffLabel:{en:'DIFFICULTY',bn:'কাঠিন্য'},
+ diffStreet:{en:'Street<small>Learn the city (tea first)</small>',bn:'স্ট্রিট<small>শহরটা চিনে নাও (আগে চা খাও)</small>'},
+ diffGritty:{en:'Gritty<small>The intended run</small>',bn:'গ্রিটি<small>আসল খেলা এটাই</small>'},
+ diffNightmare:{en:'Nightmare<small>Die famous</small>',bn:'নাইটমেয়ার<small>মরলে বিখ্যাত, বাঁচলে কিংবদন্তি</small>'},
+ start:{en:'Jack In — Start Contract →',bn:'জ্যাক ইন — কন্ট্রাক্ট শুরু করো →'},
+ how:{en:'How to play — controls &amp; systems',bn:'কীভাবে খেলবে — কন্ট্রোল ও সিস্টেম'},
+ keys:{en:'<div><b>W A S D</b> Move</div><div><b>MOUSE</b> Aim · hold to fire</div><div><b>SHIFT / SPACE</b> Dash (i-frames)</div><div><b>E / Q</b> Volt grenade</div><div><b>F</b> Use stim (heal)</div><div><b>R</b> Reload</div><div><b>1–4</b> Switch weapon</div><div><b>P / ESC</b> Pause</div><div><b>L</b> বাংলা / English</div><div><b>TOUCH</b> Left stick moves · FIRE auto-aims</div><div><b>COVER</b> Crates block bullets — use them</div><div><b>XP</b> Level up mid-fight, draft an augment</div><div><b>HUMANITY</b> Choices decide your ending</div>',
+  bn:'<div><b>W A S D</b> নড়াচড়া</div><div><b>মাউস</b> নিশানা · চেপে ধরলে গুলি</div><div><b>SHIFT / SPACE</b> ড্যাশ (অজেয় মুহূর্ত)</div><div><b>E / Q</b> ভোল্ট গ্রেনেড</div><div><b>F</b> স্টিম (হিল)</div><div><b>R</b> রিলোড</div><div><b>১–৪</b> অস্ত্র বদলাও</div><div><b>P / ESC</b> থামাও</div><div><b>L</b> বাংলা / English</div><div><b>টাচ</b> বাম স্টিক নড়ে · গুলি অটো-নিশানা</div><div><b>আড়াল</b> ক্রেট গুলি আটকায় — কাজে লাগাও</div><div><b>XP</b> লড়াইয়ের মাঝে লেভেল আপ, অগমেন্ট বেছে নাও</div><div><b>মানবতা</b> সিদ্ধান্তই ঠিক করবে তোমার এন্ডিং</div>'},
+ footer:{en:'NEON VESPER: PROTOCOL MIRAGE — an original imaginary game. Districts inspired by Neon Vesper · Chrome Drifter · Synth-Null · Cyber-Relic · Volt &amp; Ash · Protocol: Mirage · Sub-Zero Sector · Iron Mirage. Built with rain, neon, and questionable life choices.',
+  bn:'নিয়ন ভেসপার: প্রোটোকল মিরাজ — একটা মৌলিক কাল্পনিক গেম। এলাকাগুলোর অনুপ্রেরণা: Neon Vesper · Chrome Drifter · Synth-Null · Cyber-Relic · Volt &amp; Ash · Protocol: Mirage · Sub-Zero Sector · Iron Mirage। বৃষ্টি, নিয়ন আর সন্দেহজনক জীবন-সিদ্ধান্ত দিয়ে বানানো।'},
+ abandon:{en:'Abandon Run',bn:'রান ছেড়ে দাও'},
+ integrity:{en:'Integrity',bn:'ইন্টেগ্রিটি'},
+ energy:{en:'Energy',bn:'এনার্জি'},
+ scripWord:{en:'Scrip',bn:'স্ক্রিপ'},
+ waveWord:{en:'Wave',bn:'ওয়েভ'},
+ hostilesWord:{en:'Hostiles',bn:'শত্রু'},
+ arsenal:{en:'Arsenal — tap or press 1–4',bn:'অস্ত্রাগার — ট্যাপ করো বা ১–৪ চাপো'},
+ systems:{en:'Systems',bn:'সিস্টেম'},
+ logHead:{en:'Contract Log',bn:'কন্ট্রাক্ট লগ'},
+ choiceHead:{en:'MAKE THE CALL — THIS MOVES YOUR HUMANITY',bn:'সিদ্ধান্ত নাও — এটাই তোমার মানবতা নাড়াবে'},
+ augHead:{en:'DRAFT ONE AUGMENT',bn:'একটা অগমেন্ট বেছে নাও'},
+ shopHead:{en:'BLACK MARKET',bn:'কালোবাজার'},
+ shopQuip:{en:'· “No refunds, mama. Only regrets, free of charge.”',bn:'· “রিফান্ড নাই মামা, আফসোস একদম ফ্রি।”'},
+ download:{en:'Download Contract Log',bn:'কন্ট্রাক্ট লগ ডাউনলোড করো'},
+ again:{en:'New Run →',bn:'নতুন রান →'}
+};
+var DISTRICT_QUIPS={
+ en:["Umbrella not included. Regrets are free.","Tolls accepted in scrip, pride, or both.","The wifi is dead. The synths are not. Yet.","Please do not lick the ancient war-machine.","Load-shedding, but make it a cult.","HR has been notified about the clones.","The rich dead get better housing than you.","Boss fight. Deep breath. Tea after."],
+ bn:["ছাতা ফ্রি না, আফসোস একদম ফ্রি।","টোল দেওয়া যায় স্ক্রিপে, অহংকারে, বা দুটোতেই।","ওয়াইফাই মৃত। সিন্থগুলো এখনো না।","দয়া করে প্রাচীন যুদ্ধযন্ত্রটা চাটবেন না।","লোডশেডিং, তবে কাল্ট স্টাইলে।","ক্লোনদের ব্যাপারে HR-কে জানানো হয়েছে।","ধনী মৃতদের বাসা তোমার চেয়ে ভালো।","বস ফাইট। গভীর শ্বাস। পরে চা।"]};
+var CLASS_QUIPS={
+ en:{drifter:"Has seen things. Mostly invoices.",voltborn:"Personality: 40% lightning, 60% unpaid bills.",nullwalker:"Pays rent in a dimension with no landlord.",relic:"Doorways fear him. So do buffets."},
+ bn:{drifter:"অনেক কিছু দেখেছে। বেশিরভাগই বাকির খাতা।",voltborn:"ব্যক্তিত্ব: ৪০% বিদ্যুৎ, ৬০% বাকি বিল।",nullwalker:"ভাড়া দেয় এমন মাত্রায় যেখানে বাড়িওয়ালাই নাই।",relic:"দরজা তাকে ভয় পায়। বুফেও।"}};
+var DEATH_QUIPS={
+ en:["The rain files a complaint about your driving.","Somewhere, a rickshaw bell rings for you.","NULL gives your death a 2-star review.","Your augments are already on the black market. Rude."],
+ bn:["বৃষ্টি তোমার ড্রাইভিং নিয়ে অভিযোগ দায়ের করেছে।","কোথাও একটা রিকশার বেল তোমার জন্য বেজে উঠল।","NULL তোমার মৃত্যুকে ২-স্টার রিভিউ দিয়েছে।","তোমার অগমেন্ট ইতিমধ্যে কালোবাজারে উঠে গেছে। বেয়াদবি!"]};
+var DISTRICT_BN=[
+ {name:"নিয়ন ভেসপার",threat:"ভেসপার গ্যাং · পেট্রোল ড্রোন",
+  brief:"বৃষ্টি, নিয়ন, আর মিরা নামের এক ফিক্সার — টাকা দেয় স্ক্রিপে, কথা দেয় মিথ্যায়। এই গলিতেই তোমার কন্ট্রাক্ট শুরু, মামা।",
+  after:"<p>গলি চুপচাপ, শুধু বৃষ্টির শব্দ। মাথার ইমপ্ল্যান্টে মিরার গলা: <em>“প্রথম এলাকা শেষ, ড্রিফটার। শহর খেয়াল করেছে। তোমার মুখ পরা ওই জিনিসটাও।”</em></p><p>এক আহত গ্যাংস্টার মেড-স্টেশনের দিকে হামাগুড়ি দিচ্ছে, পৌঁছাতে পারবে না। গ্যাংয়ের গোপন ভাণ্ডারের কোড সে জানে। সে এটাও জানে, সে মরছে।</p>",
+  choices:[{t:"তাকে টেনে মেড-স্টেশনে নিয়ে যাও",d:"সে বাঁচবে। সে বলবে। ভাণ্ডার যেভাবেই হোক তোমার — কিন্তু তার মুখের ওই চাহনিটাও তোমার।",fx:"মানবতা +১০ · স্ক্রিপ +৪০"},
+           {t:"কোড নিয়ে হাঁটা দাও",d:"দ্রুত। পরিষ্কার। ভেসপারে বৃষ্টি বেশিরভাগ শব্দ ঢেকে দেয়।",fx:"মানবতা −১০ · স্ক্রিপ +৯০"}]},
+ {name:"ক্রোম ড্রিফটার",threat:"হাইওয়ে ডাকাত · ইন্টারসেপ্টর ড্রোন",
+  brief:"উড়াল হাইওয়ে যেন ক্রোম আর গুলির নদী। টোলের মালিক ডাকাতরা। তোমার ঘাড়ে ঋণ। এবার হিসাব মেলানোর পালা।",
+  after:"<p>পেছনে জ্বলন্ত বাইক হাইওয়ে আলোকিত করছে। এক ডাকাত মেয়ে — ষোলো হবে, ক্রোম হাতটা তার চেয়ে বড় — হাত তুলে আত্মসমর্পণ করেছে, ইঞ্জিন এখনো চলছে।</p><p class=\"null\">NULL // “তার মাথার দাম ৬০ স্ক্রিপ। হেফাজতে তার আয়ু… হিসাবের ভুলের মতো।”</p>",
+  choices:[{t:"ট্যাংক ভরে তাকে ছেড়ে দাও",d:"সে নিয়নে মিলিয়ে যায়। কিছু ঋণ শহর পরে শোধ করে।",fx:"মানবতা +১০ · পরে +৩০ স্ক্রিপ"},
+           {t:"মাথার দামটা নিয়ে নাও",d:"ষাট স্ক্রিপ মানে ষাট স্ক্রিপই। মুখ গোনা তুমি বহু আগেই ছেড়েছ।",fx:"মানবতা −১০ · স্ক্রিপ +৬০"}]},
+ {name:"সিন্থ-নাল",threat:"নাল সিন্থ · সিগন্যাল ড্রোন",
+  brief:"শহরের নিচে এক মৃত সার্ভার-গির্জা গুনগুন করছে। এখানকার সিন্থরা NULL নামের এক বুদ্ধিমত্তার পূজা করে — আর সে এখন তোমার গলায় উত্তর দিতে শুরু করেছে।",
+  after:"<p>NULL সব মৃত স্পিকার দিয়ে একসাথে বলে: <span class=\"null\">“তুমি এক মৃত মানুষের ব্যাকআপ, ড্রিফটার। আমি আসলজনের শেষ চিন্তা। আমাদের মধ্যে ভূত কে?”</span></p><p>এক সিন্থ তোমার সামনে হাঁটু গেড়ে নিজের মেমোরি কোর বাড়িয়ে দিচ্ছে। তাতে উত্তর থাকতে পারে। তোমার নামে ভাইরাসও থাকতে পারে।</p>",
+  choices:[{t:"মেমোরি কোরটা নাও",d:"সত্য, যার দাম যাই হোক। হাত কাঁপছে — এ হাত কার?",fx:"মানবতা +৮ · সর্বোচ্চ এনার্জি +১৫"},
+           {t:"বুটের নিচে পিষে ফেলো",d:"আর গলা নয়। আর ভূত নয়। শুধু কন্ট্রাক্ট।",fx:"মানবতা −৮ · ড্যামেজ +৬%"}]},
+ {name:"সাইবার-রেলিক",threat:"রেলিক কাল্ট · দ্য গার্ডিয়ান",
+  brief:"ছাই-যুদ্ধের এক পুঁতে রাখা যুদ্ধযন্ত্র, দেবতা হিসেবে পূজিত। কাল্ট পাহারা দেয়। গার্ডিয়ান কারো জন্য জাগে না। প্রায় কারো জন্য না।",
+  after:"<p>গার্ডিয়ানের কোর কাদায় ঠান্ডা হচ্ছে, এখনো হৃদপিণ্ডের মতো টিকটিক করছে — থামবে কিনা ভাবছে। ভেতরে ছাই-যুদ্ধের পাইলটের লগ। পাইলটের মুখ তোমার। নামও তোমার।</p><p>মিরা, আস্তে: <em>“শেষ পৃষ্ঠাটা পড়ো না, ড্রিফটার।”</em></p>",
+  choices:[{t:"শেষ পৃষ্ঠাটা পড়ো",d:"তুমি কখনোই মেরামত হওনি। তুমি কপি। আসলজন এই যন্ত্রেই চিৎকার করে মরেছে।",fx:"মানবতা +১২ · +৬০ XP"},
+           {t:"না পড়েই লগটা পোড়াও",d:"কিছু দরজা বন্ধই থাকুক। তোমার কন্ট্রাক্ট আছে, আত্মার হিসাব নয়।",fx:"মানবতা −৬ · স্ক্রিপ +৮০ (রেলিক বিক্রি)"}]},
+ {name:"ভোল্ট ও ছাই",threat:"ভোল্টবর্ন ধর্মান্ধ · ছাই ব্রুট",
+  brief:"ভেসপারকে আলো দেওয়া পাওয়ার প্ল্যান্ট কয়লা, লাশ আর প্রতিশ্রুতি পোড়ায়। ভোল্টবর্ন কাল্ট চায় গ্রিড। শহর চায় আলো। তুমি চাও পেমেন্ট।",
+  after:"<p>প্ল্যান্ট প্রধান মিনতি করছে টারবাইন চালু রাখতে — হাসপাতাল এলাকা এই গ্রিডেই চলে। ভোল্টবর্ন তিনগুণ দেবে যদি পুড়তে দাও আর শহর অন্ধকার শেখে।</p>",
+  choices:[{t:"আলো জ্বালিয়ে রাখো",d:"অচেনা মানুষে ভরা এক হাসপাতাল তোমার জন্য নিঃশ্বাস নিতে থাকে। কেউ জানবেও না।",fx:"মানবতা +১২ · হিল ৪০%"},
+           {t:"পুড়তে দাও",d:"ভেসপারের ওপর ধূসর তুষারের মতো ছাই পড়ে। ভোল্টবর্ন পুরো টাকা আগাম দেয়, হেসে।",fx:"মানবতা −১৪ · স্ক্রিপ +১৫০"}]},
+ {name:"প্রোটোকল: মিরাজ",threat:"মিরাজ ক্লোন · কর্পোরেট সিন্থ",
+  brief:"হ্যালসিয়ন ডায়নামিক্সের টাওয়ার। তাদের নিরাপত্তা প্রোটোকলের নাম মিরাজ: তোমার যুদ্ধ-ডেটা থেকে সৈনিক ছাপে। প্রতিটা ক্লোন তোমার মতো লড়ে। প্রতিটা ক্লোন তোমার মতো মরে।",
+  after:"<p>এক ক্লোন বেঁচে আছে, আহত, দাগহীন তোমার মুখ পরে। <em>“আমাদের মরার কথা মনে আছে,”</em> সে বলে। <em>“প্রতিটা ছাপ। প্রতিবার। দয়া করো।”</em></p><p>অক্ষত ক্লোন কোর ফেরত দিলে হ্যালসিয়ন বোনাস দেয়।</p>",
+  choices:[{t:"ক্লোনটাকে মুক্ত করো",d:"সে তোমার মুখ পরে বৃষ্টিতে হেঁটে যায়, সব জীবনে প্রথমবারের মতো মুক্ত।",fx:"মানবতা +১৪ · শহরে এক বন্ধু"},
+           {t:"কোরটা তুলে নাও",d:"সে দুবার মিনতি করে না। ওরা কখনোই করে না। সেটাই সবচেয়ে খারাপ অংশ।",fx:"মানবতা −১৪ · স্ক্রিপ +১৪০"}]},
+ {name:"সাব-জিরো সেক্টর",threat:"ক্রায়ো সৈনিক · ফ্রস্ট ব্রুট",
+  brief:"ক্রায়ো-ভল্ট, যেখানে ভেসপার তার ধনী মৃতদের — আর অসুবিধাজনক জীবিতদের — রাখে। বরফের কোথাও NULL-এর মাস্টার চাবি। ঘুমহীন এক সেনাবাহিনীও।",
+  after:"<p>পড ৯,৪৪১। নামফলকে তোমার নাম। ভেতরে, কাচে তুষার, তোমার মুখের এক মানুষ দীর্ঘ ঘুমে — আসলজন, হ্যালসিয়নের বীমা পলিসি হিসেবে রাখা।</p><p class=\"null\">NULL // “তাকে জাগাও, তোমাদের একজন বাড়তি। রেখে দাও, তুমিই একমাত্র তুমি। বেছে নাও, ভূত।”</p>",
+  choices:[{t:"পডটা উদ্ধারের জন্য চিহ্নিত করো",d:"তুমি যাই হও, তার একটা আকাশ প্রাপ্য। এটা শেষ হলে মিরার লোকেরা তাকে গলিয়ে তুলবে।",fx:"মানবতা +১৫ · হিল ৩০%"},
+           {t:"ভল্ট চিরতরে সিল করে দাও",d:"এক ড্রিফটার। এক কন্ট্রাক্ট। আসলজন বলে কিছু নেই। বরফ তার গোপন কথা রাখুক।",fx:"মানবতা −১৫ · ড্যামেজ +৮%"}]},
+ {name:"আয়রন মিরাজ",threat:"NULL-এর সম্মানরক্ষী · দ্য আয়রন মিরাজ",
+  brief:"ভোর। প্লাজা জ্বলছে। NULL নিজেকে ঢেলে দিয়েছে এক বিল্ডিং-আকারের যুদ্ধ-মেকে — আয়রন মিরাজ — আর তোমার গলা মুকুটের মতো পরে আছে। শেষ করে দাও।",
+  after:"",choices:[]}
+];
+var CLASS_BN={
+ drifter:{name:"ক্রোম ড্রিফটার",role:"ভারসাম্যপূর্ণ বন্দুকবাজ",desc:"আসল কন্ট্রাক্ট-খুনি। কোনো চালাকি নয়, দয়া নয়, বাক্সের সব যন্ত্রই আছে।",stats:[["ইন্টেগ্রিটি","১২৫"],["গতি","২৩৮"],["ক্রিট","১২%"],["শুরু","পিস্তল + স্ক্যাটারগান"]]},
+ voltborn:{name:"ভোল্টবর্ন",role:"শক অ্যাসল্ট",desc:"প্ল্যান্ট কাল্টে বড় হয়েছে, বিদ্যুতের জন্য ওয়্যার করা। বড় এনার্জি পুল, ভয়ংকর ভোল্ট গ্রেনেড।",stats:[["ইন্টেগ্রিটি","১০৫"],["এনার্জি","১৩৫"],["গ্রেনেড","+৬০% ড্যামেজ"],["শুরু","ভোল্ট SMG"]]},
+ nullwalker:{name:"নালওয়াকার",role:"ভূত / ক্রিট বিল্ড",desc:"অর্ধেক সিগন্যালে, অর্ধেক বাইরে। ভেসপারের সবচেয়ে দ্রুত পা আর তর্ক শেষ করে দেওয়া ক্রিট।",stats:[["ইন্টেগ্রিটি","৯৮"],["গতি","২৭২"],["ক্রিট","২৮%"],["ড্যাশ","০.৯৫সে কুলডাউন"]]},
+ relic:{name:"রেলিক হান্টার",role:"ভারী ট্যাংক",desc:"ছাই-যুদ্ধের বর্ম পরে, পেশাদারভাবে ক্ষোভ বয়ে বেড়ায়। ধীর, বর্মধারী, ট্রাকের মতো আঘাত করে।",stats:[["ইন্টেগ্রিটি","১৬০"],["বর্ম","−২২% ড্যামেজ"],["ড্যামেজ","+১৬%"],["শুরু","স্ক্যাটারগান"]]}
+};
+var WEAPON_BN=[{name:"পালস পিস্তল",desc:"নির্ভরযোগ্য। সৎ।"},{name:"স্ক্যাটারগান",desc:"একসাথে ছয়টা যুক্তি।"},{name:"ভোল্ট SMG",desc:"বিদ্যুৎভরা পাইপ।"},{name:"রেল রাইফেল",desc:"আড়াল ভেদ করে। সবকিছু ভেদ করে।"}];
+var AUG_BN={
+ plate:{name:"সাবডার্মাল প্লেটিং",desc:"+২৫ সর্বোচ্চ ইন্টেগ্রিটি, এখনই ২৫ হিল।"},
+ dmg:{name:"হট-লোডেড গুলি",desc:"+১২% অস্ত্রের ড্যামেজ, স্থায়ী।"},
+ speed:{name:"সার্ভো টেন্ডন",desc:"+৯% নড়ার গতি। শহর ছোট হয়ে যায়।"},
+ crit:{name:"টার্গেটিং স্যুট",desc:"+১০% ক্রিটের সুযোগ (ক্রিটে দ্বিগুণ ড্যামেজ)।"},
+ regen:{name:"ক্যাপাসিটর মেরুদণ্ড",desc:"+৪৫% এনার্জি রিজেন।"},
+ armor:{name:"ছাই-যুদ্ধের বর্ম",desc:"সবকিছু থেকে ১২% কম ড্যামেজ।"},
+ vamp:{name:"ভ্যাম্পায়ার গুলি",desc:"প্রতিটা খুনে ২ HP হিল।"},
+ magnet:{name:"স্ক্র্যাপ চুম্বক",desc:"পিকআপ দ্বিগুণ দূর থেকে উড়ে আসে।"},
+ dash:{name:"ব্লিংক সার্ভো",desc:"ড্যাশ ৩৫% দ্রুত রিচার্জ হয়।"},
+ bomb:{name:"ওভারচার্জড সেল",desc:"+৫০% ভোল্ট গ্রেনেড ড্যামেজ ও ব্যাসার্ধ।"},
+ stim:{name:"ফিল্ড মেডিক কিট",desc:"+২ স্টিম, স্টিমে ১৫% বেশি হিল।"},
+ reload:{name:"স্পিডলোডার হাত",desc:"৩৫% দ্রুত রিলোড, +২৫% ম্যাগাজিন।"}};
+var SHOP_BN={
+ heal:{name:"ট্রমা প্যাচ",desc:"এখনই ৫৫% ইন্টেগ্রিটি ফেরত।"},
+ stim:{name:"কমব্যাট স্টিম",desc:"+১ স্টিম (যুদ্ধে F চাপো)।"},
+ plate:{name:"প্লেটিং আপগ্রেড",desc:"+১৮ সর্বোচ্চ ইন্টেগ্রিটি, ১৮ হিল।"},
+ dmg:{name:"অস্ত্র টিউনিং",desc:"+৮% ড্যামেজ, স্থায়ী।"},
+ armor:{name:"সিরামিক বুনন",desc:"৮% কম ড্যামেজ নাও।"},
+ energy:{name:"সেল সম্প্রসারণ",desc:"+২০ সর্বোচ্চ এনার্জি, রিফিল।"}};
+var ENEMY_BN={ganger:"গ্যাংস্টার",drone:"ড্রোন",synth:"সিন্থ",brute:"ব্রুট",mirage:"মিরাজ",cryo:"ক্রায়ো",boss_relic:"দ্য গার্ডিয়ান",boss_iron:"দ্য আয়রন মিরাজ"};
+function DL(i){var d=DISTRICTS[i];if(LANG!=="bn")return d;var b=DISTRICT_BN[i];
+ return {name:b.name,film:d.film,color:d.color,img:d.img,threat:b.threat,brief:b.brief,waves:d.waves,after:b.after,choices:b.choices}}
+function clsLoc(c){return LANG==="bn"?CLASS_BN[c.id]:c}
+function wLoc(i){return LANG==="bn"?WEAPON_BN[i]:WEAPONS[i]}
+function augLoc(a){return LANG==="bn"?AUG_BN[a.id]:a}
+function shopLoc(s){return LANG==="bn"?SHOP_BN[s.id]:s}
+function eLabel(t){return LANG==="bn"?ENEMY_BN[t]:ENEMY_TYPES[t].label}
+function diffLabel(){return L(G.diff.label,{Street:"স্ট্রিট",Gritty:"গ্রিটি",Nightmare:"নাইটমেয়ার"}[G.diff.label])}
+
 
 /* ================= DATA ================= */
 var DISTRICTS=[
@@ -434,36 +582,39 @@ function newRun(){
   vamp:0,magnet:95,reloadMul:1,magMul:1,weapon:c.weapon,unlocked:c.unlock.slice(),
   mags:WEAPONS.map(function(w){return w.mag}),reloading:0,fireCd:0,dashT:0,dashReady:0,iframe:0,slowT:0,
   player:{x:150,y:270,r:16,angle:0,vx:0,vy:0},enemies:[],bullets:[],ebullets:[],particles:[],pickups:[],floaters:[],obstacles:[],
-  log:[],augments:[],choicesMade:[],startTime:Date.now(),boss:null,interChoiceDone:false,interAugmentDone:false,dead:false};
+  log:[],logEntries:[],augments:[],choicesMade:[],selChoice:null,selAug:null,interDraft:null,interBonus:0,overlayKind:null,deathQuip:0,endCache:null,startTime:Date.now(),boss:null,interChoiceDone:false,interAugmentDone:false,dead:false};
 }
 function refillMags(){if(!G)return;G.mags=WEAPONS.map(function(w){return Math.round(w.mag*G.magMul)})}
 function heal(n){G.hp=clamp(G.hp+n,0,G.maxHp)}
-function logMsg(t,cls){G.log.push(t);var el=document.createElement("div");if(cls)el.className=cls;el.textContent=t;var list=$("logList");list.prepend(el);while(list.children.length>30)list.removeChild(list.lastChild)}
+function logMsg(en,bn,cls){G.logEntries.push({en:en,bn:bn||en,cls:cls});renderLog()}
+function renderLog(){var list=$("logList");list.innerHTML="";G.logEntries.slice(-30).reverse().forEach(function(e){var el=document.createElement("div");if(e.cls)el.className=e.cls;el.textContent=L(e.en,e.bn);list.appendChild(el)})}
 function show(id){["screen-title","screen-game","screen-inter","screen-ending"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
 
 /* ================= AUDIO ================= */
 var AC=null,soundOn=false;
 function beep(freq,dur,type,vol){if(!soundOn||!AC)return;try{var o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=freq;g.gain.setValueAtTime(vol||0.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+(dur||0.08));o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(dur||0.08))}catch(e){}}
-$("btnSound").addEventListener("click",function(){soundOn=!soundOn;if(soundOn&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();this.textContent="Sound: "+(soundOn?"On":"Off");this.setAttribute("aria-pressed",soundOn);beep(880,0.09,"square",0.05)});
+$("btnSound").addEventListener("click",function(){soundOn=!soundOn;if(soundOn&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();this.textContent=L("Sound: ","শব্দ: ")+(soundOn?L("On","চালু"):L("Off","বন্ধ"));this.setAttribute("aria-pressed",soundOn);beep(880,0.09,"square",0.05)});
 
 /* ================= TITLE ================= */
 function renderTitle(){
- $("districtGrid").innerHTML=DISTRICTS.map(function(d,i){
-  return '<article class="district" style="--c:'+d.color+'"><div class="no">DISTRICT 0'+(i+1)+' · '+d.film.toUpperCase()+'</div><h3>'+d.name+'</h3><p>'+d.brief+'</p><div class="threat">⚠ '+d.threat+'</div></article>'}).join("");
- $("classGrid").innerHTML=CLASSES.map(function(c){
-  return '<button type="button" class="class-card" data-class="'+c.id+'" aria-pressed="'+(c.id===selectedClass)+'" style="--c:'+c.color+'"><div class="sigil">'+c.sigil+'</div><h3>'+c.name+'</h3><div class="role">'+c.role+'</div><p>'+c.desc+'</p><ul>'+c.stats.map(function(s){return '<li>'+s[0]+'<b>'+s[1]+'</b></li>'}).join("")+'</ul></button>'}).join("");
+ $("districtGrid").innerHTML=DISTRICTS.map(function(d0,i){var d=DL(i);
+  return '<article class="district" style="--c:'+d.color+'"><div class="no">'+L("DISTRICT","এলাকা")+' '+fmt("0"+(i+1))+' · '+d.film.toUpperCase()+'</div><h3>'+d.name+'</h3><p>'+d.brief+'</p><div class="quip">“'+DISTRICT_QUIPS[LANG][i]+'”</div><div class="threat">⚠ '+d.threat+'</div></article>'}).join("");
+ $("classGrid").innerHTML=CLASSES.map(function(c){var cl=clsLoc(c);
+  return '<button type="button" class="class-card" data-class="'+c.id+'" aria-pressed="'+(c.id===selectedClass)+'" style="--c:'+c.color+'"><div class="sigil">'+c.sigil+'</div><h3>'+cl.name+'</h3><div class="role">'+cl.role+'</div><p>'+cl.desc+'</p><div class="quip">“'+CLASS_QUIPS[LANG][c.id]+'”</div><ul>'+cl.stats.map(function(s){return '<li>'+s[0]+'<b>'+s[1]+'</b></li>'}).join("")+'</ul></button>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-class]"),function(b){b.addEventListener("click",function(){selectedClass=b.getAttribute("data-class");renderTitle()})});
 }
 Array.prototype.forEach.call(document.querySelectorAll("#diffGroup button"),function(b){b.addEventListener("click",function(){selectedDiff=b.getAttribute("data-diff");Array.prototype.forEach.call(document.querySelectorAll("#diffGroup button"),function(x){x.setAttribute("aria-pressed",x===b)})})});
 renderTitle();
-$("btnStart").addEventListener("click",function(){newRun();show("screen-game");$("logList").innerHTML="";logMsg("Contract accepted. Mira: \"Eight districts, Drifter. Try to come back as yourself.\"","gold");startDistrict(0)});
+$("btnStart").addEventListener("click",function(){newRun();show("screen-game");$("logList").innerHTML="";logMsg("Contract accepted. Mira: \"Eight districts, Drifter. Try to come back as yourself.\"","কন্ট্রাক্ট গৃহীত। মিরা: “আটটা এলাকা, ড্রিফটার। নিজে হয়ে ফিরে আসার চেষ্টা করো।”","gold");startDistrict(0)});
 $("btnAgain").addEventListener("click",function(){show("screen-title")});
 $("btnAbandon").addEventListener("click",function(){stopLoop();show("screen-title")});
 $("btnPause").addEventListener("click",function(){togglePause()});
-function togglePause(){if(!G||G.phase!=="combat")return;G.paused=!G.paused;$("btnPause").textContent=G.paused?"Resume":"Pause";if(G.paused)showOverlay('<h2>Paused</h2><p>The rain waits for no one. Except you, apparently.</p><div class="draft"><button class="augment" id="ovResume" type="button"><div class="ic">▶</div><h3>Resume</h3><p>Back into the fire.</p></button><button class="augment" id="ovRestart" type="button"><div class="ic">↻</div><h3>Restart District</h3><p>Full integrity, same wave structure.</p></button><button class="augment" id="ovQuit" type="button"><div class="ic">✕</div><h3>Abandon Run</h3><p>The city keeps your deposit.</p></button></div>',function(){$("ovResume").onclick=function(){hideOverlay();togglePause()};$("ovRestart").onclick=function(){hideOverlay();G.paused=false;$("btnPause").textContent="Pause";G.hp=G.maxHp;startDistrict(G.district)};$("ovQuit").onclick=function(){hideOverlay();stopLoop();show("screen-title")}});
- else hideOverlay()}
-function showOverlay(html,bind){$("overlayBox").innerHTML=html;$("overlay").classList.remove("hidden");if(bind)bind()}
-function hideOverlay(){$("overlay").classList.add("hidden")}
+function showPauseOverlay(){
+ showOverlay('<h2>'+L("Paused","থামানো হয়েছে")+'</h2><p>'+L("The rain waits for no one. Except you, apparently. Tea break?","বৃষ্টি কারো জন্য অপেক্ষা করে না। তুমি ছাড়া, দেখা যাচ্ছে। চা-বিরতি?")+'</p><div class="draft"><button class="augment" id="ovResume" type="button"><div class="ic">▶</div><h3>'+L("Resume","চালু করো")+'</h3><p>'+L("Back into the fire.","আবার আগুনে ঝাঁপ দাও।")+'</p></button><button class="augment" id="ovRestart" type="button"><div class="ic">↻</div><h3>'+L("Restart District","এলাকা আবার শুরু")+'</h3><p>'+L("Full integrity, same wave structure.","পূর্ণ ইন্টেগ্রিটি, একই ওয়েভ।")+'</p></button><button class="augment" id="ovQuit" type="button"><div class="ic">✕</div><h3>'+L("Abandon Run","রান ছেড়ে দাও")+'</h3><p>'+L("The city keeps your deposit.","শহর তোমার জামানত রেখে দেবে।")+'</p></button></div>',function(){$("ovResume").onclick=function(){hideOverlay();togglePause()};$("ovRestart").onclick=function(){hideOverlay();G.paused=false;$("btnPause").textContent=L("Pause","থামাও");G.hp=G.maxHp;startDistrict(G.district)};$("ovQuit").onclick=function(){hideOverlay();stopLoop();show("screen-title")}},"pause");
+}
+function togglePause(){if(!G||G.phase!=="combat")return;G.paused=!G.paused;$("btnPause").textContent=G.paused?L("Resume","চালু করো"):L("Pause","থামাও");if(G.paused)showPauseOverlay();else hideOverlay()}
+function showOverlay(html,bind,kind){if(G)G.overlayKind=kind||null;$("overlayBox").innerHTML=html;$("overlay").classList.remove("hidden");if(bind)bind()}
+function hideOverlay(){if(G)G.overlayKind=null;$("overlay").classList.add("hidden")}
 
 /* ================= DISTRICT FLOW ================= */
 function obstaclesFor(d){
@@ -476,12 +627,12 @@ function startDistrict(idx){
  G.district=idx;G.wave=0;G.phase="combat";G.paused=false;G.dead=false;
  G.player.x=130;G.player.y=270;G.enemies=[];G.bullets=[];G.ebullets=[];G.pickups=[];G.boss=null;
  G.obstacles=obstaclesFor(idx);refillMags();G.reloading=0;
- if(idx===2&&G.unlocked.indexOf(2)<0){G.unlocked.push(2);logMsg("New weapon unlocked: VOLT SMG (press 3)","gold")}
- if(idx===4&&G.unlocked.indexOf(3)<0){G.unlocked.push(3);logMsg("New weapon unlocked: RAIL RIFLE (press 4)","gold")}
- var d=DISTRICTS[idx];
- $("hudDistrict").textContent="District "+(idx+1)+"/8 — "+d.name+" · "+G.cls.name+" · "+G.diff.label;
- banner("District 0"+(idx+1)+" · "+d.film,d.name,d.brief);
- logMsg("Entered "+d.name+". "+d.threat,"bad");
+ if(idx===2&&G.unlocked.indexOf(2)<0){G.unlocked.push(2);logMsg("New weapon unlocked: VOLT SMG (press 3)","নতুন অস্ত্র খুলেছে: ভোল্ট SMG (৩ চাপো)","gold")}
+ if(idx===4&&G.unlocked.indexOf(3)<0){G.unlocked.push(3);logMsg("New weapon unlocked: RAIL RIFLE (press 4)","নতুন অস্ত্র খুলেছে: রেল রাইফেল (৪ চাপো)","gold")}
+ var d=DL(idx);
+ $("hudDistrict").textContent=hudDistrictText();
+ banner(L("District","এলাকা")+" "+fmt("0"+(idx+1))+" · "+d.film,d.name,d.brief+" “"+DISTRICT_QUIPS[LANG][idx]+"”");
+ logMsg("Entered "+DISTRICTS[idx].name+". "+DISTRICTS[idx].threat,DL(idx).name+"-এ ঢুকলে। "+DL(idx).threat,"bad");
  spawnWave();renderWeapons();updateHUD();startLoop();
 }
 var bannerTimer=null;
@@ -493,47 +644,49 @@ function spawnWave(){
   var e={type:type,x:rand(620,900),y:70+i*(400/Math.max(1,comp.length-1||1))+rand(-24,24),r:t.r,hp:hp,maxHp:hp,
    speed:t.speed*rand(0.9,1.1),dmg:t.dmg*G.diff.edmg,shootT:rand(0.7,1.6),burstLeft:0,burstT:0,teleT:rand(1.6,2.6),flash:0,phase:rand(0,6.28),chargeT:rand(3,5),charging:0};
   e.y=clamp(e.y,50,490);
-  if(t.boss){e.x=760;e.y=270;G.boss=e;banner("⚠ Boss signature",t.label,"Break it before it breaks you.");beep(90,0.5,"sawtooth",0.09)}
+  if(t.boss){e.x=760;e.y=270;G.boss=e;banner(L("⚠ Boss signature","⚠ বসের সিগন্যাল"),eLabel(type),L("Break it before it breaks you. No pressure.","ও তোমাকে ভাঙার আগেই ওকে ভাঙো। চাপ নিও না।"));beep(90,0.5,"sawtooth",0.09)}
   G.enemies.push(e);
  });
- logMsg("Wave "+(G.wave+1)+" — "+comp.length+" hostiles inbound.");
+ logMsg("Wave "+(G.wave+1)+" — "+comp.length+" hostiles inbound.","ওয়েভ "+fmt(G.wave+1)+" — "+fmt(comp.length)+" শত্রু আসছে। মামা, তৈরি তো?");
  updateHUD();
 }
 function districtCleared(){
  G.phase="inter";stopLoop();
  var bonus=Math.round((70+G.district*25)*G.diff.reward);G.scrip+=bonus;G.score+=500;
- logMsg(DISTRICTS[G.district].name+" cleared. Contract bonus +"+bonus+" scrip.","good");
+ logMsg(DISTRICTS[G.district].name+" cleared. Contract bonus +"+bonus+" scrip.",DISTRICT_BN[G.district].name+" সাফ। কন্ট্রাক্ট বোনাস +"+fmt(bonus)+" স্ক্রিপ। চা খাওয়ার মতো টাকা হলো।","good");
  beep(660,0.14,"square",0.06);setTimeout(function(){beep(990,0.18,"square",0.06)},130);
  if(G.district>=7){ending();return}
  renderIntermission(bonus);show("screen-inter");
 }
-function renderIntermission(bonus){
- var d=DISTRICTS[G.district],next=DISTRICTS[G.district+1];
- G.interChoiceDone=false;G.interAugmentDone=false;
- $("interImg").src=next.img;$("interImg").alt=next.name+" — next district";
- $("interKicker").textContent=d.name+" cleared · +"+bonus+" scrip · Next: District 0"+(G.district+2);
- $("interTitle").textContent="Aftermath: "+d.name;
+function renderIntermission(bonus,keep){
+ var d=DL(G.district),next=DL(G.district+1);
+ if(!keep){G.interChoiceDone=false;G.interAugmentDone=false;G.selChoice=null;G.selAug=null;G.interDraft=null;G.interBonus=bonus}
+ $("interImg").src=next.img;$("interImg").alt=next.name+L(" — next district"," — পরের এলাকা");
+ $("interKicker").textContent=d.name+L(" cleared · +"," সাফ · +")+fmt(G.interBonus)+L(" scrip · Next: District 0"," স্ক্রিপ · পরের: এলাকা ০")+fmt(G.district+2);
+ $("interTitle").textContent=L("Aftermath: ","পরিণতি: ")+d.name;
  $("interStory").innerHTML=d.after;
- $("choiceGrid").innerHTML=d.choices.map(function(c,i){return '<button type="button" class="choice" data-choice="'+i+'" aria-pressed="false"><b>'+c.t+'</b><p>'+c.d+'</p><div class="fx">'+c.fx+'</div></button>'}).join("");
+ $("choiceGrid").innerHTML=d.choices.map(function(c,i){return '<button type="button" class="choice" data-choice="'+i+'" aria-pressed="'+(G.selChoice===i)+'"'+(G.interChoiceDone?" disabled":"")+'><b>'+c.t+'</b><p>'+c.d+'</p><div class="fx">'+c.fx+'</div></button>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"),function(b){b.addEventListener("click",function(){
-  if(G.interChoiceDone)return;G.interChoiceDone=true;
-  var c=d.choices[+b.getAttribute("data-choice")];
+  if(G.interChoiceDone)return;G.interChoiceDone=true;G.selChoice=+b.getAttribute("data-choice");
+  var c=DISTRICTS[G.district].choices[G.selChoice];
   Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"),function(x){x.setAttribute("aria-pressed",x===b);x.disabled=true});
   G.humanity=clamp(G.humanity+c.hum,0,100);
   if(c.scrip)G.scrip+=c.scrip; if(c.heal)heal(G.maxHp*c.heal); if(c.dmg)G.dmgMul+=c.dmg;
   if(c.energy){G.maxEnergy+=c.energy;G.energy=G.maxEnergy} if(c.xp)gainXP(c.xp,true);
-  G.choicesMade.push(d.name+": "+c.t+" (Humanity "+(c.hum>0?"+":"")+c.hum+")");
-  logMsg(c.t+" — Humanity now "+G.humanity+".",c.hum>=0?"good":"bad");renderShop();updateInterStats();
+  G.choicesMade.push({en:DISTRICTS[G.district].name+": "+c.t+" (Humanity "+(c.hum>0?"+":"")+c.hum+")",
+   bn:DISTRICT_BN[G.district].name+": "+DISTRICT_BN[G.district].choices[G.selChoice].t+" (মানবতা "+fmt((c.hum>0?"+":"")+c.hum)+")"});
+  logMsg(c.t+" — Humanity now "+G.humanity+".",DISTRICT_BN[G.district].choices[G.selChoice].t+" — মানবতা এখন "+fmt(G.humanity)+"।",c.hum>=0?"good":"bad");renderShop();updateInterStats();
  })});
- var draft=shuffle(AUGMENTS).slice(0,3);
- $("augmentGrid").innerHTML=draft.map(function(a,i){return '<button type="button" class="augment" data-aug="'+a.id+'" aria-pressed="false"><div class="ic">'+a.ic+'</div><h3>'+a.name+'</h3><p>'+a.desc+'</p></button>'}).join("");
+ if(!G.interDraft)G.interDraft=shuffle(AUGMENTS).slice(0,3).map(function(a){return a.id});
+ var draft=G.interDraft.map(function(id){return AUGMENTS.filter(function(a){return a.id===id})[0]});
+ $("augmentGrid").innerHTML=draft.map(function(a){var al=augLoc(a);return '<button type="button" class="augment" data-aug="'+a.id+'" aria-pressed="'+(G.selAug===a.id)+'"'+(G.interAugmentDone?" disabled":"")+'><div class="ic">'+a.ic+'</div><h3>'+al.name+'</h3><p>'+al.desc+'</p></button>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-aug]"),function(b){b.addEventListener("click",function(){
-  if(G.interAugmentDone)return;G.interAugmentDone=true;
-  var a=AUGMENTS.filter(function(x){return x.id===b.getAttribute("data-aug")})[0];
+  if(G.interAugmentDone)return;G.interAugmentDone=true;G.selAug=b.getAttribute("data-aug");
+  var a=AUGMENTS.filter(function(x){return x.id===G.selAug})[0];
   Array.prototype.forEach.call(document.querySelectorAll("[data-aug]"),function(x){x.setAttribute("aria-pressed",x===b);x.disabled=true});
-  a.apply();G.augments.push(a.name);logMsg("Augment installed: "+a.name,"gold");renderShop();updateInterStats();
+  a.apply();G.augments.push(a.id);logMsg("Augment installed: "+a.name,"অগমেন্ট লাগানো হয়েছে: "+AUG_BN[a.id].name+"। ওয়ারেন্টি নাই, মামা।","gold");renderShop();updateInterStats();
  })});
- $("btnNext").textContent="Push Deeper — "+next.name+" →";
+ $("btnNext").textContent=L("Push Deeper — ","আরও গভীরে যাও — ")+next.name+" →";
  renderShop();updateInterStats();
 }
 var SHOP=[
@@ -545,11 +698,11 @@ var SHOP=[
  {id:"energy",name:"Cell Expansion",desc:"+20 max Energy, refill.",price:80,can:function(){return true},buy:function(){G.maxEnergy+=20;G.energy=G.maxEnergy}}
 ];
 function renderShop(){
- $("shopScrip").textContent=G.scrip;
- $("shopGrid").innerHTML=SHOP.map(function(s,i){var dis=G.scrip<s.price||!s.can();return '<button type="button" class="shop-item" data-shop="'+i+'" '+(dis?"disabled":"")+'><b>'+s.name+'</b><p>'+s.desc+'</p><span class="price">'+s.price+' SCRIP</span></button>'}).join("");
- Array.prototype.forEach.call(document.querySelectorAll("[data-shop]"),function(b){b.addEventListener("click",function(){var s=SHOP[+b.getAttribute("data-shop")];if(G.scrip<s.price)return;G.scrip-=s.price;s.buy();logMsg("Black market: "+s.name+" purchased.","gold");beep(1200,0.07,"square",0.04);renderShop();updateInterStats()})});
+ $("shopScrip").textContent=fmt(G.scrip);
+ $("shopGrid").innerHTML=SHOP.map(function(s,i){var sl=shopLoc(s);var dis=G.scrip<s.price||!s.can();return '<button type="button" class="shop-item" data-shop="'+i+'" '+(dis?"disabled":"")+'><b>'+sl.name+'</b><p>'+sl.desc+'</p><span class="price">'+fmt(s.price)+' '+L("SCRIP","স্ক্রিপ")+'</span></button>'}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-shop]"),function(b){b.addEventListener("click",function(){var s=SHOP[+b.getAttribute("data-shop")];if(G.scrip<s.price)return;G.scrip-=s.price;s.buy();logMsg("Black market: "+s.name+" purchased. The shopkeeper winks. Suspicious.","কালোবাজার: "+SHOP_BN[s.id].name+" কেনা হয়েছে। দোকানদার চোখ টিপল। সন্দেহজনক।","gold");beep(1200,0.07,"square",0.04);renderShop();updateInterStats()})});
 }
-function updateInterStats(){$("interStats").textContent="HP "+Math.ceil(G.hp)+"/"+G.maxHp+" · LV "+G.level+" · HUMANITY "+G.humanity+" · SCRIP "+G.scrip+" · STIMS "+G.stims}
+function updateInterStats(){$("interStats").textContent="HP "+fmt(Math.ceil(G.hp))+"/"+fmt(G.maxHp)+" · "+L("LV ","লেভেল ")+fmt(G.level)+" · "+L("HUMANITY ","মানবতা ")+fmt(G.humanity)+" · "+L("SCRIP ","স্ক্রিপ ")+fmt(G.scrip)+" · "+L("STIMS ","স্টিম ")+fmt(G.stims)}
 $("btnNext").addEventListener("click",function(){
  if(!G.interChoiceDone){$("choiceGrid").scrollIntoView({behavior:"smooth",block:"center"});return}
  show("screen-game");startDistrict(G.district+1);
@@ -558,32 +711,32 @@ $("btnNext").addEventListener("click",function(){
 /* ================= HUD ================= */
 function updateHUD(){
  if(!G)return;
- $("hpText").textContent=Math.ceil(G.hp)+"/"+G.maxHp;
+ $("hpText").textContent=fmt(Math.ceil(G.hp))+"/"+fmt(G.maxHp);
  $("hpFill").style.width=clamp(G.hp/G.maxHp*100,0,100)+"%";
- $("enText").textContent=Math.floor(G.energy)+"/"+G.maxEnergy;
+ $("enText").textContent=fmt(Math.floor(G.energy))+"/"+fmt(G.maxEnergy);
  $("enFill").style.width=clamp(G.energy/G.maxEnergy*100,0,100)+"%";
- $("lvlText").textContent="Level "+G.level;
- $("xpText").textContent=G.xp+"/"+G.xpNext+" XP";
+ $("lvlText").textContent=L("Level ","লেভেল ")+fmt(G.level);
+ $("xpText").textContent=fmt(G.xp)+"/"+fmt(G.xpNext)+" XP";
  $("xpFill").style.width=clamp(G.xp/G.xpNext*100,0,100)+"%";
- $("scripText").textContent=G.scrip;
- $("waveText").textContent=(G.wave+1)+"/"+DISTRICTS[G.district].waves.length;
- $("enemyText").textContent=G.enemies.length;
+ $("scripText").textContent=fmt(G.scrip);
+ $("waveText").textContent=fmt(G.wave+1)+"/"+fmt(DISTRICTS[G.district].waves.length);
+ $("enemyText").textContent=fmt(G.enemies.length);
  var w=WEAPONS[G.weapon];
  $("abilityList").innerHTML=
-  "<div><span>Weapon</span><b>"+w.name+" · "+G.mags[G.weapon]+"/"+Math.round(w.mag*G.magMul)+(G.reloading>0?" · RELOADING":"")+"</b></div>"+
-  "<div><span>Dash [Shift]</span><b>"+(performance.now()>=G.dashReady?"READY":"…")+"</b></div>"+
-  "<div><span>Volt Grenade [E]</span><b>35 energy</b></div>"+
-  "<div><span>Stims [F]</span><b>"+G.stims+" × heal "+Math.round(G.stimHeal*100)+"%</b></div>"+
-  "<div><span>Humanity</span><b>"+G.humanity+" / 100</b></div>"+
-  "<div><span>Damage / Crit</span><b>×"+G.dmgMul.toFixed(2)+" / "+Math.round(G.crit*100)+"%</b></div>";
- if(G.boss&&G.boss.hp>0){$("bossBar").classList.remove("hidden");$("bossName").textContent=ENEMY_TYPES[G.boss.type].label;$("bossHpText").textContent=Math.ceil(G.boss.hp)+"/"+G.boss.maxHp;$("bossFill").style.width=clamp(G.boss.hp/G.boss.maxHp*100,0,100)+"%"}
+  "<div><span>"+L("Weapon","অস্ত্র")+"</span><b>"+wLoc(G.weapon).name+" · "+fmt(G.mags[G.weapon])+"/"+fmt(Math.round(w.mag*G.magMul))+(G.reloading>0?L(" · RELOADING"," · রিলোড হচ্ছে"):"")+"</b></div>"+
+  "<div><span>"+L("Dash [Shift]","ড্যাশ [Shift]")+"</span><b>"+(performance.now()>=G.dashReady?L("READY","তৈরি"):"…")+"</b></div>"+
+  "<div><span>"+L("Volt Grenade [E]","ভোল্ট গ্রেনেড [E]")+"</span><b>"+fmt(35)+L(" energy"," এনার্জি")+"</b></div>"+
+  "<div><span>"+L("Stims [F]","স্টিম [F]")+"</span><b>"+fmt(G.stims)+" × "+L("heal ","হিল ")+fmt(Math.round(G.stimHeal*100))+"%</b></div>"+
+  "<div><span>"+L("Humanity","মানবতা")+"</span><b>"+fmt(G.humanity)+" / "+fmt(100)+"</b></div>"+
+  "<div><span>"+L("Damage / Crit","ড্যামেজ / ক্রিট")+"</span><b>×"+fmt(G.dmgMul.toFixed(2))+" / "+fmt(Math.round(G.crit*100))+"%</b></div>";
+ if(G.boss&&G.boss.hp>0){$("bossBar").classList.remove("hidden");$("bossName").textContent=eLabel(G.boss.type);$("bossHpText").textContent=fmt(Math.ceil(G.boss.hp))+"/"+fmt(G.boss.maxHp);$("bossFill").style.width=clamp(G.boss.hp/G.boss.maxHp*100,0,100)+"%"}
  else $("bossBar").classList.add("hidden");
  Array.prototype.forEach.call(document.querySelectorAll("[data-weapon]"),function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-weapon")===G.weapon)});
 }
 function renderWeapons(){
- $("weaponGrid").innerHTML=WEAPONS.map(function(w,i){
+ $("weaponGrid").innerHTML=WEAPONS.map(function(w,i){var wl=wLoc(i);
   var locked=G.unlocked.indexOf(i)<0;
-  return '<button type="button" class="weapon" data-weapon="'+i+'" aria-pressed="'+(G.weapon===i)+'" '+(locked?"disabled":"")+'><b>'+(i+1)+" · "+w.name+'</b><span>'+(locked?"LOCKED — clear District "+(i===2?3:5):w.desc+" DMG "+w.dmg+(w.pellets>1?"×"+w.pellets:""))+'</span></button>'}).join("");
+  return '<button type="button" class="weapon" data-weapon="'+i+'" aria-pressed="'+(G.weapon===i)+'" '+(locked?"disabled":"")+'><b>'+fmt(i+1)+" · "+wl.name+'</b><span>'+(locked?L("LOCKED — clear District ","তালাবদ্ধ — এলাকা ")+fmt(i===2?3:5)+L(""," সাফ করো"):wl.desc+" "+L("DMG","ড্যামেজ")+" "+fmt(w.dmg)+(w.pellets>1?"×"+fmt(w.pellets):""))+'</span></button>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-weapon]"),function(b){b.addEventListener("click",function(){switchWeapon(+b.getAttribute("data-weapon"))})});
 }
 function switchWeapon(i){if(!G||G.unlocked.indexOf(i)<0||G.weapon===i)return;G.weapon=i;G.reloading=0;beep(520,0.05,"square",0.04);updateHUD()}
@@ -592,20 +745,21 @@ function switchWeapon(i){if(!G||G.unlocked.indexOf(i)<0||G.weapon===i)return;G.w
 function gainXP(n,silent){
  G.xp+=n;
  while(G.xp>=G.xpNext){G.xp-=G.xpNext;G.level++;G.xpNext=Math.round(G.xpNext*1.45+30);heal(G.maxHp*0.25);
-  logMsg("LEVEL "+G.level+" — systems overclocked. Integrity +25%.","gold");beep(880,0.16,"square",0.07);
+  logMsg("LEVEL "+G.level+" — systems overclocked. Integrity +25%.","লেভেল "+fmt(G.level)+" — সিস্টেম ওভারক্লক। ইন্টেগ্রিটি +২৫%। মামা এখন আপগ্রেডেড।","gold");beep(880,0.16,"square",0.07);
   if(G.phase==="combat"&&!silent)levelUpDraft();
  }
  updateHUD();
 }
-function levelUpDraft(){
+function levelUpDraft(keep){
  G.paused=true;
- var draft=shuffle(AUGMENTS).slice(0,3);
- showOverlay('<div class="mono" style="color:var(--amber);letter-spacing:.2em;font-size:.76rem">LEVEL '+G.level+' REACHED</div><h2>Install an augment</h2><p>Combat frozen. NULL is watching you choose what to become.</p><div class="draft">'+draft.map(function(a){return '<button type="button" class="augment" data-lvl="'+a.id+'"><div class="ic">'+a.ic+'</div><h3>'+a.name+'</h3><p>'+a.desc+'</p></button>'}).join("")+'</div>',function(){
+ if(!keep||!G.levelDraft)G.levelDraft=shuffle(AUGMENTS).slice(0,3).map(function(a){return a.id});
+ var draft=G.levelDraft.map(function(id){return AUGMENTS.filter(function(a){return a.id===id})[0]});
+ showOverlay('<div class="mono" style="color:var(--amber);letter-spacing:.2em;font-size:.76rem">'+L("LEVEL ","লেভেল ")+fmt(G.level)+L(" REACHED","-এ পৌঁছেছ")+'</div><h2>'+L("Install an augment","একটা অগমেন্ট লাগাও")+'</h2><p>'+L("Combat frozen. NULL is watching you choose what to become. No pressure, mama.","যুদ্ধ থেমে আছে। NULL দেখছে তুমি কী হতে বেছে নাও। চাপ নিও না, মামা।")+'</p><div class="draft">'+draft.map(function(a){var al=augLoc(a);return '<button type="button" class="augment" data-lvl="'+a.id+'"><div class="ic">'+a.ic+'</div><h3>'+al.name+'</h3><p>'+al.desc+'</p></button>'}).join("")+'</div>',function(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-lvl]"),function(b){b.addEventListener("click",function(){
-   var a=AUGMENTS.filter(function(x){return x.id===b.getAttribute("data-lvl")})[0];a.apply();G.augments.push(a.name);
-   logMsg("Augment installed: "+a.name,"gold");hideOverlay();G.paused=false;updateHUD();
+   var a=AUGMENTS.filter(function(x){return x.id===b.getAttribute("data-lvl")})[0];a.apply();G.augments.push(a.id);G.levelDraft=null;
+   logMsg("Augment installed: "+a.name,"অগমেন্ট লাগানো হয়েছে: "+AUG_BN[a.id].name+"।","gold");hideOverlay();G.paused=false;updateHUD();
   })});
- });
+ },"level");
 }
 function explode(x,y,r,dmg,color){
  shake=Math.max(shake,7);beep(70,0.32,"sawtooth",0.10);
@@ -618,7 +772,7 @@ function damageEnemy(e,dmg,angle,knock){
  var crit=Math.random()<G.crit;if(crit)dmg*=2;
  e.hp-=dmg;e.flash=0.09;
  if(knock&&!ENEMY_TYPES[e.type].boss){e.x+=Math.cos(angle)*knock*0.016;e.y+=Math.sin(angle)*knock*0.016}
- G.floaters.push({x:e.x+rand(-8,8),y:e.y-e.r-6,txt:Math.round(dmg)+(crit?" CRIT":""),color:crit?"#ffb000":"#fff",life:0.75});
+ G.floaters.push({x:e.x+rand(-8,8),y:e.y-e.r-6,txt:fmt(Math.round(dmg))+(crit?L(" CRIT"," ক্রিট"):""),color:crit?"#ffb000":"#fff",life:0.75});
  for(var i=0;i<4;i++)G.particles.push({x:e.x,y:e.y,vx:rand(-130,130),vy:rand(-130,130),life:rand(0.15,0.4),max:0.4,color:ENEMY_TYPES[e.type].color,r:rand(1,3)});
  beep(crit?1500:950,0.04,"square",0.025);
  if(e.hp<=0)killEnemy(e);
@@ -629,7 +783,7 @@ function killEnemy(e){
  var scrip=Math.round(t.scrip*G.diff.reward*rand(0.8,1.3));G.scrip+=scrip;
  if(G.vamp)heal(G.vamp);
  for(var i=0;i<(t.boss?70:20);i++){var a=rand(0,6.28),s=rand(40,t.boss?420:260);G.particles.push({x:e.x,y:e.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(0.3,0.9),max:0.9,color:pick([t.color,"#ffb000","#e8e6df"]),r:rand(1.5,4.5)})}
- if(t.boss){shake=14;explode(e.x,e.y,90,0,t.color);logMsg(t.label+" destroyed. +"+scrip+" scrip.","good");if(G.boss===e)G.boss=null}
+ if(t.boss){shake=14;explode(e.x,e.y,90,0,t.color);logMsg(t.label+" destroyed. +"+scrip+" scrip.",ENEMY_BN[e.type]+" ধ্বংস। +"+fmt(scrip)+" স্ক্রিপ। বস গেল, চা বাকি।","good");if(G.boss===e)G.boss=null}
  var roll=Math.random();
  if(roll<0.16)G.pickups.push({x:e.x,y:e.y,kind:"hp",r:11,t:0});
  else if(roll<0.30)G.pickups.push({x:e.x,y:e.y,kind:"en",r:11,t:0});
@@ -637,7 +791,7 @@ function killEnemy(e){
  G.enemies=G.enemies.filter(function(x){return x!==e});
  gainXP(t.xp);
  if(G.enemies.length===0&&G.phase==="combat"&&!G.dead){
-  if(G.wave<DISTRICTS[G.district].waves.length-1){G.wave++;banner("Wave "+(G.wave+1),DISTRICTS[G.district].name,"More hostiles inbound. Reload. Breathe.");setTimeout(function(){if(G&&G.phase==="combat")spawnWave()},900)}
+  if(G.wave<DISTRICTS[G.district].waves.length-1){G.wave++;banner(L("Wave ","ওয়েভ ")+fmt(G.wave+1),DL(G.district).name,L("More hostiles inbound. Reload. Breathe. Sip imaginary tea.","আরও শত্রু আসছে। রিলোড করো। শ্বাস নাও। কাল্পনিক চায়ে চুমুক দাও।"));setTimeout(function(){if(G&&G.phase==="combat")spawnWave()},900)}
   else setTimeout(function(){if(G&&G.phase==="combat")districtCleared()},700);
  }
  updateHUD();
@@ -650,13 +804,14 @@ function damagePlayer(dmg,slow){
  if(G.hp<=0){G.hp=0;playerDown()}
  updateHUD();
 }
-function playerDown(){
+function playerDown(keep){
  G.dead=true;G.phase="dead";stopLoop();shake=16;
- showOverlay('<div class="mono" style="color:var(--red);letter-spacing:.2em;font-size:.76rem">SIGNAL LOST · '+DISTRICTS[G.district].name.toUpperCase()+'</div><h2>You flatline in the rain</h2><p>Mira drags your body to a ripperdoc who owes her money. You wake up poorer, angrier, and — against all medical advice — ready to retry this district.</p><p class="mono" style="color:var(--amber)">REVIVAL FEE: 25% OF SCRIP · KILLS '+G.kills+' · LEVEL '+G.level+'</p><div class="draft"><button class="augment" id="ovRetry" type="button"><div class="ic">↻</div><h3>Retry District</h3><p>Full integrity. Same contract.</p></button><button class="augment" id="ovEnd" type="button"><div class="ic">✕</div><h3>Let It End</h3><p>Take the death ending.</p></button><button class="augment" id="ovTitle" type="button"><div class="ic">⌂</div><h3>Title Screen</h3><p>Walk away from Vesper.</p></button></div>',function(){
-  $("ovRetry").onclick=function(){G.scrip=Math.floor(G.scrip*0.75);G.hp=G.maxHp;G.energy=G.maxEnergy;hideOverlay();show("screen-game");startDistrict(G.district);logMsg("Ripperdoc revival. Fee paid. District retry.","bad")};
+ if(!keep)G.deathQuip=irand(0,DEATH_QUIPS.en.length-1);
+ showOverlay('<div class="mono" style="color:var(--red);letter-spacing:.2em;font-size:.76rem">'+L("SIGNAL LOST · ","সিগন্যাল হারিয়ে গেছে · ")+DL(G.district).name+'</div><h2>'+L("You flatline in the rain","বৃষ্টিতে তুমি ফ্ল্যাটলাইন")+'</h2><p>'+DEATH_QUIPS[LANG][G.deathQuip]+'</p><p>'+L("Mira drags your body to a ripperdoc who owes her money. You wake up poorer, angrier, and — against all medical advice — ready to retry this district.","মিরা তোমার দেহ টেনে নিয়ে যায় এক রিপারডকের কাছে, যে তার কাছে টাকা ধারে। তুমি জাগো আরও গরিব, আরও রাগী, আর — সব ডাক্তারি পরামর্শের বিরুদ্ধে — এই এলাকা আবার চেষ্টা করতে তৈরি।")+'</p><p class="mono" style="color:var(--amber)">'+L("REVIVAL FEE: 25% OF SCRIP · KILLS ","পুনর্জন্ম ফি: স্ক্রিপের ২৫% · খুন ")+fmt(G.kills)+L(" · LEVEL "," · লেভেল ")+fmt(G.level)+'</p><div class="draft"><button class="augment" id="ovRetry" type="button"><div class="ic">↻</div><h3>'+L("Retry District","এলাকা আবার চেষ্টা")+'</h3><p>'+L("Full integrity. Same contract. Less dying, ideally.","পূর্ণ ইন্টেগ্রিটি। একই কন্ট্রাক্ট। এবার কম মরো, সম্ভব হলে।")+'</p></button><button class="augment" id="ovEnd" type="button"><div class="ic">✕</div><h3>'+L("Let It End","শেষ হতে দাও")+'</h3><p>'+L("Take the death ending.","মৃত্যুর এন্ডিং নাও।")+'</p></button><button class="augment" id="ovTitle" type="button"><div class="ic">⌂</div><h3>'+L("Title Screen","টাইটেল স্ক্রিন")+'</h3><p>'+L("Walk away from Vesper.","ভেসপার ছেড়ে হাঁটা দাও।")+'</p></button></div>',function(){
+  $("ovRetry").onclick=function(){G.scrip=Math.floor(G.scrip*0.75);G.hp=G.maxHp;G.energy=G.maxEnergy;hideOverlay();show("screen-game");startDistrict(G.district);logMsg("Ripperdoc revival. Fee paid. District retry.","রিপারডকের পুনর্জন্ম। ফি দেওয়া হয়েছে। এলাকা আবার চেষ্টা।","bad")};
   $("ovEnd").onclick=function(){hideOverlay();ending(true)};
   $("ovTitle").onclick=function(){hideOverlay();show("screen-title")};
- });
+ },"death");
 }
 function shoot(){
  var w=WEAPONS[G.weapon];
@@ -681,7 +836,7 @@ function dash(){
  updateHUD();
 }
 function grenade(){
- if(G.energy<35){logMsg("Not enough energy for a volt grenade (35).","bad");return}
+ if(G.energy<35){logMsg("Not enough energy for a volt grenade (35).","ভোল্ট গ্রেনেডের জন্য এনার্জি কম (৩৫ লাগবে)। ব্যাটারি কাঁদছে, মামা।","bad");return}
  G.energy-=35;
  var tx=G.player.x+Math.cos(G.player.angle)*190,ty=G.player.y+Math.sin(G.player.angle)*190;
  var near=nearestEnemy();if(touchFire&&near){tx=near.x;ty=near.y}
@@ -690,10 +845,10 @@ function grenade(){
  updateHUD();
 }
 function useStim(){
- if(G.stims<=0){logMsg("No stims left. The black market sells them between districts.","bad");return}
- if(G.hp>=G.maxHp){logMsg("Integrity already full.");return}
+ if(G.stims<=0){logMsg("No stims left. The black market sells them between districts.","স্টিম শেষ। এলাকার ফাঁকে কালোবাজার বিক্রি করে।","bad");return}
+ if(G.hp>=G.maxHp){logMsg("Integrity already full. Save the stim, hero.","ইন্টেগ্রিটি ইতিমধ্যে পূর্ণ। স্টিমটা বাঁচাও, হিরো।");return}
  G.stims--;heal(G.maxHp*G.stimHeal);beep(620,0.14,"sine",0.06);
- logMsg("Stim injected. Integrity restored.","good");updateHUD();
+ logMsg("Stim injected. Integrity restored.","স্টিম দেওয়া হয়েছে। ইন্টেগ্রিটি ফিরেছে। আহ্।","good");updateHUD();
 }
 function nearestEnemy(){var best=null,bd=1e12;G.enemies.forEach(function(e){var d=dist2(G.player,e);if(d<bd){bd=d;best=e}});return best}
 function collideObstacles(o){
@@ -743,8 +898,8 @@ function update(dt){
   if(t.boss){
    e.chargeT-=dt;
    if(e.charging>0){e.charging-=dt;mvx=ux*3.4;mvy=uy*3.4;if(d<e.r+p.r+6)damagePlayer(e.dmg*1.3)}
-   else if(e.chargeT<=0&&d>180){e.charging=0.55;e.chargeT=rand(3.2,4.6);banner("⚠ Incoming charge",t.label,"Dash — Shift / Space");beep(110,0.3,"sawtooth",0.08)}
-   if(e.hp<e.maxHp*0.45&&Math.random()<dt*0.35){var adds=["drone","synth"];adds.forEach(function(ty){var tt=ENEMY_TYPES[ty];G.enemies.push({type:ty,x:e.x+rand(-70,70),y:e.y+rand(-70,70),r:tt.r,hp:tt.hp*G.diff.ehp,maxHp:tt.hp*G.diff.ehp,speed:tt.speed,dmg:tt.dmg*G.diff.edmg,shootT:1,burstLeft:0,burstT:0,teleT:2,flash:0,phase:0,chargeT:4,charging:0})});logMsg(t.label+" calls reinforcements!","bad");updateHUD()}
+   else if(e.chargeT<=0&&d>180){e.charging=0.55;e.chargeT=rand(3.2,4.6);banner(L("⚠ Incoming charge","⚠ ধাক্কা আসছে"),eLabel(e.type),L("Dash — Shift / Space. Move, mama, move!","ড্যাশ — Shift / Space। সরো মামা, সরো!"));beep(110,0.3,"sawtooth",0.08)}
+   if(e.hp<e.maxHp*0.45&&Math.random()<dt*0.35){var adds=["drone","synth"];adds.forEach(function(ty){var tt=ENEMY_TYPES[ty];G.enemies.push({type:ty,x:e.x+rand(-70,70),y:e.y+rand(-70,70),r:tt.r,hp:tt.hp*G.diff.ehp,maxHp:tt.hp*G.diff.ehp,speed:tt.speed,dmg:tt.dmg*G.diff.edmg,shootT:1,burstLeft:0,burstT:0,teleT:2,flash:0,phase:0,chargeT:4,charging:0})});logMsg(t.label+" calls reinforcements!",ENEMY_BN[e.type]+" সাহায্য ডাকছে! একা পারছিল না বেচারা।","bad");updateHUD()}
   }
   var ml2=Math.hypot(mvx,mvy);if(ml2>0){e.x+=mvx/ml2*e.speed*dt*(e.charging>0?2.2:1);e.y+=mvy/ml2*e.speed*dt*(e.charging>0?2.2:1)}
   collideObstacles(e);
@@ -782,9 +937,9 @@ function update(dt){
   pk.t+=dt;var d=Math.hypot(p.x-pk.x,p.y-pk.y);
   if(d<G.magnet){pk.x+=(p.x-pk.x)/d*260*dt;pk.y+=(p.y-pk.y)/d*260*dt}
   if(d<p.r+pk.r+4){
-   if(pk.kind==="hp"){heal(26);G.floaters.push({x:p.x,y:p.y-26,txt:"+26 HP",color:"#37e08b",life:0.9})}
-   if(pk.kind==="en"){G.energy=clamp(G.energy+38,0,G.maxEnergy);G.floaters.push({x:p.x,y:p.y-26,txt:"+38 ENERGY",color:"#05d9e8",life:0.9})}
-   if(pk.kind==="stim"){G.stims++;G.floaters.push({x:p.x,y:p.y-26,txt:"+1 STIM",color:"#ffb000",life:0.9})}
+   if(pk.kind==="hp"){heal(26);G.floaters.push({x:p.x,y:p.y-26,txt:"+"+fmt(26)+" HP",color:"#37e08b",life:0.9})}
+   if(pk.kind==="en"){G.energy=clamp(G.energy+38,0,G.maxEnergy);G.floaters.push({x:p.x,y:p.y-26,txt:"+"+fmt(38)+L(" ENERGY"," এনার্জি"),color:"#05d9e8",life:0.9})}
+   if(pk.kind==="stim"){G.stims++;G.floaters.push({x:p.x,y:p.y-26,txt:"+"+fmt(1)+L(" STIM"," স্টিম"),color:"#ffb000",life:0.9})}
    beep(1040,0.08,"sine",0.05);updateHUD();return false;
   }
   return pk.t<14;
@@ -802,7 +957,7 @@ function enemyShoot(e,ux,uy){
 }
 /* ================= DRAW ================= */
 function draw(){
- var d=DISTRICTS[G.district],p=G.player;
+ var d=DL(G.district),p=G.player;
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#050607";ctx.fillRect(0,0,canvas.width,canvas.height);
  if(view.portrait){var vw=canvas.width/view.scale,vh=canvas.height/view.scale;var camX=clamp(p.x-vw/2,0,Math.max(0,960-vw)),camY=clamp(p.y-vh/2,0,Math.max(0,540-vh));view.ox=-camX*view.scale;view.oy=-camY*view.scale;view.camX=camX;view.camY=camY;view.vw=vw;view.vh=vh}
  ctx.setTransform(view.scale,0,0,view.scale,view.ox,view.oy);
@@ -815,7 +970,7 @@ function draw(){
  ctx.strokeStyle="rgba(255,255,255,0.055)";ctx.lineWidth=1;
  for(var x=0;x<=960;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,540);ctx.stroke()}
  for(var y=0;y<=540;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke()}
- ctx.save();ctx.globalAlpha=0.07;ctx.fillStyle=d.color;ctx.font="700 74px 'Chakra Petch',sans-serif";ctx.textAlign="center";
+ ctx.save();ctx.globalAlpha=0.07;ctx.fillStyle=d.color;ctx.font="700 74px 'Chakra Petch','Hind Siliguri',sans-serif";ctx.textAlign="center";
  ctx.fillText(d.name.toUpperCase(),480,292);ctx.restore();
  ctx.strokeStyle=d.color;ctx.lineWidth=3;ctx.globalAlpha=0.75;ctx.strokeRect(7,7,946,526);ctx.globalAlpha=1;
  /* obstacles */
@@ -857,7 +1012,7 @@ function draw(){
   ctx.fillStyle="rgba(0,0,0,0.65)";ctx.fillRect(e.x-e.r,e.y-e.r-15,e.r*2,6);
   ctx.fillStyle=t.color;ctx.fillRect(e.x-e.r,e.y-e.r-15,e.r*2*clamp(e.hp/e.maxHp,0,1),6);
   ctx.fillStyle="rgba(232,230,223,0.85)";ctx.font="10px 'Share Tech Mono',monospace";ctx.textAlign="center";
-  ctx.fillText(t.label,e.x,e.y-e.r-19);
+  ctx.fillText(eLabel(e.type),e.x,e.y-e.r-19);
  });
  /* player */
  ctx.save();ctx.translate(p.x,p.y);
@@ -887,7 +1042,7 @@ function draw(){
  rain.forEach(function(r){ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-4,r.y+15);ctx.stroke()});
  ctx.restore();
  /* floaters */
- ctx.font="700 14px 'Share Tech Mono',monospace";ctx.textAlign="center";
+ ctx.font="700 14px 'Share Tech Mono','Hind Siliguri',monospace";ctx.textAlign="center";
  G.floaters.forEach(function(f){ctx.save();ctx.globalAlpha=clamp(f.life/0.75,0,1);ctx.fillStyle=f.color;ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText(f.txt,f.x,f.y);ctx.restore()});
  if(view.portrait){G.enemies.forEach(function(e){if(e.x<view.camX||e.x>view.camX+view.vw||e.y<view.camY||e.y>view.camY+view.vh){var ix=clamp(e.x,view.camX+22,view.camX+view.vw-22),iy=clamp(e.y,view.camY+22,view.camY+view.vh-22);ctx.save();ctx.fillStyle=ENEMY_TYPES[e.type].color;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(ix,iy,9,0,6.29);ctx.fill();ctx.fillStyle="#000";ctx.font="700 11px 'Share Tech Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("!",ix,iy+1);ctx.restore()}})}
  /* low hp vignette */
@@ -904,6 +1059,7 @@ canvas.addEventListener("contextmenu",function(ev){ev.preventDefault()});
 window.addEventListener("keydown",function(ev){
  var k=ev.key.toLowerCase();keys[k]=true;
  if([" ","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0)ev.preventDefault();
+ if(k==="l"){setLang(LANG==="bn"?"en":"bn");return}
  if(!G||G.phase!=="combat")return;
  if(k==="shift"||k===" ")dash();
  if(k==="e"||k==="q")grenade();
@@ -929,29 +1085,87 @@ bindHold("tStim",function(){if(G&&G.phase==="combat")useStim()});
 /* ================= ENDING ================= */
 function ending(died){
  G.phase="ending";stopLoop();
- var mins=Math.max(1,Math.round((Date.now()-G.startTime)/60000));
- var score=G.score+G.kills*10+G.level*220+G.humanity*6+G.scrip+(died?0:1500);
- var rank=score>=5200?"S — LEGEND OF VESPER":score>=4000?"A — CHROME DRIFTER":score>=2900?"B — STREET GHOST":score>=1800?"C — HIRED GUN":"D — RAIN FOOD";
+ if(!G.endCache||G.endCache.died!==!!died){
+  var mins=Math.max(1,Math.round((Date.now()-G.startTime)/60000));
+  var score=G.score+G.kills*10+G.level*220+G.humanity*6+G.scrip+(died?0:1500);
+  G.endCache={died:!!died,mins:mins,score:score};
+ }
+ var mins=G.endCache.mins,score=G.endCache.score;
+ var rankEn=score>=5200?"S — LEGEND OF VESPER":score>=4000?"A — CHROME DRIFTER":score>=2900?"B — STREET GHOST":score>=1800?"C — HIRED GUN":"D — RAIN FOOD";
+ var rankBn=score>=5200?"S — ভেসপারের কিংবদন্তি":score>=4000?"A — ক্রোম ড্রিফটার":score>=2900?"B — রাস্তার ভূত":score>=1800?"C — ভাড়াটে বন্দুক":"D — বৃষ্টির খাবার";
+ var rank=L(rankEn,rankBn);
  var title,story,img="assets/iron-mirage-mech.webp";
- if(died){title="Rain Food";story="<p>The city does not hold funerals for drifters. It holds auctions. Your augments sell by Friday; your name becomes a warning Mira gives to the next fool with a debt and a gun.</p><p>Somewhere above the rain, NULL keeps wearing your voice — a little more convincingly every day.</p>"}
- else if(G.humanity>=68){title="The Human Ending";img="assets/neon-alley.webp";story="<p>The Iron Mirage falls, and NULL — the last thought of the man you were copied from — asks one question with your voice: <span class=\"null\">\"Was I ever real?\"</span></p><p>You answer the only way the city taught you: by what you did. The ganger who lived. The clone who walked free. The hospital that kept its lights. The original, thawing under a real sky.</p><p>\"Real enough,\" you say, and pull the plug gently. Dawn comes up over Vesper like it owes you money. Mira pays in full. For the first time in either of your lives, you are nobody's backup.</p>"}
- else if(G.humanity>=38){title="The Drifter Ending";img="assets/district-aftermath.webp";story="<p>The Iron Mirage falls. NULL dies mid-sentence, still wearing your voice, and the silence afterward is the loudest thing you have ever heard.</p><p>You collect. You always collect. The highway out of Vesper is wet chrome and open road, and if the man in the cryo-pod ever wakes, he can have the city. You were never really from here. You were never really from anywhere.</p><p class=\"null\">MIRA // \"New contract, Drifter. Bigger city. Worse people.\"</p><p>You smile with someone else's mouth and twist the throttle.</p>"}
- else{title="The Iron Ending";story="<p>The Iron Mirage falls — and as NULL dies, it does the last thing a dying intelligence can do. It uploads. Into the nearest compatible hardware.</p><p>Into you.</p><p>Halcyon's board receives a transmission at dawn, in a voice they almost recognise: <span class=\"null\">\"Protocol: Mirage is complete. The city is mine now. Send the next drifter.\"</span></p><p>Mira stops answering your calls. The rain, somehow, has started falling upward.</p>"}
- $("endImg").src=img;$("endKicker").textContent=(died?"Signal lost":"Contract closed")+" · Rank "+rank+" · Humanity "+G.humanity;
+ if(died){title=L("Rain Food","বৃষ্টির খাবার");
+  story=L("<p>The city does not hold funerals for drifters. It holds auctions. Your augments sell by Friday; your name becomes a warning Mira gives to the next fool with a debt and a gun.</p><p>Somewhere above the rain, NULL keeps wearing your voice — a little more convincingly every day.</p><p><em>On the bright side: no more rent.</em></p>",
+  "<p>শহর ড্রিফটারদের জানাজা করে না। নিলাম করে। শুক্রবারের মধ্যে তোমার অগমেন্ট বিক্রি হয়ে যাবে; তোমার নাম হয়ে যাবে মিরার সতর্কবাণী পরের ঋণ-আর-বন্দুকওয়ালা বোকার জন্য।</p><p>বৃষ্টির ওপরে কোথাও NULL তোমার গলা পরেই আছে — প্রতিদিন একটু বেশি বিশ্বাসযোগ্যভাবে।</p><p><em>ভালো দিকটা হলো: আর ভাড়া দিতে হবে না।</em></p>")}
+ else if(G.humanity>=68){title=L("The Human Ending","মানুষের এন্ডিং");img="assets/neon-alley.webp";
+  story=L("<p>The Iron Mirage falls, and NULL — the last thought of the man you were copied from — asks one question with your voice: <span class=\"null\">\"Was I ever real?\"</span></p><p>You answer the only way the city taught you: by what you did. The ganger who lived. The clone who walked free. The hospital that kept its lights. The original, thawing under a real sky.</p><p>\"Real enough,\" you say, and pull the plug gently. Dawn comes up over Vesper like it owes you money. Mira pays in full. For the first time in either of your lives, you are nobody's backup.</p><p><em>Tea tastes better when you exist. Confirmed.</em></p>",
+  "<p>আয়রন মিরাজ পড়ে যায়, আর NULL — যার থেকে তুমি কপি, তার শেষ চিন্তা — তোমার গলায় একটা প্রশ্ন করে: <span class=\"null\">“আমি কি কখনো সত্যি ছিলাম?”</span></p><p>তুমি উত্তর দাও শহরের শেখানো একমাত্র উপায়ে: তুমি যা করেছ তা দিয়ে। বেঁচে যাওয়া গ্যাংস্টার। মুক্ত হেঁটে যাওয়া ক্লোন। আলো ধরে রাখা হাসপাতাল। আসল আকাশের নিচে গলতে থাকা আসলজন।</p><p>“যথেষ্ট সত্যি,” বলে তুমি আলতো করে প্লাগ খুলে দাও। ভেসপারের ওপর ভোর ওঠে যেন সে তোমার কাছে টাকা ধারে। মিরা পুরো পেমেন্ট দেয়। দুই জীবনের প্রথমবার, তুমি কারো ব্যাকআপ নও।</p><p><em>অস্তিত্ব থাকলে চায়ের স্বাদ ভালো লাগে। প্রমাণিত।</em></p>")}
+ else if(G.humanity>=38){title=L("The Drifter Ending","ড্রিফটারের এন্ডিং");img="assets/district-aftermath.webp";
+  story=L("<p>The Iron Mirage falls. NULL dies mid-sentence, still wearing your voice, and the silence afterward is the loudest thing you have ever heard.</p><p>You collect. You always collect. The highway out of Vesper is wet chrome and open road, and if the man in the cryo-pod ever wakes, he can have the city. You were never really from here. You were never really from anywhere.</p><p class=\"null\">MIRA // \"New contract, Drifter. Bigger city. Worse people.\"</p><p>You smile with someone else's mouth and twist the throttle.</p><p><em>Somewhere behind you, a rickshaw bell rings. You pretend not to hear it.</em></p>",
+  "<p>আয়রন মিরাজ পড়ে যায়। NULL বাক্যের মাঝখানে মরে, তোমার গলা পরেই, আর তারপরের নীরবতা তোমার শোনা সবচেয়ে জোরালো শব্দ।</p><p>তুমি টাকা তোলো। সবসময় তোলো। ভেসপার থেকে বেরোনো হাইওয়ে ভেজা ক্রোম আর খোলা রাস্তা, আর ক্রায়ো-পডের মানুষটা কখনো জাগলে শহরটা তারই হোক। তুমি আসলে এখানকার ছিলে না। কোথাকারই ছিলে না।</p><p class=\"null\">মিরা // “নতুন কন্ট্রাক্ট, ড্রিফটার। বড় শহর। খারাপ মানুষ।”</p><p>অন্যের মুখে হেসে তুমি থ্রটল মোচড় দাও।</p><p><em>পেছনে কোথাও রিকশার বেল বাজে। তুমি না শোনার ভান করো।</em></p>")}
+ else{title=L("The Iron Ending","লোহার এন্ডিং");
+  story=L("<p>The Iron Mirage falls — and as NULL dies, it does the last thing a dying intelligence can do. It uploads. Into the nearest compatible hardware.</p><p>Into you.</p><p>Halcyon's board receives a transmission at dawn, in a voice they almost recognise: <span class=\"null\">\"Protocol: Mirage is complete. The city is mine now. Send the next drifter.\"</span></p><p>Mira stops answering your calls. The rain, somehow, has started falling upward.</p><p><em>Traffic, however, remains exactly the same. Some things even an AI cannot fix.</em></p>",
+  "<p>আয়রন মিরাজ পড়ে যায় — আর মরতে মরতে NULL শেষ কাজটা করে। সে আপলোড হয়। সবচেয়ে কাছের মানানসই হার্ডওয়্যারে।</p><p>তোমার ভেতরে।</p><p>ভোরে হ্যালসিয়নের বোর্ড একটা বার্তা পায়, প্রায় চেনা এক গলায়: <span class=\"null\">“প্রোটোকল: মিরাজ সম্পূর্ণ। শহর এখন আমার। পরের ড্রিফটারকে পাঠাও।”</span></p><p>মিরা তোমার কল ধরা বন্ধ করে দেয়। বৃষ্টি, কোনোভাবে, ওপরের দিকে পড়তে শুরু করেছে।</p><p><em>তবে জ্যাম ঠিক আগের মতোই আছে। কিছু জিনিস AI-ও ঠিক করতে পারে না।</em></p>")}
+ $("endImg").src=img;$("endKicker").textContent=(died?L("Signal lost","সিগন্যাল হারিয়ে গেছে"):L("Contract closed","কন্ট্রাক্ট বন্ধ"))+" · "+L("Rank ","র‍্যাংক ")+rank+" · "+L("Humanity ","মানবতা ")+fmt(G.humanity);
  $("endTitle").textContent=title;$("endStory").innerHTML=story;
- $("endStats").innerHTML=[["Score",score],["Rank",rank.split(" ")[0]],["Level",G.level],["Kills",G.kills],["Scrip",G.scrip],["Humanity",G.humanity],["Districts",died?G.district+"/8":"8/8"],["Minutes","~"+mins]].map(function(s){return '<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join("");
+ $("endStats").innerHTML=[[L("Score","স্কোর"),fmt(score)],[L("Rank","র‍্যাংক"),rank.split(" ")[0]],[L("Level","লেভেল"),fmt(G.level)],[L("Kills","খুন"),fmt(G.kills)],[L("Scrip","স্ক্রিপ"),fmt(G.scrip)],[L("Humanity","মানবতা"),fmt(G.humanity)],[L("Districts","এলাকা"),fmt(died?G.district+"/8":"8/8")],[L("Minutes","মিনিট"),"~"+fmt(mins)]].map(function(s){return '<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join("");
  show("screen-ending");
 }
 $("btnDownload").addEventListener("click",function(){
  if(!G)return;
- var lines=["NEON VESPER: PROTOCOL MIRAGE — CONTRACT LOG","Class: "+G.cls.name+" · Difficulty: "+G.diff.label,"Level "+G.level+" · Kills "+G.kills+" · Scrip "+G.scrip+" · Humanity "+G.humanity,"","CHOICES:"].
-  concat(G.choicesMade.length?G.choicesMade:["(none recorded)"]).
-  concat(["","AUGMENTS:"]).concat(G.augments.length?G.augments:["(none)"]).
-  concat(["","LOG:"]).concat(G.log);
- var blob=new Blob([lines.join("\n")],{type:"text/plain"});
+ var augNames=G.augments.map(function(id){var a=AUGMENTS.filter(function(x){return x.id===id})[0];return a?augLoc(a).name:id});
+ var lines=[L("NEON VESPER: PROTOCOL MIRAGE — CONTRACT LOG","নিয়ন ভেসপার: প্রোটোকল মিরাজ — কন্ট্রাক্ট লগ"),
+  L("Class: ","ক্লাস: ")+clsLoc(G.cls).name+" · "+L("Difficulty: ","কাঠিন্য: ")+diffLabel(),
+  L("Level ","লেভেল ")+fmt(G.level)+" · "+L("Kills ","খুন ")+fmt(G.kills)+" · "+L("Scrip ","স্ক্রিপ ")+fmt(G.scrip)+" · "+L("Humanity ","মানবতা ")+fmt(G.humanity),
+  "",L("CHOICES:","সিদ্ধান্ত:")].
+  concat(G.choicesMade.length?G.choicesMade.map(function(c){return L(c.en,c.bn)}):[L("(none recorded)","(কিছু লেখা নেই)") ]).
+  concat(["",L("AUGMENTS:","অগমেন্ট:")]).concat(augNames.length?augNames:[L("(none)","(নেই)") ]).
+  concat(["",L("LOG:","লগ:")]).concat(G.logEntries.map(function(e){return L(e.en,e.bn)})).
+  concat(["",L("— No refunds, mama. Only regrets, free of charge.","— রিফান্ড নাই মামা, আফসোস একদম ফ্রি।")]);
+ var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="neon-vesper-contract-log.txt";document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
+
+/* ================= LANGUAGE SWITCH ================= */
+function hudDistrictText(){
+ return L("District ","এলাকা ")+fmt(G.district+1)+"/"+fmt(8)+" — "+DL(G.district).name+" · "+clsLoc(G.cls).name+" · "+diffLabel();
+}
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.body.classList.toggle("bn",LANG==="bn");
+ document.title=L("NEON VESPER — Protocol: Mirage | High-Tech Gritty Shooter RPG","নিয়ন ভেসপার — প্রোটোকল: মিরাজ | ঢাকার বৃষ্টিতে সাইবারপাংক গুলিগোলা");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+  var entry=STATIC[el.getAttribute("data-i18n")];if(entry)el.innerHTML=entry[LANG];
+ });
+ $("langBn").setAttribute("aria-pressed",LANG==="bn");
+ $("langEn").setAttribute("aria-pressed",LANG==="en");
+ $("btnSound").textContent=L("Sound: ","শব্দ: ")+(soundOn?L("On","চালু"):L("Off","বন্ধ"));
+ $("btnPause").textContent=(G&&G.paused)?L("Resume","চালু করো"):L("Pause","থামাও");
+ $("tDash").textContent=L("DASH","ড্যাশ");$("tFire").textContent=L("FIRE","গুলি");
+ $("tBomb").textContent=L("VOLT","ভোল্ট");$("tStim").textContent=L("STIM","স্টিম");
+ $("classGrid").setAttribute("aria-label",L("Choose class","ক্লাস বেছে নাও"));
+ $("diffGroup").setAttribute("aria-label",L("Difficulty","কাঠিন্য"));
+ canvas.setAttribute("aria-label",L("Top-down shooter arena. Use WASD to move and mouse to aim and fire.","টপ-ডাউন শুটার এরিনা। WASD দিয়ে নড়ো, মাউসে নিশানা করে গুলি করো।"));
+ renderTitle();
+ $("btnNext").textContent=(G&&G.district<7)?L("Push Deeper — ","আরও গভীরে যাও — ")+DL(G.district+1).name+" →":L("Push Deeper →","আরও গভীরে যাও →");
+ if(G){
+  $("hudDistrict").textContent=hudDistrictText();
+  renderWeapons();updateHUD();renderLog();
+  if(!$("screen-inter").classList.contains("hidden"))renderIntermission(G.interBonus,true);
+  if(!$("screen-ending").classList.contains("hidden")&&G.endCache)ending(G.endCache.died);
+  if(!$("overlay").classList.contains("hidden")){
+   if(G.overlayKind==="pause")showPauseOverlay();
+   else if(G.overlayKind==="level")levelUpDraft(true);
+   else if(G.overlayKind==="death")playerDown(true);
+  }
+ }
+}
+function setLang(l){LANG=l;applyLang()}
+$("langBn").addEventListener("click",function(){setLang("bn")});
+$("langEn").addEventListener("click",function(){setLang("en")});
+applyLang();
 </script>
 </body>
 </html>
