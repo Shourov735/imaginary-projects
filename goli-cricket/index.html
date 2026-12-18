@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>গলি ক্রিকেট: ছক্কা না জানালা? · Goli Cricket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#0b1220; --bg2:#101a2e; --card:#16233c; --card2:#1b2c4a;
+    --ink:#f4f1e6; --muted:#b9c2d6; --amber:#ffb627; --amber2:#ff7b3d;
+    --green:#2fbf71; --green-d:#0e6e4a; --red:#f2542d; --teal:#37c8c3;
+    --line:rgba(255,255,255,.12); --radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(255,123,61,.20), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, rgba(55,200,195,.14), transparent 55%),
+      linear-gradient(180deg,#0d1730, var(--bg) 340px);
+    color:var(--ink);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100vh;
+  }
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
+  /* fixed chrome */
+  .back-pill{
+    position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:10px; z-index:60;
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:8px 14px;
+    background:rgba(10,16,30,.82); color:var(--ink); text-decoration:none; font-weight:600;
+    border:1px solid var(--line); border-radius:999px; backdrop-filter:blur(8px); font-size:.92rem;
+  }
+  .back-pill:hover{border-color:var(--amber)}
+  .top-controls{
+    position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:10px; z-index:60;
+    display:flex; gap:8px; align-items:center;
+  }
+  .lang-switch{display:flex; background:rgba(10,16,30,.85); border:1px solid var(--line); border-radius:999px; overflow:hidden; backdrop-filter:blur(8px)}
+  .lang-switch button{border:0; background:transparent; color:var(--muted); padding:8px 14px; font-weight:700; min-height:40px}
+  .lang-switch button.active{background:var(--amber); color:#241300}
+  .icon-btn{
+    width:42px; height:42px; border-radius:999px; border:1px solid var(--line);
+    background:rgba(10,16,30,.85); color:var(--ink); font-size:1.05rem; backdrop-filter:blur(8px);
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:70px 16px 48px}
+  /* title */
+  .hero{border-radius:24px; overflow:hidden; border:1px solid var(--line); box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .hero img{display:block; width:100%; height:auto; aspect-ratio:16/8.2; object-fit:cover; object-position:center 38%}
+  .title-block{text-align:center; padding:26px 10px 6px}
+  .kicker{color:var(--teal); font-weight:700; letter-spacing:.04em; margin:0 0 6px}
+  h1{font-size:clamp(2rem,6.2vw,3.6rem); line-height:1.12; margin:0; font-weight:800}
+  h1 .accent{color:var(--amber)}
+  .subtitle{color:var(--muted); font-size:clamp(1rem,2.6vw,1.2rem); max-width:720px; margin:12px auto 0; line-height:1.55}
+  .setup{
+    margin:26px auto 0; max-width:860px; background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+  }
+  .setup-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .setup h3{margin:0 0 10px; font-size:1rem; color:var(--amber)}
+  .seg{display:flex; flex-wrap:wrap; gap:8px}
+  .seg button{
+    flex:1 1 auto; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink);
+    border-radius:12px; padding:9px 10px; font-weight:600; font-size:.95rem; line-height:1.3;
+  }
+  .seg button small{display:block; color:var(--muted); font-weight:400; font-size:.78rem}
+  .seg button.active{background:var(--green-d); border-color:var(--green); color:#fff}
+  .seg button.active small{color:#c9f2dd}
+  .start-btn{
+    display:block; width:100%; margin-top:20px; border:0; border-radius:16px; padding:16px;
+    background:linear-gradient(90deg,var(--amber),var(--amber2)); color:#2a1500;
+    font-size:1.3rem; font-weight:800; box-shadow:0 12px 30px rgba(255,150,40,.30);
+  }
+  .start-btn:hover{filter:brightness(1.06)}
+  .how{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:960px; margin:22px auto 0}
+  .how article{background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .how h3{margin:0 0 8px; font-size:1.05rem}
+  .how p{margin:0; color:var(--muted); line-height:1.6; font-size:.95rem}
+  .rules{max-width:960px; margin:14px auto 0; background:rgba(255,182,39,.07); border:1px dashed rgba(255,182,39,.45); border-radius:var(--radius); padding:16px 20px}
+  .rules h3{margin:0 0 8px; color:var(--amber)}
+  .rules ul{margin:0; padding-left:1.2em; color:var(--ink); line-height:1.75}
+  .signs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:20px auto 0; max-width:960px}
+  .signs span{border:1px solid var(--line); background:rgba(10,16,30,.6); border-radius:999px; padding:6px 14px; color:var(--muted); font-size:.9rem}
+  /* match */
+  .hidden{display:none !important}
+  .scorebug{
+    display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; justify-content:space-between;
+    background:linear-gradient(90deg,#0e2a1e,#123524 55%,#0e2a1e); border:1px solid rgba(47,191,113,.4);
+    border-radius:16px; padding:12px 18px; margin-bottom:12px;
+  }
+  .sb-main{font-size:clamp(1.25rem,4vw,1.8rem); font-weight:800; line-height:1.2}
+  .sb-main .ov{color:var(--amber); font-size:.72em; font-weight:700}
+  .sb-sub{color:#c9f2dd; font-size:.95rem; line-height:1.5}
+  .sb-right{text-align:right; color:var(--muted); font-size:.92rem; line-height:1.55}
+  .sb-right b{color:var(--ink)}
+  .stage{position:relative; border-radius:20px; overflow:hidden; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.45); background:#1a2340}
+  canvas{display:block; width:100%; height:auto; aspect-ratio:960/600}
+  .banner{
+    position:absolute; inset:auto 0 8% 0; text-align:center; pointer-events:none; padding:0 12px;
+    font-size:clamp(1.7rem,6vw,3.2rem); font-weight:800; line-height:1.15;
+    text-shadow:0 3px 0 rgba(0,0,0,.45), 0 10px 34px rgba(0,0,0,.7);
+    opacity:0; transform:scale(.85); transition:opacity .18s, transform .18s;
+  }
+  .banner.show{opacity:1; transform:scale(1)}
+  .banner small{display:block; font-size:.42em; color:var(--amber); font-weight:700; margin-top:4px}
+  .toast{
+    position:absolute; top:12px; left:50%; transform:translateX(-50%); max-width:92%;
+    background:rgba(10,16,30,.88); border:1px solid rgba(255,182,39,.55); color:var(--ink);
+    border-radius:999px; padding:8px 18px; font-weight:600; text-align:center; font-size:.95rem;
+    opacity:0; transition:opacity .25s; pointer-events:none;
+  }
+  .toast.show{opacity:1}
+  .over-chips{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:12px 2px 0; color:var(--muted); font-size:.9rem}
+  .chip{
+    min-width:34px; height:34px; padding:0 8px; display:inline-flex; align-items:center; justify-content:center;
+    border-radius:999px; background:rgba(255,255,255,.07); border:1px solid var(--line); font-weight:700; color:var(--ink);
+  }
+  .chip.four{background:var(--green-d); border-color:var(--green)}
+  .chip.six{background:var(--amber); color:#2a1500; border-color:var(--amber)}
+  .chip.wkt{background:var(--red); border-color:var(--red); color:#fff}
+  .chip.wide{background:rgba(55,200,195,.2); border-color:var(--teal)}
+  /* meters + controls */
+  .meter-wrap{margin:14px 0 4px}
+  .meter-label{display:flex; justify-content:space-between; color:var(--muted); font-size:.88rem; margin-bottom:6px; gap:10px}
+  .meter{position:relative; height:18px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--line); overflow:hidden}
+  .meter .sweet{position:absolute; top:0; bottom:0; background:rgba(47,191,113,.45); border-left:2px solid var(--green); border-right:2px solid var(--green)}
+  .meter .needle{position:absolute; top:-2px; bottom:-2px; width:6px; margin-left:-3px; border-radius:3px; background:var(--amber); box-shadow:0 0 12px rgba(255,182,39,.8)}
+  .controls{margin-top:14px}
+  .controls h3{margin:0 0 10px; font-size:1.05rem}
+  .controls h3 .hint{color:var(--muted); font-weight:400; font-size:.9rem}
+  .shot-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .shot-btn{
+    border:1px solid var(--line); border-radius:16px; padding:14px 8px; color:var(--ink);
+    background:linear-gradient(180deg,var(--card2),var(--card)); font-weight:800; font-size:1.08rem; line-height:1.3;
+    transition:transform .08s, border-color .15s, opacity .15s;
+  }
+  .shot-btn small{display:block; font-weight:400; color:var(--muted); font-size:.8rem; margin-top:3px}
+  .shot-btn kbd{display:inline-block; margin-top:6px; background:rgba(255,255,255,.1); border:1px solid var(--line); border-bottom-width:3px; border-radius:6px; padding:1px 8px; font-family:inherit; font-size:.78rem; color:var(--amber)}
+  .shot-btn:disabled{opacity:.74; cursor:default}
+  .shot-btn.live{border-color:var(--amber); box-shadow:0 0 0 2px rgba(255,182,39,.35), 0 10px 24px rgba(0,0,0,.35)}
+  .shot-btn:not(:disabled):active{transform:scale(.96)}
+  .shot-btn.loft{background:linear-gradient(180deg,#5a2c10,#3d1e0c); border-color:rgba(255,150,60,.5)}
+  .bowl-row{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:stretch; margin-top:12px}
+  .field-seg{display:flex; gap:8px; flex-wrap:wrap}
+  .field-seg button{flex:1 1 auto; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink); border-radius:12px; padding:9px 10px; font-weight:600}
+  .field-seg button.active{background:#134e4a; border-color:var(--teal)}
+  .bowl-btn{
+    border:0; border-radius:16px; padding:14px 30px; font-size:1.2rem; font-weight:800; color:#06281a;
+    background:linear-gradient(90deg,var(--green),var(--teal)); box-shadow:0 12px 28px rgba(47,191,113,.3);
+  }
+  .bowl-btn:disabled{opacity:.4; box-shadow:none}
+  .pause-row{display:flex; justify-content:flex-end; margin-top:10px}
+  .ghost-btn{border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:7px 16px; font-weight:600}
+  .ghost-btn:hover{color:var(--ink); border-color:var(--amber)}
+  /* panels */
+  .panels{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+  .panel{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .panel h3{margin:0 0 12px; font-size:1.05rem; color:var(--amber)}
+  .comm{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  .comm li{line-height:1.55; color:var(--ink); border-bottom:1px dashed rgba(255,255,255,.08); padding-bottom:9px; font-size:.96rem}
+  .comm li:last-child{border-bottom:0; padding-bottom:0}
+  .comm .ov-tag{color:var(--teal); font-weight:700; margin-right:6px; white-space:nowrap}
+  .comm li.big{font-weight:700; color:var(--amber)}
+  table{width:100%; border-collapse:collapse; font-size:.92rem}
+  th,td{padding:6px 4px; text-align:right; border-bottom:1px solid rgba(255,255,255,.07)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted); font-weight:600; font-size:.82rem}
+  tr.at-crease td{color:var(--amber); font-weight:700}
+  tr.did-not td{color:var(--muted)}
+  .out-how{color:var(--muted); font-size:.82rem; display:block}
+  .card-sub{color:var(--muted); font-size:.88rem; margin:12px 0 4px; font-weight:700}
+  /* break + end */
+  .break-card{
+    margin-top:16px; text-align:center; background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid rgba(255,182,39,.5); border-radius:var(--radius); padding:24px 18px;
+  }
+  .break-card h2{margin:0 0 8px; font-size:clamp(1.4rem,4.5vw,2rem)}
+  .break-card p{color:var(--muted); line-height:1.65; margin:6px auto; max-width:560px}
+  .break-card .start-btn{max-width:420px; margin:16px auto 0}
+  .end-hero{border-radius:24px; overflow:hidden; border:1px solid var(--line)}
+  .end-hero img{display:block; width:100%; aspect-ratio:16/6.4; object-fit:cover; object-position:center 30%}
+  .end-title{text-align:center; padding:24px 8px 4px}
+  .end-title h2{font-size:clamp(1.9rem,6vw,3.2rem); margin:0; line-height:1.15}
+  .rank-badge{
+    display:inline-block; margin-top:14px; padding:10px 26px; border-radius:999px; font-weight:800; font-size:1.1rem;
+    background:linear-gradient(90deg,var(--amber),var(--amber2)); color:#2a1500;
+  }
+  .end-story{color:var(--muted); text-align:center; max-width:680px; margin:16px auto 0; line-height:1.7; font-size:1.02rem}
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:860px; margin:22px auto 0}
+  .stat{background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:16px; padding:16px 8px; text-align:center}
+  .stat b{display:block; font-size:1.55rem; color:var(--amber); line-height:1.2}
+  .stat span{color:var(--muted); font-size:.85rem}
+  .report{max-width:860px; margin:16px auto 0; background:rgba(255,182,39,.06); border:1px dashed rgba(255,182,39,.5); border-radius:var(--radius); padding:18px 22px; line-height:1.75}
+  .report h3{margin:0 0 10px; color:var(--amber)}
+  .report p{margin:6px 0}
+  .end-actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:24px}
+  .end-actions button{border-radius:14px; padding:13px 24px; font-weight:800; font-size:1.02rem; border:1px solid var(--line); background:var(--card2); color:var(--ink)}
+  .end-actions .primary{border:0; background:linear-gradient(90deg,var(--amber),var(--amber2)); color:#2a1500}
+  footer{text-align:center; color:var(--muted); margin-top:40px; font-size:.9rem; line-height:1.7}
+  @media (max-width:760px){
+    .wrap{padding:64px 12px 40px}
+    .setup-grid{grid-template-columns:1fr}
+    .how{grid-template-columns:1fr}
+    .panels{grid-template-columns:1fr}
+    .shot-grid{grid-template-columns:1fr 1fr}
+    .stat-grid{grid-template-columns:1fr 1fr}
+    .bowl-row{grid-template-columns:1fr}
+    .bowl-btn{width:100%}
+    .sb-right{text-align:left}
+    .hero img{aspect-ratio:16/10}
+    .back-pill{font-size:.85rem; padding:7px 11px}
+    .lang-switch button{padding:7px 11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .banner,.toast,.shot-btn{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="back-pill" href="../">← সব পাগলামি · All games</a>
+<div class="top-controls">
+  <button class="icon-btn" id="muteBtn" aria-label="Sound on/off">🔊</button>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button id="langBn" class="active">বাংলা</button>
+    <button id="langEn">English</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ============ TITLE ============ -->
+  <section id="titleScreen">
+    <div class="hero"><img src="assets/key-art.webp" alt="ঢাকার গলিতে টেপ-টেনিস ক্রিকেট — বারান্দায় দর্শক, রিকশা আর চায়ের দোকান" /></div>
+    <div class="title-block">
+      <p class="kicker" id="kicker"></p>
+      <h1 id="gameTitle"></h1>
+      <p class="subtitle" id="gameSubtitle"></p>
+    </div>
+
+    <div class="setup">
+      <div class="setup-grid">
+        <div><h3 id="diffLabel"></h3><div class="seg" id="diffSeg"></div></div>
+        <div><h3 id="oversLabel"></h3><div class="seg" id="oversSeg"></div></div>
+        <div><h3 id="tossLabel"></h3><div class="seg" id="tossSeg"></div></div>
+      </div>
+      <button class="start-btn" id="startBtn"></button>
+    </div>
+
+    <div class="how">
+      <article><h3 id="how1t"></h3><p id="how1p"></p></article>
+      <article><h3 id="how2t"></h3><p id="how2p"></p></article>
+      <article><h3 id="how3t"></h3><p id="how3p"></p></article>
+    </div>
+
+    <div class="rules"><h3 id="rulesTitle"></h3><ul id="rulesList"></ul></div>
+    <div class="signs" id="signStrip"></div>
+  </section>
+
+  <!-- ============ MATCH ============ -->
+  <section id="matchScreen" class="hidden">
+    <div class="scorebug">
+      <div>
+        <div class="sb-main" id="sbMain"></div>
+        <div class="sb-sub" id="sbSub"></div>
+      </div>
+      <div class="sb-right" id="sbRight"></div>
+    </div>
+
+    <div class="stage">
+      <canvas id="cv" width="960" height="600" aria-label="Goli cricket match scene"></canvas>
+      <div class="toast" id="toast"></div>
+      <div class="banner" id="banner" aria-live="polite"></div>
+    </div>
+
+    <div class="over-chips" id="overChips"></div>
+
+    <div class="meter-wrap" id="meterWrap">
+      <div class="meter-label"><span id="meterLeft"></span><span id="meterRight"></span></div>
+      <div class="meter"><div class="sweet" id="meterSweet"></div><div class="needle" id="meterNeedle"></div></div>
+    </div>
+
+    <div class="controls" id="batControls">
+      <h3><span id="batTitle"></span> <span class="hint" id="batHint"></span></h3>
+      <div class="shot-grid" id="shotGrid"></div>
+    </div>
+
+    <div class="controls hidden" id="bowlControls">
+      <h3><span id="bowlTitle"></span> <span class="hint" id="bowlHint"></span></h3>
+      <div class="shot-grid" id="deliveryGrid"></div>
+      <div class="bowl-row">
+        <div>
+          <h3 id="fieldTitle" style="margin-bottom:8px"></h3>
+          <div class="field-seg" id="fieldSeg"></div>
+        </div>
+        <button class="bowl-btn" id="bowlBtn"></button>
+      </div>
+    </div>
+
+    <div class="pause-row"><button class="ghost-btn" id="pauseBtn"></button></div>
+
+    <div class="break-card hidden" id="breakCard">
+      <h2 id="breakTitle"></h2>
+      <p id="breakText"></p>
+      <button class="start-btn" id="breakBtn"></button>
+    </div>
+
+    <div class="panels">
+      <div class="panel"><h3 id="commTitle"></h3><ul class="comm" id="commList" aria-live="polite"></ul></div>
+      <div class="panel"><h3 id="cardTitle"></h3><div id="scorecard"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="endScreen" class="hidden">
+    <div class="end-hero"><img src="assets/key-art.webp" alt="" /></div>
+    <div class="end-title">
+      <h2 id="endTitle"></h2>
+      <div><span class="rank-badge" id="rankBadge"></span></div>
+      <p class="end-story" id="endStory"></p>
+    </div>
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="report"><h3 id="reportTitle"></h3><div id="reportBody"></div></div>
+    <div class="end-actions">
+      <button class="primary" id="againBtn"></button>
+      <button id="downloadBtn"></button>
+      <button id="homeBtn"></button>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+"use strict";
+/* ================= i18n ================= */
+var STR = {
+bn:{
+  kicker:"ষষ্ঠ পাগলামি · পাড়া বনাম পাশের গলি",
+  title:'গলি ক্রিকেট: <span class="accent">ছক্কা না জানালা?</span>',
+  subtitle:"টেপ-টেনিস বল, ইটের স্টাম্প, বারান্দায় খালাম্মাদের গ্যালারি আর চায়ের দোকানের ধারাভাষ্য — পাড়ার সম্মান বাঁচাতে মাঠে নামুন, ক্যাপ্টেন!",
+  diffLabel:"🔥 প্রতিপক্ষ কতটা সিরিয়াস?", oversLabel:"⏱️ ম্যাচ কত ওভারের?", tossLabel:"🪙 টস জিতেছেন! আগে কী করবেন?",
+  diff_easy:"পাড়ার বন্ধু", diff_easy_sub:"আড্ডার মেজাজে খেলা",
+  diff_normal:"সিরিয়াস মামা", diff_normal_sub:"সম্মান জড়িত আছে",
+  diff_hard:"জাতীয় দলের ট্রায়াল", diff_hard_sub:"নির্বাচক বারান্দায় বসা",
+  oversUnit:"ওভার", overs_sub2:"ঝটপট ম্যাচ", overs_sub3:"আসল মজা", overs_sub5:"পূর্ণাঙ্গ যুদ্ধ",
+  toss_bat:"🏏 আগে ব্যাটিং", toss_bat_sub:"রান তুলে চাপ দিই",
+  toss_bowl:"🎯 আগে বোলিং", toss_bowl_sub:"তাড়া করাই মজা",
+  start:"মাঠে নামুন! 🏏",
+  how1t:"🏏 ব্যাটিং: টাইমিংই সব",
+  how1p:"বলার দৌড়ে আসবে, বল ছুটবে আপনার দিকে। বল ক্রিজের কাছে এলেই শট বেছে চাপুন — কাট, ডিফেন্স, পুল, নাকি সোজা ছক্কা। অফ-সাইডের বলে কাট, লেগ-সাইডে পুল জমে ভালো। দেরি করলে ইটের স্টাম্প উড়ে যাবে!",
+  how2t:"🎯 বোলিং: ক্যাপ্টেনের চাল",
+  how2p:"প্রতি বলে ডেলিভারি বাছুন — ইয়র্কার, স্লোয়ার, বাউন্সার, গুগলি। তারপর কাঁটা সবুজ ঘরে এলেই 'বল করুন' চাপুন। ফিল্ডিং সাজানোও আপনার হাতে: আক্রমণাত্মক, ব্যালান্স, নাকি রক্ষণাত্মক?",
+  how3t:"☕ গলির আবহাওয়া",
+  how3p:"চা-বিরতিতে মনোযোগ বাড়ে, লোডশেডিংয়ে ফ্লাডলাইট কাঁপে, রিকশার বেল বাজে ঠিক গুরুত্বপূর্ণ মুহূর্তে। আর জানালায় বল লাগলে? খালাম্মা নিজেই আম্পায়ার — আউট!",
+  rulesTitle:"📜 গলির আইন (অপরিবর্তনীয়)",
+  rules:["এক হাতে ক্যাচ = আউট। দুই হাতে ধরলে শুধু প্রশংসা।",
+         "জানালা ভাঙলে আউট + খালাম্মার বকা + বল জব্দ (এক ওভারের জন্য)।",
+         "ড্রেনে বল গেলে বাউন্ডারি, কিন্তু বল তুলতে যাবে যে মেরেছে সে-ই।",
+         "চা-বিরতির পর প্রথম বলটা সবসময় 'সেট' হওয়ার বল। আম্পায়ার মানুক বা না মানুক।",
+         "শেষ ওভারে রিকশা ঢুকলে খেলা থামবে, রিকশাওয়ালা মামাই শেষ কথা।"],
+  signs:["চা ঘর — বাকি বন্ধ, ভালোবাসা চালু","গ্যারেজ — হয়ে যাবে, ইনশাআল্লাহ (সোমবার)","মামা, ভাড়া কত? — মিটার নষ্ট, মন ভালো","টং দোকান — ওয়াই-ফাই নাই, চা-ফাই আছে","কফি হাউস — কফি ৩৫০, ফেনা ফ্রি"],
+  youTeam:"পাড়ার টাইগার্স", aiTeam:"পাশের গলি ইউনাইটেড",
+  innings1:"১ম ইনিংস", innings2:"২য় ইনিংস",
+  target:"লক্ষ্য {n}", need:"জিততে চাই {r} রান, {b} বলে", rrr:"প্রয়োজনীয় রান-রেট {x}",
+  crr:"রান-রেট {x}", wicketsLeft:"উইকেট বাকি {n}",
+  battingNow:"ব্যাটিংয়ে", bowlingNow:"বল করছেন",
+  thisOver:"এই ওভার:", overWord:"ওভার",
+  batTitle:"শট বাছুন!", batHint:"বল কাছে এলেই চাপুন — সবুজ ঘরটাই সেরা টাইমিং",
+  bowlTitle:"ডেলিভারি বাছুন", bowlHint:"তারপর কাঁটা সবুজে এলেই বল করুন",
+  fieldTitle:"ফিল্ডিং সাজানো", bowlBtn:"বল করুন! 🎯",
+  meterBall:"বল আসছে…", meterSweet:"সবুজ = পারফেক্ট টাইমিং",
+  meterAim:"নিশানা কাঁটা", meterAimSweet:"সবুজে থামান = নিখুঁত বল",
+  pause:"⏸️ বিরতি", resume:"▶️ আবার খেলা",
+  commTitle:"🎙️ চায়ের দোকানের ধারাভাষ্য", cardTitle:"📋 স্কোরকার্ড",
+  batterCol:"ব্যাটার", outCol:"কীভাবে আউট", notOut:"নট আউট", didNotBat:"ব্যাটিংয়ে নামেননি",
+  bowlerCol:"বোলার", extras:"অতিরিক্ত (ওয়াইড)",
+  shot_cut:"কাট শট", shot_cut_sub:"অফ-সাইডে সেরা",
+  shot_defend:"ডিফেন্স", shot_defend_sub:"নিরাপদ, ধৈর্য ধরুন",
+  shot_pull:"পুল শট", shot_pull_sub:"লেগ-সাইডে ঝড়",
+  shot_loft:"ছক্কা হাঁকান!", shot_loft_sub:"ছাদ না জানালা?",
+  del_yorker:"ইয়র্কার", del_yorker_sub:"পায়ের গোড়ায়",
+  del_slower:"স্লোয়ার", del_slower_sub:"ধোঁকা দেওয়া বল",
+  del_bouncer:"বাউন্সার", del_bouncer_sub:"মাথার উপর দিয়ে",
+  del_googly:"গুগলি", del_googly_sub:"ঘুরপাক খাওয়া রহস্য",
+  field_attack:"আক্রমণাত্মক", field_balanced:"ব্যালান্স", field_defensive:"রক্ষণাত্মক",
+  banner_four:"চার! 🔥", banner_six:"ছক্কা! 🚀", banner_wicket:"আউট! 😱",
+  banner_dot:"ডট বল", banner_runs:"{n} রান", banner_wide:"ওয়াইড!",
+  banner_window:"জানালা! 🪟💥",
+  breakTitle:"ইনিংস বিরতি ☕",
+  breakTextBat:"{team} তুলেছে {score}/{wkts}। এবার আপনার পালা — লক্ষ্য {target}। খালাম্মারা বারান্দা থেকে চা পাঠিয়েছেন, মনোযোগ এখন তুঙ্গে!",
+  breakTextBowl:"আপনারা তুলেছেন {score}/{wkts}। এবার বল হাতে রক্ষা করুন — {team}-এর লক্ষ্য {target}। ফিল্ডিং সাজান বুদ্ধি করে!",
+  breakBtn:"দ্বিতীয় ইনিংস শুরু!",
+  endWin:"জিতেছেন, ক্যাপ্টেন! 🏆", endLose:"হারলেন… কিন্তু সম্মান অটুট 💪", endTie:"টাই! চা দিয়ে মীমাংসা ☕🤝",
+  rankWord:"র‍্যাংক",
+  again:"আবার ম্যাচ! 🏏", download:"⬇️ স্কোরকার্ড ডাউনলোড", home:"শুরুর পাতা",
+  reportTitle:"🧾 খালাম্মার রিপোর্ট কার্ড",
+  footer:"গলি ক্রিকেট: ছক্কা না জানালা? — ষষ্ঠ পাগলামি। বল হারালে দায়িত্ব ব্যাটারের।",
+  statYou:"আপনাদের স্কোর", statAi:"ওদের স্কোর", statSixes:"আপনাদের ছক্কা", statWkts:"নেওয়া উইকেট",
+  vsWord:"বনাম", oversShort:"ওভার",
+  dlTitle:"গলি ক্রিকেট: ছক্কা না জানালা? — স্কোরকার্ড",
+  dlResult:"ফলাফল", dlInnings:"ইনিংস", dlLog:"বল-বাই-বল"
+},
+en:{
+  kicker:"The sixth paglami · Para vs the next lane",
+  title:'Goli Cricket: <span class="accent">Six or Window?</span>',
+  subtitle:"Tape-tennis ball, brick stumps, aunties in the balcony gallery and commentary from the cha stall — defend the para's honour, Captain!",
+  diffLabel:"🔥 How serious is the opposition?", oversLabel:"⏱️ How many overs?", tossLabel:"🪙 You won the toss! First move?",
+  diff_easy:"Para Friend", diff_easy_sub:"A relaxed adda match",
+  diff_normal:"Serious Mama", diff_normal_sub:"Honour is at stake",
+  diff_hard:"National Team Trial", diff_hard_sub:"A selector is on the balcony",
+  oversUnit:"overs", overs_sub2:"A quick one", overs_sub3:"The real fun", overs_sub5:"Full-scale war",
+  toss_bat:"🏏 Bat first", toss_bat_sub:"Pile up runs, apply pressure",
+  toss_bowl:"🎯 Bowl first", toss_bowl_sub:"Chasing is the fun part",
+  start:"Take the field! 🏏",
+  how1t:"🏏 Batting: timing is everything",
+  how1p:"The bowler charges in and the ball races at you. As it reaches the crease, pick your shot — cut, defend, pull, or launch the six. Cuts love off-side balls, pulls love leg-side ones. Hesitate, and the brick stumps fly!",
+  how2t:"🎯 Bowling: the captain's call",
+  how2p:"Choose every delivery — yorker, slower ball, bouncer, googly. Then hit 'Bowl!' when the needle crosses the green. The field is yours too: attacking, balanced, or defensive?",
+  how3t:"☕ Goli weather",
+  how3p:"Cha breaks sharpen focus, load-shedding makes the floodlight flicker, and a rickshaw bell rings at exactly the wrong moment. And if the ball hits a window? Khalamma is the umpire — OUT!",
+  rulesTitle:"📜 The Laws of the Goli (non-negotiable)",
+  rules:["One-hand catch = out. Two hands earns only praise.",
+         "Break a window: out + a scolding from Khalamma + the ball is confiscated (for one over).",
+         "Ball into the drain is a boundary, but whoever hit it fetches it.",
+         "The first ball after a cha break is always a 'getting set' ball. The umpire may disagree.",
+         "If a rickshaw enters in the last over, play stops. Rickshaw mama has the final word."],
+  signs:["Cha Ghar — credit closed, love open","Garage — it'll be done, InshaAllah (Monday)","Mama, fare? — meter broken, heart fine","Tong stall — no Wi-Fi, only Cha-Fi","Coffee house — coffee 350, foam free"],
+  youTeam:"Para Tigers", aiTeam:"Pasher Goli United",
+  innings1:"1st innings", innings2:"2nd innings",
+  target:"Target {n}", need:"Need {r} off {b} balls", rrr:"Required rate {x}",
+  crr:"Run rate {x}", wicketsLeft:"{n} wickets in hand",
+  battingNow:"Batting", bowlingNow:"Bowling",
+  thisOver:"This over:", overWord:"ov",
+  batTitle:"Pick your shot!", batHint:"Press as the ball arrives — the green zone is perfect timing",
+  bowlTitle:"Choose the delivery", bowlHint:"Then bowl when the needle hits the green",
+  fieldTitle:"Field setting", bowlBtn:"Bowl! 🎯",
+  meterBall:"Ball incoming…", meterSweet:"Green = perfect timing",
+  meterAim:"Accuracy needle", meterAimSweet:"Stop it in the green = perfect ball",
+  pause:"⏸️ Pause", resume:"▶️ Resume",
+  commTitle:"🎙️ Cha-stall commentary", cardTitle:"📋 Scorecard",
+  batterCol:"Batter", outCol:"Dismissal", notOut:"not out", didNotBat:"did not bat",
+  bowlerCol:"Bowler", extras:"Extras (wides)",
+  shot_cut:"Cut shot", shot_cut_sub:"Best vs off-side balls",
+  shot_defend:"Defend", shot_defend_sub:"Safe and patient",
+  shot_pull:"Pull shot", shot_pull_sub:"Storm on the leg side",
+  shot_loft:"Launch a six!", shot_loft_sub:"Rooftop or window?",
+  del_yorker:"Yorker", del_yorker_sub:"Right at the toes",
+  del_slower:"Slower ball", del_slower_sub:"The deception delivery",
+  del_bouncer:"Bouncer", del_bouncer_sub:"Over the head it goes",
+  del_googly:"Googly", del_googly_sub:"A spinning mystery",
+  field_attack:"Attacking", field_balanced:"Balanced", field_defensive:"Defensive",
+  banner_four:"FOUR! 🔥", banner_six:"SIX! 🚀", banner_wicket:"OUT! 😱",
+  banner_dot:"Dot ball", banner_runs:"{n} run(s)", banner_wide:"Wide!",
+  banner_window:"THE WINDOW! 🪟💥",
+  breakTitle:"Innings break ☕",
+  breakTextBat:"{team} posted {score}/{wkts}. Your turn now — target {target}. The aunties have sent down cha from the balcony; focus is at its peak!",
+  breakTextBowl:"You posted {score}/{wkts}. Now defend it with the ball — {team} need {target}. Set your field wisely!",
+  breakBtn:"Start the second innings!",
+  endWin:"You win, Captain! 🏆", endLose:"Defeat… but honour intact 💪", endTie:"A tie! Settled over cha ☕🤝",
+  rankWord:"Rank",
+  again:"Rematch! 🏏", download:"⬇️ Download scorecard", home:"Start page",
+  reportTitle:"🧾 Khalamma's report card",
+  footer:"Goli Cricket: Six or Window? — the sixth paglami. Lost balls are the batter's responsibility.",
+  statYou:"Your score", statAi:"Their score", statSixes:"Your sixes", statWkts:"Wickets taken",
+  vsWord:"vs", oversShort:"overs",
+  dlTitle:"Goli Cricket: Six or Window? — Scorecard",
+  dlResult:"Result", dlInnings:"Innings", dlLog:"Ball by ball"
+}};
+var TEAMS = {
+  you:{ names:[["আপনি (ক্যাপ্টেন)","You (Captain)"],["রফিক মামা","Rafik Mama"],["টুনটুনি","Tuntuni"],["বাবু ভাই","Babu Bhai"],["ছোটন","Chhoton"],["লিটন জুনিয়র","Liton Junior"]] },
+  ai:{ names:[["সুমন দা","Sumon Da"],["পলাশ","Palash"],["রাজু (স্পিডস্টার)","Raju (Speedstar)"],["মিঠু","Mithu"],["অয়ন","Ayon"],["কালাম চাচা","Kalam Chacha"]] }
+};
+var COMM = {
+bn:{
+  start:["মাঠে নামল দুই দল! বারান্দা গ্যালারি ভর্তি, চায়ের দোকানে বাজি ধরা শেষ। {batter} ক্রিজে, বল হাতে {bowler}।",
+         "রিকশাওয়ালা মামা গলির মুখে ব্যারিকেড দিলেন নিজের রিকশা দিয়ে। খেলা শুরু! {batter} বনাম {bowler}।"],
+  dot:["{bowler}-এর বল, {batter} ঠেকিয়ে দিলেন। বারান্দা থেকে খালাম্মা: 'এই তো, ধৈর্য ধরো বাবা!'",
+       "ডট বল! {batter} ব্যাট ঘোরালেন, বল গেল সোজা কিপারের হাতে। চায়ের দোকানে হাহাকার।",
+       "{bowler} হাসছেন। {batter} আকাশের দিকে তাকিয়ে এমন ভাব করলেন যেন পিচটাই দোষী।",
+       "কোনো রান নয়। পাশের বাসার বিড়ালটা পর্যন্ত হাই তুলল।"],
+  single:["এক রান, সহজ সিঙ্গেল। {batter} দৌড়ে গেলেন, স্যান্ডেলটা পেছনে পড়ে রইল প্রায়।",
+          "ঠেলে দিয়ে এক রান। স্কোরবোর্ডে চক দিয়ে লিখতে লিখতে ছোটন হাঁপিয়ে গেল।",
+          "{batter} গ্যাপে খেললেন, এক রান। রিকশার বেল বাজল সম্মানে।"],
+  two:["দুই রান! {batter} দ্বিতীয় রানের জন্য ঝাঁপ দিলেন, ধুলো উড়ল গলিজুড়ে।",
+       "লম্বা তাড়া, ফিল্ডার ড্রেনের ধার থেকে বল ফেরালেন। দুই রান নিরাপদ।",
+       "দুই রান — বারান্দা থেকে হাততালি, যেন বিশ্বকাপের সেমিফাইনাল।"],
+  four:["চার! {batter}-এর শট সোজা টং দোকানের পাশ দিয়ে! চা-ওয়ালা মামা কাপ বাঁচিয়ে লাফ দিলেন।",
+        "বাউন্ডারি! বল ড্রেনে গিয়ে থামল। নিয়ম অনুযায়ী বল তুলবেন {batter} নিজেই — তবু হাসি মুখে।",
+        "চার রান! {bowler} হাত কোমরে দিয়ে দাঁড়িয়ে, যেন ভাবছেন জীবনের সিদ্ধান্তগুলো নিয়ে।",
+        "কী শট! বারান্দার খালাম্মারা একসঙ্গে 'ওয়াও' — পাড়ার ইতিহাসে প্রথম।"],
+  six:["ছক্কা! বল সোজা তিনতলার ছাদে! {batter} ব্যাট তুলে ধরলেন, খালাম্মা বারান্দা থেকে মিষ্টি ছুড়ে দিলেন (প্রায়)।",
+       "বিশাল ছক্কা! বল গেল পাশের গলিতে, ওখানকার খেলাও থেমে গেল সম্মানে।",
+       "ছক্কা! {bowler}-এর বল এখন কারো পানির ট্যাংকের পাশে বিশ্রাম নিচ্ছে। নতুন বল আনো!",
+       "উড়ে গেল! কবুতরের ঝাঁক ভয় পেয়ে উড়ল, {batter} রাজার মতো দাঁড়িয়ে।"],
+  bowled:["বোল্ড! ইটের স্টাম্প ছিটকে গেল! {batter} ফিরছেন, {bowler}-কে ঘিরে উল্লাস।",
+          "স্টাম্প উড়ে গেল! {batter} ব্যাটের দিকে তাকিয়ে রইলেন, যেন ব্যাটটাই বিশ্বাসঘাতক।",
+          "বোল্ড আউট! বারান্দা থেকে এক খালাম্মা বললেন, 'আহারে, ছেলেটা না খেয়ে খেলতে এসেছে।'"],
+  caught:["ক্যাচ! এক হাতে ধরলেন ফিল্ডার — গলির আইনে আউট! {batter} অবিশ্বাসে তাকিয়ে।",
+          "উঁচুতে উঠল বল, বারান্দার ধারে ক্যাচ! {batter} আউট, গ্যালারি পাগল।",
+          "ক্যাচ আউট! {bowler} দৌড়ে গিয়ে রিকশাওয়ালা মামাকে জড়িয়ে ধরলেন।"],
+  window:["জানালায় লাগল! কাচের শব্দে পুরো গলি চুপ। খালাম্মা বারান্দায় এসে দাঁড়ালেন — {batter} আউট, আর বকা ফ্রি।",
+          "ঠাস! জানালার কাচ কাঁপল। নিয়ম স্পষ্ট: {batter} আউট। বল জব্দ এক ওভারের জন্য।"],
+  lbw:["আপিল! পুরো দল একসঙ্গে চিৎকার — আম্পায়ার আঙুল তুললেন! {batter} এলবিডব্লিউ, মাথা নিচু করে ফিরছেন।",
+       "জোরালো আপিল, আউট! {batter} রিভিউ চাইছেন, কিন্তু গলিতে রিভিউ মানে খালাম্মার মতামত — তিনিও আউট বললেন।"],
+  wide:["ওয়াইড! বল গেল টং দোকানের দিকে। {bowler} মাথা চুলকাচ্ছেন, অতিরিক্ত এক রান।",
+        "ওয়াইড বল! কিপার লাফ দিয়েও পেলেন না। আম্পায়ারের হাত দুই দিকে — যেন উড়তে চাইছেন।"],
+  leave:["{batter} বল ছেড়ে দিলেন! সাহস নাকি ভুল — স্টাম্প বেঁচে গেল অল্পের জন্য।",
+         "ব্যাটই তুললেন না {batter}! বল পাশ দিয়ে গেল। বারান্দা থেকে: 'এটা কী হলো?'"],
+  overEnd:["ওভার শেষ। ফিল্ডাররা জায়গা বদলাচ্ছেন, একজন গেলেন চা আনতে।",
+           "ওভার শেষ! স্কোরবোর্ডের চক ভেঙে গেছে, তবু খেলা চলবে।"],
+  cha:["☕ চা-বিরতি! টং দোকান থেকে গরম চা এলো। পরের কয়েক বল মনোযোগ থাকবে তুঙ্গে।",
+       "☕ খালাম্মা বারান্দা থেকে বিস্কুট পাঠালেন। দলের মনোবল আকাশছোঁয়া!"],
+  load:["💡 লোডশেডিং! ফ্লাডলাইট কাঁপছে, গলি অন্ধকার-আলোয় নাচছে। পরের বলটা ধীরে আসবে, সবাই সাবধান!",
+        "💡 কারেন্ট গেল এলো! জেনারেটরের শব্দে ধারাভাষ্য ডুবে গেল এক মুহূর্ত।"],
+  chase:["তাড়া শুরু! লক্ষ্য {target}। বারান্দা গ্যালারিতে টেনশন, চায়ের কাপে চুমুক থেমে গেছে।",
+         "জিততে চাই {target} রান। {batter} ক্রিজে — পাড়ার সম্মান এখন তাঁর ব্যাটে।"],
+  lastOver:["শেষ ওভার! রিকশাওয়ালা মামা বেল বাজিয়ে ঘোষণা দিলেন — এখন থেকে গলি বন্ধ, শুধু ক্রিকেট।",
+            "শেষ ওভার! খালাম্মারা বারান্দায় দাঁড়িয়ে, কেউ আর বসে নেই।"]
+},
+en:{
+  start:["Both teams take the lane! Balcony gallery is full, bets at the cha stall are settled. {batter} at the crease, {bowler} with the ball.",
+         "Rickshaw mama barricades the lane entrance with his own rickshaw. Play begins! {batter} vs {bowler}."],
+  dot:["{bowler} bowls, {batter} blocks it dead. From the balcony, Khalamma: 'That's it, patience, baba!'",
+       "Dot ball! {batter} swings, straight to the keeper. Groans at the cha stall.",
+       "{bowler} is smiling. {batter} looks at the sky like the pitch itself is to blame.",
+       "No run. Even the neighbour's cat yawns."],
+  single:["One run, an easy single. {batter} sprints through, sandal nearly left behind.",
+          "Nudged away for one. Chhoton is out of breath updating the chalk scoreboard.",
+          "{batter} finds the gap, one run. A rickshaw bell rings in respect."],
+  two:["Two runs! {batter} dives for the second, dust flying down the lane.",
+       "Long chase, the fielder retrieves it from the drain's edge. Two runs safe.",
+       "Two runs — applause from the balconies, like a World Cup semi-final."],
+  four:["FOUR! {batter}'s shot races past the tong stall! The cha mama leaps aside, saving his cups.",
+        "Boundary! The ball stops in the drain. By law, {batter} fetches it himself — smiling anyway.",
+        "Four runs! {bowler} stands hands-on-hips, reconsidering life choices.",
+        "What a shot! Every aunty on every balcony goes 'wow' at once — a para first."],
+  six:["SIX! Straight onto the third-floor roof! {batter} raises the bat; Khalamma nearly throws sweets from the balcony.",
+       "Huge six! The ball lands in the next lane, where their match pauses out of respect.",
+       "SIX! {bowler}'s ball is now resting beside someone's water tank. Fetch a new one!",
+       "Launched! Pigeons scatter in fright while {batter} stands like royalty."],
+  bowled:["BOWLED! The brick stumps scatter! {batter} walks back as {bowler} is mobbed.",
+          "Stumps flying! {batter} stares at the bat, as if it betrayed him.",
+          "Bowled him! An aunty sighs from the balcony: 'Poor boy, came to play without eating.'"],
+  caught:["CAUGHT! One hand — and by goli law, that's out! {batter} cannot believe it.",
+          "Skied it, and taken at the balcony's edge! {batter} is out, the gallery goes mad.",
+          "Caught out! {bowler} sprints off to hug rickshaw mama."],
+  window:["THE WINDOW! The whole lane falls silent at the sound of glass. Khalamma appears on the balcony — {batter} is out, scolding included free.",
+          "CRACK! The windowpane rattles. The law is clear: {batter} out. Ball confiscated for one over."],
+  lbw:["APPEAL! The whole team roars — the umpire raises the finger! {batter} is LBW, walking back head down.",
+       "Huge appeal, given! {batter} asks for a review, but in the goli a review means Khalamma's opinion — she also says out."],
+  wide:["Wide! The ball heads for the tong stall. {bowler} scratches his head; one extra run.",
+        "Wide ball! The keeper leaps and still can't reach. The umpire spreads both arms like he wants to fly."],
+  leave:["{batter} leaves it! Bravery or blunder — the stumps survive by inches.",
+         "{batter} doesn't even lift the bat! The ball passes by. From the balcony: 'What was that?'"],
+  overEnd:["Over complete. Fielders swap ends; one of them goes to fetch cha.",
+           "End of the over! The scoreboard chalk has snapped, but play goes on."],
+  cha:["☕ Cha break! Hot cha arrives from the tong stall. Focus will be razor-sharp for the next few balls.",
+       "☕ Khalamma sends down biscuits from the balcony. Team morale touches the sky!"],
+  load:["💡 Load-shedding! The floodlight flickers, the lane dances between dark and light. The next ball will come slower — careful, everyone!",
+        "💡 Power out, power back! The generator drowns out commentary for a moment."],
+  chase:["The chase begins! Target {target}. Tension in the balcony gallery; cha cups pause mid-sip.",
+         "{target} needed to win. {batter} at the crease — the para's honour rests on this bat."],
+  lastOver:["Final over! Rickshaw mama rings his bell to announce: the lane is closed, only cricket now.",
+            "Last over! The aunties are all standing on their balconies now. Nobody is sitting."],
+}};
+var SIGNS_CANVAS = {
+bn:[["চা ঘর","বাকি বন্ধ, ভালোবাসা চালু"],["গ্যারেজ","হয়ে যাবে ইনশাআল্লাহ"],["টং দোকান","ওয়াই-ফাই নাই, চা-ফাই আছে"],["কফি হাউস","কফি ৩৫০, ফেনা ফ্রি"]],
+en:[["CHA GHAR","credit closed, love open"],["GARAGE","done soon, InshaAllah"],["TONG STALL","no Wi-Fi, only Cha-Fi"],["COFFEE HOUSE","coffee 350, foam free"]]};
+var RANK_TITLES = {
+bn:{S:"ছাদের রাজা — বল এখনো নামেনি",A:"পাড়ার গর্ব, খালাম্মার প্রিয়",B:"সম্মানজনক লড়াই, চা ফ্রি",C:"জানালা বেঁচেছে, এটাই বড় কথা",D:"রিকশাওয়ালারা সালাম জানিয়েছে"},
+en:{S:"King of the Rooftop — the ball is still up there",A:"Pride of the para, Khalamma's favourite",B:"An honourable fight, cha is free",C:"The windows survived; that is what matters",D:"The rickshaw-pullers salute you"}};
+var REPORT = {
+bn:{
+ verdictWin:["খালাম্মার রায়: 'এই ছেলেমেয়েগুলোই পাড়ার ভবিষ্যৎ।' বারান্দা থেকে মিষ্টি বিতরণের ঘোষণা এসেছে।",
+             "খালাম্মার রায়: জয়ের পর গলির মুখে বিজয় মিছিল — রিকশা, সাইকেল আর একটা অতি উৎসাহী বিড়ালসহ।"],
+ verdictLose:["খালাম্মার রায়: 'হারলেও খেলাটা ছিল দেখার মতো।' সান্ত্বনা হিসেবে সবার জন্য এক কাপ করে চা।",
+              "খালাম্মার রায়: পরের ম্যাচে জিতলেই হবে। পাশের গলি ইতিমধ্যে পরের সপ্তাহের চ্যালেঞ্জ পাঠিয়েছে।"],
+ verdictTie:["খালাম্মার রায়: টাই মানে দুই পাড়াই জিতেছে। চায়ের বিল ভাগাভাগি, বন্ধুত্ব অটুট।"],
+ mama:["টং দোকানের মামা: 'ব্যাট ভাঙলে ঠিক করে দেব। মন ভাঙলে চা আছে।'",
+       "রিকশাওয়ালা মামা: 'আমি গলি বন্ধ রেখেছিলাম বলেই তো ম্যাচটা হলো। কৃতিত্বের ভাগ চাই।'",
+       "গ্যারেজের মামা: 'স্টাম্পের ইটগুলো আমার গ্যারেজের। ওগুলো এখন ঐতিহাসিক সম্পদ।'"],
+ review:["⭐⭐⭐⭐⭐ বারান্দা গ্যালারির রিভিউ: 'নাটক, উত্তেজনা, চা — সব ছিল। আবার আসব।'",
+         "⭐⭐⭐⭐ বারান্দা গ্যালারির রিভিউ: 'একটা তারা কম, কারণ শেষ ওভারে কারেন্ট গিয়েছিল।'",
+         "⭐⭐⭐⭐⭐ বিড়ালের রিভিউ: 'ঘুমের মধ্যে মাঝে মাঝে চিৎকার শুনেছি। ভালো লেগেছে।'"],
+ fortune:["পরের ম্যাচের ভবিষ্যদ্বাণী: প্রথম বলেই ছক্কা, নইলে অন্তত জানালা বাঁচবে।",
+          "পরের ম্যাচের ভবিষ্যদ্বাণী: চা-বিরতি আসবে ঠিক যখন দরকার। সবসময়ই আসে।",
+          "পরের ম্যাচের ভবিষ্যদ্বাণী: পাশের গলি প্রতিশোধ নিতে আসবে। তৈরি থাকুন।"],
+ share:"📸 স্ক্রিনশট নিন, বন্ধুকে পাঠান — 'তুই এই র‍্যাংক পারবি?'"},
+en:{
+ verdictWin:["Khalamma's verdict: 'These kids are the future of the para.' Sweets will be distributed from the balcony.",
+             "Khalamma's verdict: a victory parade at the lane entrance — rickshaws, bicycles and one overexcited cat."],
+ verdictLose:["Khalamma's verdict: 'A loss, but what a match to watch.' Consolation cha for everyone.",
+              "Khalamma's verdict: win the next one, that's all. The next lane has already sent next week's challenge."],
+ verdictTie:["Khalamma's verdict: a tie means both paras won. The cha bill is split; the friendship is intact."],
+ mama:["Tong-stall mama: 'Broken bat? I'll fix it. Broken heart? There's cha.'",
+       "Rickshaw mama: 'The match happened because I closed the lane. I want my share of the credit.'",
+       "Garage mama: 'Those stump bricks are from my garage. They are historical artefacts now.'"],
+ review:["⭐⭐⭐⭐⭐ Balcony gallery review: 'Drama, tension, cha — it had everything. Will return.'",
+         "⭐⭐⭐⭐ Balcony gallery review: 'One star off because the power went in the last over.'",
+         "⭐⭐⭐⭐⭐ The cat's review: 'Heard shouting during my nap. Enjoyed it.'"],
+ fortune:["Next-match fortune: a six off the first ball — or at least the windows survive.",
+          "Next-match fortune: the cha break will arrive exactly when needed. It always does.",
+          "Next-match fortune: the next lane will come seeking revenge. Be ready."],
+ share:"📸 Screenshot it, send it to a friend — 'Can you beat this rank?'"}};
+
+/* ================= state ================= */
+var S = {
+  lang:"bn", screen:"title", muted:false, paused:false,
+  difficulty:"normal", overs:3, toss:"bat",
+  inn:null, inn1:null, inn2:null, inningsNo:1, target:null,
+  phase:"idle", phaseStart:0, delivery:null, outcome:null,
+  selectedDelivery:"yorker", field:"balanced",
+  commentary:[], ballLog:[], buffBalls:0, slowNext:false, flickerUntil:0,
+  chaDone:{}, loadDone:false, swingAt:-9999, result:null, bannerUntil:0,
+  needle:0, crowdExciteUntil:0, windowFlashUntil:0, pausedAt:0
+};
+var SHOTS=["cut","defend","pull","loft"];
+var DELIVERIES=["yorker","slower","bouncer","googly"];
+var FIELDS=["attack","balanced","defensive"];
+var BOWLER_ROTATION=[2,3,4,1,5,0];
+var $=function(id){return document.getElementById(id)};
+
+function bnNum(s){ if(S.lang!=="bn") return String(s); return String(s).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d]}); }
+function t(key,params){
+  var s=(STR[S.lang][key]||key);
+  if(params) for(var k in params) s=s.split("{"+k+"}").join(params[k]);
+  return bnNum(s);
+}
+function teamName(team){ return t(team==="you"?"youTeam":"aiTeam"); }
+function playerName(ref){ return TEAMS[ref.team].names[ref.i][S.lang==="bn"?0:1]; }
+function oversText(balls){ return bnNum(Math.floor(balls/6))+"."+bnNum(balls%6); }
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ================= audio ================= */
+var AC=null;
+function audio(){
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(AC && AC.state==="suspended") AC.resume();
+  return AC;
+}
+function noiseBurst(dur,freq,type,gain){
+  var ac=audio(); if(!ac||S.muted) return;
+  var n=Math.floor(ac.sampleRate*dur), buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+  var src=ac.createBufferSource(); src.buffer=buf;
+  var f=ac.createBiquadFilter(); f.type=type; f.frequency.value=freq;
+  var g=ac.createGain(); g.gain.value=gain;
+  src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+}
+function tone(freq,dur,type,gain,when,slideTo){
+  var ac=audio(); if(!ac||S.muted) return;
+  var o=ac.createOscillator(), g=ac.createGain(), start=ac.currentTime+(when||0);
+  o.type=type; o.frequency.setValueAtTime(freq,start);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,start+dur);
+  g.gain.setValueAtTime(gain,start); g.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  o.connect(g); g.connect(ac.destination); o.start(start); o.stop(start+dur+0.02);
+}
+var SFX={
+  crack:function(){ noiseBurst(0.09,2400,"bandpass",0.5); tone(180,0.08,"triangle",0.25); },
+  cheer:function(big){ noiseBurst(big?1.4:0.8,900,"lowpass",big?0.34:0.2); tone(1560,0.35,"sine",0.05,0.05,2100); tone(1180,0.3,"sine",0.04,0.18,1700); },
+  appeal:function(){ tone(520,0.28,"sawtooth",0.05,0,880); tone(660,0.28,"sawtooth",0.04,0.06,1040); },
+  sad:function(){ tone(392,0.25,"triangle",0.12); tone(330,0.25,"triangle",0.12,0.22); tone(262,0.45,"triangle",0.12,0.44); },
+  bell:function(){ tone(2093,0.18,"sine",0.12); tone(2093,0.22,"sine",0.1,0.16); },
+  glass:function(){ noiseBurst(0.35,5200,"highpass",0.3); tone(3200,0.2,"sine",0.06,0.02,2400); },
+  click:function(){ tone(700,0.05,"sine",0.06); }
+};
+
+/* ================= match setup ================= */
+function newInnings(team){
+  var batting=[];
+  for(var i=0;i<6;i++) batting.push({r:0,b:0,f:0,s:0,out:null,didBat:i<2});
+  return { team:team, score:0, wkts:0, balls:0, extras:0, batting:batting,
+           striker:0, non:1, next:2, bowling:{}, overBalls:[], sixes:0, fours:0 };
+}
+function fieldingTeam(){ return S.inn.team==="you"?"ai":"you"; }
+function currentBowlerIdx(){ return BOWLER_ROTATION[Math.floor(S.inn.balls/6)%6]; }
+function bowlerRef(){ return {team:fieldingTeam(), i:currentBowlerIdx()}; }
+function strikerRef(){ return {team:S.inn.team, i:S.inn.striker}; }
+function addComm(cat,extra){
+  var arr=COMM[S.lang][cat]||COMM.en[cat];
+  var idx=Math.floor(Math.random()*arr.length);
+  S.commentary.unshift({cat:cat,idx:idx,
+    batter:S.inn?strikerRef():null, bowler:S.inn?bowlerRef():null,
+    over:S.inn?(Math.floor(S.inn.balls/6)+"."+(S.inn.balls%6)):"0.0", extra:extra||{}});
+  if(S.commentary.length>30) S.commentary.pop();
+  renderComm();
+}
+function commText(e){
+  var arr=COMM[S.lang][e.cat]||COMM.en[e.cat];
+  var s=arr[Math.min(e.idx,arr.length-1)];
+  if(e.batter) s=s.split("{batter}").join(playerName(e.batter));
+  if(e.bowler) s=s.split("{bowler}").join(playerName(e.bowler));
+  for(var k in e.extra) s=s.split("{"+k+"}").join(e.extra[k]);
+  return bnNum(s);
+}
+
+function startMatch(){
+  audio(); SFX.bell();
+  S.inningsNo=1; S.target=null; S.commentary=[]; S.ballLog=[];
+  S.buffBalls=0; S.slowNext=false; S.chaDone={}; S.loadDone=false; S.result=null; S.paused=false;
+  var firstTeam = S.toss==="bat" ? "you" : "ai";
+  S.inn=newInnings(firstTeam); S.inn1=S.inn; S.inn2=null;
+  S.screen="match";
+  $("titleScreen").classList.add("hidden");
+  $("endScreen").classList.add("hidden");
+  $("matchScreen").classList.remove("hidden");
+  $("breakCard").classList.add("hidden");
+  addComm("start");
+  renderAll();
+  setupNextBall(performance.now()+600);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function isPlayerBatting(){ return S.inn && S.inn.team==="you"; }
+
+function makeDelivery(){
+  var types=["yorker","slower","bouncer","googly","stock"];
+  var type=types[Math.floor(Math.random()*types.length)];
+  var base = S.difficulty==="easy"?1650 : S.difficulty==="hard"?1180 : 1420;
+  if(type==="bouncer") base*=0.82;
+  if(type==="slower"||type==="googly") base*=1.18;
+  if(S.slowNext) base*=1.35;
+  var line=[-1,-1,0,0,0,1,1][Math.floor(Math.random()*7)];
+  var wide = Math.random() < (S.difficulty==="hard"?0.04:0.07);
+  if(wide) line = Math.random()<0.5?-2:2;
+  return {type:type, duration:base, line:line, wide:wide};
+}
+function setupNextBall(at){
+  S.outcome=null;
+  if(isPlayerBatting()){
+    S.delivery=makeDelivery();
+    S.phase="batReady"; S.phaseStart=at||performance.now();
+  }else{
+    S.phase="bowlAim"; S.phaseStart=performance.now();
+  }
+  renderControls(); renderScorebug();
+}
+
+/* ================= outcomes ================= */
+function weightedPick(table){
+  var total=0,i; for(i=0;i<table.length;i++) total+=table[i][1];
+  var r=Math.random()*total;
+  for(i=0;i<table.length;i++){ r-=table[i][1]; if(r<=0) return table[i][0]; }
+  return table[table.length-1][0];
+}
+function R(runs){return {runs:runs,wicket:null,wide:false}}
+function W(kind){return {runs:0,wicket:kind,wide:false}}
+function battingOutcome(shot,quality){
+  var tables={
+    defend:{perfect:[[R(0),5],[R(1),5]],good:[[R(0),7],[R(1),3]],ok:[[R(0),8],[R(1),1],[W("lbw"),0.6]],poor:[[R(0),6],[W("bowled"),2.2],[W("lbw"),0.8]]},
+    cut:{perfect:[[R(4),6],[R(2),2],[R(1),2]],good:[[R(1),4],[R(2),3],[R(4),2],[R(0),1]],ok:[[R(0),4],[R(1),3],[R(2),1],[W("caught"),1.2]],poor:[[R(0),5],[W("caught"),2.4],[W("bowled"),1]]},
+    pull:{perfect:[[R(6),3],[R(4),5],[R(2),2]],good:[[R(2),3],[R(4),3],[R(1),3],[W("caught"),1]],ok:[[R(0),3],[R(1),3],[R(2),2],[W("caught"),2]],poor:[[R(0),4],[W("caught"),2.6],[W("bowled"),1.2]]},
+    loft:{perfect:[[R(6),8],[R(4),2]],good:[[R(6),4],[R(4),2],[R(1),1],[R(0),1],[W("caught"),2]],ok:[[R(6),1],[R(1),2],[R(0),3],[W("caught"),2.4],[W("window"),1.4]],poor:[[R(0),3],[W("window"),2.8],[W("caught"),2],[W("bowled"),1.4]]}
+  };
+  var table=tables[shot][quality].map(function(e){
+    var o=e[0],w=e[1];
+    if(S.difficulty==="hard"){ if(o.wicket)w*=1.35; if(o.runs>=4)w*=0.85; }
+    if(S.difficulty==="easy"){ if(o.wicket)w*=0.65; if(o.runs>=4)w*=1.15; }
+    return [o,w];
+  });
+  var out=weightedPick(table);
+  out.shot=shot; out.quality=quality;
+  return out;
+}
+function bowlingOutcome(){
+  var acc=1-Math.abs(S.needle); /* 1 = perfect */
+  var tier = acc>0.88?"perfect":acc>0.68?"good":acc>0.42?"ok":"poor";
+  if(tier==="poor" && Math.random()<0.3) return {runs:1,wicket:null,wide:true,delivery:S.selectedDelivery,quality:tier};
+  var tables={
+    perfect:[[R(0),6],[W("bowled"),1.4],[W("lbw"),0.8],[R(1),1.5],[R(2),0.3]],
+    good:[[R(0),4],[R(1),3],[R(2),1],[W("caught"),0.8],[W("bowled"),0.4],[R(4),0.8]],
+    ok:[[R(0),2.5],[R(1),3.5],[R(2),1.5],[R(4),1.5],[W("caught"),0.6],[R(6),0.4]],
+    poor:[[R(1),3],[R(2),2],[R(4),2.5],[R(6),1.2],[R(0),1],[W("caught"),0.3]]
+  };
+  var needRate=0;
+  if(S.inningsNo===2 && S.target){
+    var ballsLeft=S.overs*6-S.inn.balls, runsLeft=S.target-S.inn.score;
+    if(ballsLeft>0) needRate=runsLeft/(ballsLeft/6);
+  }
+  var table=tables[tier].map(function(e){
+    var o={runs:e[0].runs,wicket:e[0].wicket,wide:false}, w=e[1];
+    /* delivery flavour */
+    if(S.selectedDelivery==="yorker"){ if(o.wicket==="bowled")w*=1.7; if(tier==="poor"&&o.runs>=4)w*=1.3; }
+    if(S.selectedDelivery==="bouncer"){ if(o.wicket)w*=1.4; if(o.runs===6)w*=1.5; if(o.runs===0)w*=1.2; }
+    if(S.selectedDelivery==="slower"){ if(o.wicket==="caught")w*=1.8; if(o.runs===0)w*=1.25; }
+    if(S.selectedDelivery==="googly"){ if(o.wicket)w*=1.5; if(tier==="poor"&&o.runs>=4)w*=1.35; }
+    /* field setting */
+    if(S.field==="attack"){ if(o.wicket)w*=1.4; if(o.runs>=4)w*=1.25; if(o.runs===1)w*=0.8; }
+    if(S.field==="defensive"){ if(o.wicket)w*=0.8; if(o.runs>=4)w*=0.6; if(o.runs===1||o.runs===2)w*=1.5; }
+    /* AI skill */
+    if(S.difficulty==="hard"){ if(o.runs>=4)w*=1.3; if(o.wicket)w*=0.75; }
+    if(S.difficulty==="easy"){ if(o.runs>=4)w*=0.65; if(o.wicket)w*=1.25; }
+    /* chase aggression */
+    if(needRate>11){ if(o.runs>=4)w*=1.35; if(o.wicket)w*=1.3; if(o.runs===0)w*=0.7; }
+    return [o,w];
+  });
+  var out=weightedPick(table);
+  out.delivery=S.selectedDelivery; out.quality=tier;
+  return out;
+}
+
+/* ================= applying a ball ================= */
+function applyOutcome(out){
+  var inn=S.inn, bIdx=currentBowlerIdx();
+  if(!inn.bowling[bIdx]) inn.bowling[bIdx]={balls:0,runs:0,wkts:0};
+  var bowl=inn.bowling[bIdx];
+  var batterBefore=strikerRef(), bowlerBefore=bowlerRef();
+  var overBefore=Math.floor(inn.balls/6)+"."+(inn.balls%6);
+  var symbol, cat;
+  if(out.wide){
+    inn.score+=1; inn.extras+=1; bowl.runs+=1;
+    symbol="wd"; cat="wide";
+    inn.overBalls.push({symbol:symbol,cls:"wide"});
+  }else{
+    inn.balls+=1; bowl.balls+=1;
+    var bat=inn.batting[inn.striker];
+    bat.b+=1;
+    if(out.wicket){
+      inn.wkts+=1; bowl.wkts+=1;
+      bat.out=out.wicket;
+      symbol="W"; cat=out.wicket;
+      inn.overBalls.push({symbol:symbol,cls:"wkt"});
+      if(inn.wkts<5){
+        inn.striker=inn.next; inn.batting[inn.striker].didBat=true; inn.next+=1;
+      }
+    }else{
+      inn.score+=out.runs; bat.r+=out.runs; bowl.runs+=out.runs;
+      if(out.runs===4){bat.f+=1; inn.fours+=1;}
+      if(out.runs===6){bat.s+=1; inn.sixes+=1;}
+      symbol=String(out.runs);
+      cat = out.runs===0?(out.leave?"leave":"dot"):out.runs===1?"single":out.runs===2?"two":out.runs===4?"four":"six";
+      inn.overBalls.push({symbol:symbol,cls:out.runs===4?"four":out.runs===6?"six":""});
+      if(out.runs%2===1){ var tmp=inn.striker; inn.striker=inn.non; inn.non=tmp; }
+    }
+  }
+  S.ballLog.push({inn:S.inningsNo,over:overBefore,symbol:symbol,
+    batter:batterBefore,bowler:bowlerBefore,cat:cat,runs:out.wide?1:out.runs,wicket:out.wicket});
+  /* commentary uses pre-ball batter/bowler */
+  var arr=COMM[S.lang][cat];
+  S.commentary.unshift({cat:cat,idx:Math.floor(Math.random()*arr.length),
+    batter:batterBefore,bowler:bowlerBefore,over:overBefore,extra:{}});
+  if(S.commentary.length>30) S.commentary.pop();
+  if(S.buffBalls>0) S.buffBalls-=1;
+  S.slowNext=false;
+  showBanner(out);
+  playOutcomeSound(out);
+  renderAll();
+}
+function playOutcomeSound(out){
+  if(out.wicket==="window"){ SFX.crack(); SFX.glass(); setTimeout(function(){SFX.sad()},250); return; }
+  if(out.wicket){ SFX.appeal(); setTimeout(function(){SFX.cheer(false)},200); return; }
+  if(out.wide){ SFX.bell(); return; }
+  if(out.runs>=4){ SFX.crack(); setTimeout(function(){SFX.cheer(out.runs===6)},120); return; }
+  if(out.runs>0){ SFX.crack(); return; }
+  if(!out.leave) noiseBurst(0.06,1500,"bandpass",0.18);
+}
+function showBanner(out){
+  var b=$("banner"), main, sub="";
+  if(out.wicket==="window"){ main=t("banner_window"); sub=playerName({team:S.inn.team,i:S.inn.striker})+" — "+t("banner_wicket"); }
+  else if(out.wicket){ main=t("banner_wicket"); }
+  else if(out.wide){ main=t("banner_wide"); }
+  else if(out.runs===6){ main=t("banner_six"); }
+  else if(out.runs===4){ main=t("banner_four"); }
+  else if(out.runs===0){ main=t("banner_dot"); }
+  else { main=t("banner_runs",{n:out.runs}); }
+  b.innerHTML=esc(main)+(sub?"<small>"+esc(sub)+"</small>":"");
+  b.classList.add("show");
+  S.bannerUntil=performance.now()+2100;
+  if(out.runs>=4||out.wicket) S.crowdExciteUntil=performance.now()+2200;
+  if(out.wicket==="window") S.windowFlashUntil=performance.now()+1600;
+}
+function showToast(msg){
+  var el=$("toast"); el.textContent=msg; el.classList.add("show");
+  setTimeout(function(){el.classList.remove("show")},3400);
+}
+
+function inningsOver(){
+  var inn=S.inn;
+  if(inn.wkts>=5) return true;
+  if(inn.balls>=S.overs*6) return true;
+  if(S.inningsNo===2 && inn.score>=S.target) return true;
+  return false;
+}
+function afterBall(now){
+  var inn=S.inn;
+  if(inningsOver()){
+    if(S.inningsNo===1){
+      S.target=inn.score+1;
+      S.phase="break"; renderControls(); renderScorebug();
+      var nextTeam=inn.team==="you"?"ai":"you";
+      $("breakTitle").textContent=t("breakTitle");
+      $("breakText").textContent = nextTeam==="you"
+        ? t("breakTextBat",{team:teamName(inn.team),score:inn.score,wkts:inn.wkts,target:S.target})
+        : t("breakTextBowl",{score:inn.score,wkts:inn.wkts,team:teamName(nextTeam),target:S.target});
+      $("breakBtn").textContent=t("breakBtn");
+      $("breakCard").classList.remove("hidden");
+      $("breakCard").scrollIntoView({behavior:"smooth",block:"center"});
+      SFX.bell();
+    }else{
+      endMatch();
+    }
+    return;
+  }
+  /* over complete? */
+  if(inn.balls>0 && inn.balls%6===0 && !S.outcome.wide && inn.overBalls.length>=6){
+    var tmp=inn.striker; inn.striker=inn.non; inn.non=tmp;
+    inn.overBalls=[];
+    addComm("overEnd");
+    var oversDone=inn.balls/6;
+    if(oversDone===S.overs-1) addComm("lastOver");
+    /* cha break once per innings, after first over */
+    if(oversDone===1 && S.overs>=3 && !S.chaDone[S.inningsNo]){
+      S.chaDone[S.inningsNo]=true; S.buffBalls=3;
+      addComm("cha"); showToast(commText(S.commentary[0])); SFX.bell();
+    }else if(!S.loadDone && Math.random()<0.35 && oversDone<S.overs){
+      S.loadDone=true; S.slowNext=true; S.flickerUntil=performance.now()+3200;
+      addComm("load"); showToast(commText(S.commentary[0]));
+    }
+    renderAll();
+  }
+  setupNextBall(now+500);
+}
+$("breakBtn").addEventListener("click",function(){
+  audio(); SFX.click();
+  $("breakCard").classList.add("hidden");
+  S.inningsNo=2;
+  var nextTeam=S.inn1.team==="you"?"ai":"you";
+  S.inn=newInnings(nextTeam); S.inn2=S.inn;
+  addComm("start");
+  S.commentary.unshift({cat:"chase",idx:Math.floor(Math.random()*COMM[S.lang].chase.length),
+    batter:strikerRef(),bowler:bowlerRef(),over:"0.0",extra:{target:S.target}});
+  renderAll();
+  setupNextBall(performance.now()+700);
+});
+
+/* ================= player actions ================= */
+function ballProgress(now){
+  if(S.phase!=="ball") return 0;
+  return (now-S.phaseStart)/S.delivery.duration;
+}
+function playShot(shot){
+  var now=performance.now();
+  if(S.paused || S.phase!=="ball") return;
+  var p=ballProgress(now);
+  S.swingAt=now;
+  if(S.delivery.wide && p<1.02){
+    /* swinging at a wide: mostly a miss */
+    var out = Math.random()<0.18 ? W("caught") : R(0);
+    out.shot=shot; out.quality="poor";
+    resolveBall(out,now); return;
+  }
+  var diff=Math.abs(p-0.93);
+  var win = S.buffBalls>0?1.55:1;
+  var quality = diff<=0.05*win?"perfect":diff<=0.11*win?"good":diff<=0.19*win?"ok":"poor";
+  /* line vs shot match */
+  var line=S.delivery.line;
+  var match = (shot==="cut"&&line===1)||(shot==="pull"&&line===-1)||(shot==="defend")||(shot==="loft"&&line===0);
+  var mismatch = (shot==="cut"&&line===-1)||(shot==="pull"&&line===1);
+  var tiers=["poor","ok","good","perfect"];
+  var ti=tiers.indexOf(quality);
+  if(match && ti<3 && Math.random()<0.5) ti+=1;
+  if(mismatch && ti>0) ti-=1;
+  quality=tiers[ti];
+  resolveBall(battingOutcome(shot,quality),now);
+}
+function resolveBall(out,now){
+  S.outcome=out;
+  S.phase="flight"; S.phaseStart=now;
+  S.flightFrom={x:452,y:428};
+  applyOutcome(out);
+  renderControls();
+}
+function bowlNow(){
+  var now=performance.now();
+  if(S.paused || S.phase!=="bowlAim") return;
+  audio();
+  S.outcome=bowlingOutcome();
+  S.delivery={type:S.selectedDelivery,duration:880,line:S.outcome.wide?(Math.random()<0.5?-2:2):[-1,0,1][Math.floor(Math.random()*3)],wide:!!S.outcome.wide};
+  S.phase="bowlRunup"; S.phaseStart=now;
+  renderControls();
+}
+
+/* ================= end ================= */
+function endMatch(){
+  S.phase="end"; S.screen="end";
+  var youInn = S.inn1.team==="you"?S.inn1:S.inn2;
+  var aiInn = S.inn1.team==="ai"?S.inn1:S.inn2;
+  var result = youInn.score>aiInn.score?"win":youInn.score<aiInn.score?"lose":"tie";
+  var marginRuns=Math.abs(youInn.score-aiInn.score);
+  var marginWkts = S.inn2.team==="you" ? 5-S.inn2.wkts : 5-S.inn2.wkts;
+  var points=0;
+  if(result==="win") points+=50+Math.min(25,marginRuns)+ (S.inn2.team==="you"?marginWkts*4:0);
+  if(result==="tie") points+=38;
+  if(result==="lose") points+=Math.max(5,30-marginRuns);
+  points+=youInn.sixes*3+aiInn.wkts*2;
+  if(S.difficulty==="hard") points+=8;
+  var rank = points>=92?"S":points>=74?"A":points>=52?"B":points>=34?"C":"D";
+  if(result==="lose" && (rank==="S"||rank==="A")) rank="B";
+  S.result={result:result,rank:rank,youInn:youInn,aiInn:aiInn,
+    verdictIdx:Math.floor(Math.random()*2),mamaIdx:Math.floor(Math.random()*3),
+    reviewIdx:Math.floor(Math.random()*3),fortuneIdx:Math.floor(Math.random()*3)};
+  $("matchScreen").classList.add("hidden");
+  $("endScreen").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(result==="win"){ SFX.cheer(true); setTimeout(function(){SFX.bell()},500); }
+  else if(result==="tie"){ SFX.bell(); }
+  else SFX.sad();
+  renderEnd();
+}
+function endStoryText(){
+  var r=S.result, you=r.youInn, ai=r.aiInn;
+  var base;
+  if(S.lang==="bn"){
+    if(r.result==="win") base="পাড়ার টাইগার্স "+you.score+"/"+you.wkts+" — পাশের গলি ইউনাইটেড "+ai.score+"/"+ai.wkts+"। গলির মুখে বিজয় মিছিল, বারান্দা থেকে ফুলের বদলে বিস্কুট বর্ষণ!";
+    else if(r.result==="lose") base="পাড়ার টাইগার্স "+you.score+"/"+you.wkts+" — পাশের গলি ইউনাইটেড "+ai.score+"/"+ai.wkts+"। ওরা আজ জিতল, কিন্তু চায়ের দোকানের আড্ডায় গল্পটা আপনারাই বলবেন।";
+    else base="দুই দলই "+you.score+" রানে থামল! এমন টাই গলির ইতিহাসে বিরল — আম্পায়ার নিজেই চা খেতে বসে গেলেন।";
+  }else{
+    if(r.result==="win") base="Para Tigers "+you.score+"/"+you.wkts+" — Pasher Goli United "+ai.score+"/"+ai.wkts+". A victory parade at the lane entrance; biscuits rain from the balconies instead of flowers!";
+    else if(r.result==="lose") base="Para Tigers "+you.score+"/"+you.wkts+" — Pasher Goli United "+ai.score+"/"+ai.wkts+". They won today, but at the cha stall, you will tell the story.";
+    else base="Both teams finished on "+you.score+"! A tie this rare in goli history — the umpire sat down for cha himself.";
+  }
+  return bnNum(base);
+}
+function renderEnd(){
+  var r=S.result; if(!r) return;
+  $("endTitle").textContent=t(r.result==="win"?"endWin":r.result==="lose"?"endLose":"endTie");
+  $("rankBadge").textContent=t("rankWord")+" "+r.rank+" — "+bnNum(RANK_TITLES[S.lang][r.rank]);
+  $("endStory").textContent=endStoryText();
+  var stats=[
+    [bnNum(r.youInn.score+"/"+r.youInn.wkts), t("statYou")],
+    [bnNum(r.aiInn.score+"/"+r.aiInn.wkts), t("statAi")],
+    [bnNum(r.youInn.sixes), t("statSixes")],
+    [bnNum(r.aiInn.wkts), t("statWkts")]
+  ];
+  $("statGrid").innerHTML=stats.map(function(s){return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("");
+  var rep=REPORT[S.lang];
+  var verdict = r.result==="win"?rep.verdictWin[r.verdictIdx%rep.verdictWin.length]
+              : r.result==="lose"?rep.verdictLose[r.verdictIdx%rep.verdictLose.length]
+              : rep.verdictTie[0];
+  $("reportTitle").textContent=t("reportTitle");
+  $("reportBody").innerHTML="<p>"+esc(bnNum(verdict))+"</p><p>"+esc(bnNum(rep.mama[r.mamaIdx]))+"</p><p>"+
+    esc(bnNum(rep.review[r.reviewIdx]))+"</p><p>"+esc(bnNum(rep.fortune[r.fortuneIdx]))+"</p><p><b>"+esc(bnNum(rep.share))+"</b></p>";
+  $("againBtn").textContent=t("again");
+  $("downloadBtn").textContent=t("download");
+  $("homeBtn").textContent=t("home");
+}
+function downloadScorecard(){
+  var r=S.result; if(!r) return;
+  var lines=[];
+  lines.push(t("dlTitle"));
+  lines.push(teamName("you")+" "+t("vsWord")+" "+teamName("ai")+" · "+bnNum(S.overs)+" "+t("oversShort"));
+  lines.push(t("dlResult")+": "+t(r.result==="win"?"endWin":r.result==="lose"?"endLose":"endTie")+" · "+t("rankWord")+" "+r.rank);
+  lines.push(endStoryText()); lines.push("");
+  [S.inn1,S.inn2].forEach(function(inn,ix){
+    if(!inn) return;
+    lines.push("— "+t("dlInnings")+" "+bnNum(ix+1)+": "+teamName(inn.team)+" "+bnNum(inn.score+"/"+inn.wkts)+" ("+oversText(inn.balls)+" "+t("overWord")+")");
+    inn.batting.forEach(function(b,i){
+      if(!b.didBat) return;
+      lines.push("  "+playerName({team:inn.team,i:i})+" — "+(b.out?outText(b.out,inn):t("notOut"))+" · "+bnNum(b.r)+" ("+bnNum(b.b)+") 4s:"+bnNum(b.f)+" 6s:"+bnNum(b.s));
+    });
+    lines.push("  "+t("extras")+": "+bnNum(inn.extras));
+    Object.keys(inn.bowling).forEach(function(k){
+      var bw=inn.bowling[k], ft=inn.team==="you"?"ai":"you";
+      lines.push("  "+t("bowlerCol")+": "+playerName({team:ft,i:+k})+" "+oversText(bw.balls)+"-"+bnNum(bw.runs)+"-"+bnNum(bw.wkts));
+    });
+    lines.push("");
+  });
+  lines.push(t("dlLog")+":");
+  S.ballLog.forEach(function(e){
+    lines.push("  "+bnNum(e.inn)+"."+bnNum(e.over)+" "+playerName(e.bowler)+" → "+playerName(e.batter)+": "+bnNum(e.symbol));
+  });
+  lines.push(""); lines.push(t("footer"));
+  var blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="goli-cricket-scorecard.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+function outText(kind,inn){
+  var map={bowled:{bn:"বোল্ড",en:"bowled"},caught:{bn:"ক্যাচ আউট",en:"caught"},
+           window:{bn:"জানালায় লাগিয়ে আউট",en:"out — hit the window"},lbw:{bn:"এলবিডব্লিউ",en:"lbw"}};
+  return map[kind]?map[kind][S.lang]:kind;
+}
+
+/* ================= rendering ================= */
+function renderTitle(){
+  $("kicker").textContent=t("kicker");
+  $("gameTitle").innerHTML=t("title");
+  $("gameSubtitle").textContent=t("subtitle");
+  $("diffLabel").textContent=t("diffLabel");
+  $("oversLabel").textContent=t("oversLabel");
+  $("tossLabel").textContent=t("tossLabel");
+  $("startBtn").textContent=t("start");
+  $("how1t").textContent=t("how1t"); $("how1p").textContent=t("how1p");
+  $("how2t").textContent=t("how2t"); $("how2p").textContent=t("how2p");
+  $("how3t").textContent=t("how3t"); $("how3p").textContent=t("how3p");
+  $("rulesTitle").textContent=t("rulesTitle");
+  $("rulesList").innerHTML=STR[S.lang].rules.map(function(r){return "<li>"+esc(bnNum(r))+"</li>"}).join("");
+  $("signStrip").innerHTML=STR[S.lang].signs.map(function(s){return "<span>"+esc(bnNum(s))+"</span>"}).join("");
+  $("footer").textContent=t("footer");
+  /* segmented controls */
+  var diffs=["easy","normal","hard"];
+  $("diffSeg").innerHTML=diffs.map(function(d){
+    return '<button data-diff="'+d+'" class="'+(S.difficulty===d?"active":"")+'">'+esc(t("diff_"+d))+"<small>"+esc(t("diff_"+d+"_sub"))+"</small></button>";
+  }).join("");
+  $("oversSeg").innerHTML=[2,3,5].map(function(o){
+    return '<button data-overs="'+o+'" class="'+(S.overs===o?"active":"")+'">'+bnNum(o)+" "+esc(t("oversUnit"))+"<small>"+esc(t("overs_sub"+o))+"</small></button>";
+  }).join("");
+  $("tossSeg").innerHTML=["bat","bowl"].map(function(x){
+    return '<button data-toss="'+x+'" class="'+(S.toss===x?"active":"")+'">'+esc(t("toss_"+x))+"<small>"+esc(t("toss_"+x+"_sub"))+"</small></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-diff]"),function(b){
+    b.addEventListener("click",function(){S.difficulty=b.getAttribute("data-diff"); SFX.click(); renderTitle();});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-overs]"),function(b){
+    b.addEventListener("click",function(){S.overs=+b.getAttribute("data-overs"); SFX.click(); renderTitle();});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toss]"),function(b){
+    b.addEventListener("click",function(){S.toss=b.getAttribute("data-toss"); SFX.click(); renderTitle();});
+  });
+}
+function renderScorebug(){
+  if(!S.inn) return;
+  var inn=S.inn;
+  $("sbMain").innerHTML=esc(teamName(inn.team))+" "+bnNum(inn.score+"/"+inn.wkts)+
+    ' <span class="ov">('+oversText(inn.balls)+"/"+bnNum(S.overs)+")</span>";
+  var sub=t(S.inningsNo===1?"innings1":"innings2");
+  if(S.inningsNo===2 && S.target){
+    var ballsLeft=S.overs*6-inn.balls, runsLeft=Math.max(0,S.target-inn.score);
+    sub+=" · "+t("target",{n:S.target})+" · "+t("need",{r:runsLeft,b:ballsLeft});
+    if(ballsLeft>0 && runsLeft>0) sub+=" · "+t("rrr",{x:(runsLeft/(ballsLeft/6)).toFixed(1)});
+  }else if(inn.balls>0){
+    sub+=" · "+t("crr",{x:(inn.score/(inn.balls/6)).toFixed(1)});
+  }
+  sub+=" · "+t("wicketsLeft",{n:5-inn.wkts});
+  $("sbSub").textContent=sub;
+  var st=inn.batting[inn.striker], ns=inn.batting[inn.non];
+  var bIdx=currentBowlerIdx(), bw=inn.bowling[bIdx]||{balls:0,runs:0,wkts:0};
+  $("sbRight").innerHTML=
+    "<b>"+esc(playerName(strikerRef()))+"*</b> "+bnNum(st.r)+" ("+bnNum(st.b)+") · "+
+    esc(playerName({team:inn.team,i:inn.non}))+" "+bnNum(ns.r)+" ("+bnNum(ns.b)+")<br>"+
+    esc(t("bowlingNow"))+": <b>"+esc(playerName(bowlerRef()))+"</b> "+oversText(bw.balls)+"-"+bnNum(bw.runs)+"-"+bnNum(bw.wkts);
+  /* over chips */
+  var chips=inn.overBalls.map(function(c){
+    return '<span class="chip '+c.cls+'">'+esc(bnNum(c.symbol==="wd"?(S.lang==="bn"?"ওয়া":"wd"):c.symbol))+"</span>";
+  }).join("");
+  $("overChips").innerHTML="<span>"+esc(t("thisOver"))+"</span>"+(chips||'<span class="chip">·</span>');
+}
+function renderComm(){
+  $("commTitle").textContent=t("commTitle");
+  $("commList").innerHTML=S.commentary.slice(0,7).map(function(e){
+    var big=(e.cat==="six"||e.cat==="four"||e.cat==="bowled"||e.cat==="caught"||e.cat==="window"||e.cat==="lbw");
+    return '<li class="'+(big?"big":"")+'"><span class="ov-tag">'+esc(bnNum(e.over))+"</span>"+esc(commText(e))+"</li>";
+  }).join("");
+}
+function inningsCardHTML(inn,label){
+  var ft=inn.team==="you"?"ai":"you";
+  var rows=inn.batting.map(function(b,i){
+    var atCrease = S.inn===inn && (i===inn.striker||i===inn.non) && inn.wkts<5;
+    var how = !b.didBat ? t("didNotBat") : b.out ? outText(b.out,inn) : t("notOut");
+    return '<tr class="'+(atCrease?"at-crease":!b.didBat?"did-not":"")+'"><td>'+esc(playerName({team:inn.team,i:i}))+(atCrease&&i===inn.striker?" *":"")+
+      '<span class="out-how">'+esc(how)+'</span></td><td><b>'+bnNum(b.r)+"</b></td><td>"+bnNum(b.b)+"</td><td>"+bnNum(b.f)+"</td><td>"+bnNum(b.s)+"</td></tr>";
+  }).join("");
+  var bowlRows=Object.keys(inn.bowling).map(function(k){
+    var bw=inn.bowling[k];
+    return "<tr><td>"+esc(playerName({team:ft,i:+k}))+"</td><td>"+oversText(bw.balls)+"</td><td>"+bnNum(bw.runs)+"</td><td><b>"+bnNum(bw.wkts)+"</b></td></tr>";
+  }).join("");
+  return '<p class="card-sub">'+esc(label)+" — "+esc(teamName(inn.team))+" "+bnNum(inn.score+"/"+inn.wkts)+" ("+oversText(inn.balls)+" "+esc(t("overWord"))+")</p>"+
+    "<table><tr><th>"+esc(t("batterCol"))+"</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr>"+rows+"</table>"+
+    '<p class="card-sub">'+esc(t("extras"))+": "+bnNum(inn.extras)+"</p>"+
+    (bowlRows?"<table><tr><th>"+esc(t("bowlerCol"))+"</th><th>"+esc(t("overWord"))+"</th><th>R</th><th>W</th></tr>"+bowlRows+"</table>":"");
+}
+function renderCard(){
+  $("cardTitle").textContent=t("cardTitle");
+  var html="";
+  if(S.inn1) html+=inningsCardHTML(S.inn1,t("innings1"));
+  if(S.inn2) html+=inningsCardHTML(S.inn2,t("innings2"));
+  $("scorecard").innerHTML=html;
+}
+var SHOT_KEYS={cut:"←",defend:"↓",pull:"→",loft:"↑"};
+function renderControls(){
+  var batting=isPlayerBatting();
+  $("batControls").classList.toggle("hidden",!batting||S.phase==="break"||S.phase==="end");
+  $("bowlControls").classList.toggle("hidden",batting||S.phase==="break"||S.phase==="end");
+  $("batTitle").textContent=t("batTitle"); $("batHint").textContent=t("batHint");
+  $("bowlTitle").textContent=t("bowlTitle"); $("bowlHint").textContent=t("bowlHint");
+  $("fieldTitle").textContent=t("fieldTitle");
+  $("bowlBtn").textContent=t("bowlBtn");
+  $("pauseBtn").textContent=S.paused?t("resume"):t("pause");
+  var live=S.phase==="ball";
+  $("shotGrid").innerHTML=SHOTS.map(function(s){
+    return '<button class="shot-btn '+(s==="loft"?"loft":"")+(live?" live":"")+'" data-shot="'+s+'" '+(live?"":"disabled")+">"+
+      esc(t("shot_"+s))+"<small>"+esc(t("shot_"+s+"_sub"))+"</small><kbd>"+SHOT_KEYS[s]+"</kbd></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-shot]"),function(b){
+    b.addEventListener("click",function(){audio(); playShot(b.getAttribute("data-shot"));});
+  });
+  var aim=S.phase==="bowlAim";
+  $("deliveryGrid").innerHTML=DELIVERIES.map(function(d,i){
+    return '<button class="shot-btn '+(S.selectedDelivery===d?"live":"")+'" data-del="'+d+'" '+(aim?"":"disabled")+">"+
+      esc(t("del_"+d))+"<small>"+esc(t("del_"+d+"_sub"))+"</small><kbd>"+bnNum(i+1)+"</kbd></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+    b.addEventListener("click",function(){S.selectedDelivery=b.getAttribute("data-del"); SFX.click(); renderControls();});
+  });
+  $("fieldSeg").innerHTML=FIELDS.map(function(f){
+    return '<button data-field="'+f+'" class="'+(S.field===f?"active":"")+'" '+(aim?"":"disabled")+">"+esc(t("field_"+f))+"</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-field]"),function(b){
+    b.addEventListener("click",function(){S.field=b.getAttribute("data-field"); SFX.click(); renderControls();});
+  });
+  $("bowlBtn").disabled=!aim;
+  /* meter labels + sweet zone */
+  if(batting){
+    $("meterLeft").textContent=t("meterBall");
+    $("meterRight").textContent=t("meterSweet");
+    var w=S.buffBalls>0?17:11;
+    $("meterSweet").style.left=(93-w/2)+"%"; $("meterSweet").style.width=w+"%";
+  }else{
+    $("meterLeft").textContent=t("meterAim");
+    $("meterRight").textContent=t("meterAimSweet");
+    $("meterSweet").style.left="42%"; $("meterSweet").style.width="16%";
+  }
+}
+function renderAll(){ renderScorebug(); renderComm(); renderCard(); renderControls(); }
+
+/* ================= canvas scene ================= */
+var cv=$("cv"), ctx=cv.getContext("2d");
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function person(x,y,s,shirt,skin,opts){
+  opts=opts||{};
+  var bounce=opts.bounce||0; y+=bounce;
+  ctx.strokeStyle="#22304d"; ctx.lineWidth=5*s; ctx.lineCap="round";
+  /* legs */
+  ctx.beginPath(); ctx.moveTo(x,y-34*s); ctx.lineTo(x-11*s,y); ctx.moveTo(x,y-34*s); ctx.lineTo(x+12*s,y); ctx.stroke();
+  /* torso */
+  ctx.fillStyle=shirt; rr(x-13*s,y-72*s,26*s,42*s,8*s); ctx.fill();
+  /* head */
+  ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(x,y-84*s,11*s,0,7); ctx.fill();
+  ctx.fillStyle="#1c1410"; ctx.beginPath(); ctx.arc(x,y-89*s,11*s,Math.PI,0); ctx.fill();
+  /* arms */
+  ctx.strokeStyle=skin; ctx.lineWidth=5*s;
+  var a1=opts.arm1!==undefined?opts.arm1:0.7, a2=opts.arm2!==undefined?opts.arm2:-0.7;
+  ctx.beginPath();
+  ctx.moveTo(x-10*s,y-64*s); ctx.lineTo(x-10*s+Math.sin(a1)*26*s,y-64*s+Math.cos(a1)*26*s);
+  ctx.moveTo(x+10*s,y-64*s); ctx.lineTo(x+10*s+Math.sin(a2)*26*s,y-64*s+Math.cos(a2)*26*s);
+  ctx.stroke();
+  return {handX:x+10*s+Math.sin(a2)*26*s, handY:y-64*s+Math.cos(a2)*26*s};
+}
+function building(side,now){
+  var signs=SIGNS_CANVAS[S.lang];
+  var over=S.inn?Math.floor(S.inn.balls/6):0;
+  var sign=signs[(over+(side>0?1:0))%signs.length];
+  var cols=side<0?["#155e63","#0f4c5c","#7a3b2e"]:["#8a4b2a","#5c3a63","#155e63"];
+  for(var i=0;i<3;i++){
+    var depth=i/3;
+    var x = side<0 ? -78+i*98 : 1038-i*98-150;
+    var w=158-i*20, top=40+i*46, h=470-i*70;
+    ctx.fillStyle=cols[i];
+    ctx.beginPath();
+    if(side<0){ctx.moveTo(x,top);ctx.lineTo(x+w,top+34);ctx.lineTo(x+w,top+h);ctx.lineTo(x,top+h+40);}
+    else{ctx.moveTo(x,top+34);ctx.lineTo(x+w,top);ctx.lineTo(x+w,top+h+40);ctx.lineTo(x,top+h);}
+    ctx.closePath(); ctx.fill();
+    /* windows */
+    for(var r2=0;r2<4;r2++)for(var c2=0;c2<3;c2++){
+      var wx=x+18+c2*(w/3.1), wy=top+44+r2*92+(side<0?c2*7:-c2*7);
+      var lit=((r2*3+c2+i*2+(side>0?1:0))%3)!==0;
+      var isFlash = S.windowFlashUntil>now && side<0 && i===0 && r2===1 && c2===1;
+      ctx.fillStyle=isFlash?"#fff3b0":lit?"rgba(255,196,86,.9)":"rgba(20,30,55,.85)";
+      rr(wx,wy,30,44,4); ctx.fill();
+      ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=2; ctx.stroke();
+    }
+  }
+  /* balcony + aunties, drawn over the buildings */
+      var bx=side<0?8:850, by=236;
+      ctx.fillStyle="rgba(0,0,0,.28)"; rr(bx,by,102,16,5); ctx.fill();
+      for(var p=0;p<3;p++){
+        var px=bx+20+p*32;
+        var excite=S.crowdExciteUntil>now?Math.abs(Math.sin(now/90+p))*7:Math.sin(now/700+p*2)*1.6;
+        ctx.fillStyle=["#e2543e","#2a9d8f","#e9c46a"][p];
+        rr(px-11,by-30-excite,22,32,7); ctx.fill();
+        ctx.fillStyle="#c68642"; ctx.beginPath(); ctx.arc(px,by-40-excite,9,0,7); ctx.fill();
+        ctx.fillStyle="#1c1410"; ctx.beginPath(); ctx.arc(px,by-44-excite,9,Math.PI,0); ctx.fill();
+      }
+  /* signboard */
+  var sx=side<0?16:774, sy=346;
+  ctx.save();
+  ctx.translate(sx+85,sy+34); ctx.rotate(side<0?-0.02:0.02);
+  ctx.fillStyle=side<0?"#0e3b2e":"#4a1f14"; rr(-85,-34,170,68,10); ctx.fill();
+  ctx.strokeStyle="#ffb627"; ctx.lineWidth=3; ctx.stroke();
+  ctx.fillStyle="#ffb627"; ctx.textAlign="center";
+  ctx.font='700 24px "Hind Siliguri","Noto Sans Bengali",sans-serif';
+  ctx.fillText(sign[0],0,-4);
+  ctx.fillStyle="#f4f1e6"; ctx.font='500 16px "Hind Siliguri","Noto Sans Bengali",sans-serif';
+  ctx.fillText(sign[1],0,20);
+  ctx.restore();
+}
+function drawScene(now){
+  var W=960,H=600;
+  /* sky */
+  var sky=ctx.createLinearGradient(0,0,0,360);
+  sky.addColorStop(0,"#173a5e"); sky.addColorStop(0.55,"#c95d2c"); sky.addColorStop(1,"#f2a541");
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  /* sun + distant skyline */
+  ctx.fillStyle="#ffd98a"; ctx.beginPath(); ctx.arc(480,300,44,0,7); ctx.fill();
+  ctx.fillStyle="rgba(46,32,64,.75)";
+  var skyline=[[330,210,34,120],[372,180,26,150],[560,195,30,135],[600,225,24,105],[440,240,20,90],[505,235,18,95]];
+  skyline.forEach(function(b){ctx.fillRect(b[0],b[1],b[2],b[3])});
+  /* minaret */
+  ctx.fillRect(606,178,10,152); ctx.beginPath(); ctx.moveTo(600,180); ctx.lineTo(611,148); ctx.lineTo(622,180); ctx.closePath(); ctx.fill();
+  /* ground lane */
+  var gnd=ctx.createLinearGradient(0,320,0,600);
+  gnd.addColorStop(0,"#8a6a4a"); gnd.addColorStop(1,"#5d4630");
+  ctx.fillStyle=gnd;
+  ctx.beginPath(); ctx.moveTo(300,330); ctx.lineTo(660,330); ctx.lineTo(960,600); ctx.lineTo(0,600); ctx.closePath(); ctx.fill();
+  /* pitch */
+  ctx.fillStyle="#c9b18a";
+  ctx.beginPath(); ctx.moveTo(438,332); ctx.lineTo(526,332); ctx.lineTo(592,600); ctx.lineTo(338,600); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(378,512); ctx.lineTo(560,512); ctx.moveTo(458,352); ctx.lineTo(508,352); ctx.stroke();
+  /* buildings */
+  building(-1,now); building(1,now);
+  /* string lights */
+  ctx.strokeStyle="rgba(0,0,0,.45)"; ctx.lineWidth=2;
+  for(var s2=0;s2<2;s2++){
+    var y0=86+s2*66;
+    ctx.beginPath(); ctx.moveTo(120,y0); ctx.quadraticCurveTo(480,y0+74,840,y0); ctx.stroke();
+    for(var i=0;i<=14;i++){
+      var tt=i/14, lx=(1-tt)*(1-tt)*120+2*(1-tt)*tt*480+tt*tt*840;
+      var ly=(1-tt)*(1-tt)*y0+2*(1-tt)*tt*(y0+74)+tt*tt*y0;
+      var tw=0.65+0.35*Math.sin(now/300+i*1.7+s2*3);
+      ctx.fillStyle="rgba(255,205,90,"+tw+")";
+      ctx.beginPath(); ctx.arc(lx,ly+5,4.2,0,7); ctx.fill();
+    }
+  }
+  /* floodlight */
+  ctx.strokeStyle="#2b2b33"; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.moveTo(742,470); ctx.lineTo(742,190); ctx.stroke();
+  var flick = S.flickerUntil>now ? (Math.sin(now/47)>0?0.15:0.95) : 0.9;
+  ctx.fillStyle="rgba(255,240,190,"+flick+")"; rr(714,158,56,34,6); ctx.fill();
+  ctx.strokeStyle="#2b2b33"; ctx.lineWidth=3; ctx.stroke();
+  var glow=ctx.createRadialGradient(742,175,10,742,175,330);
+  glow.addColorStop(0,"rgba(255,230,160,"+(0.30*flick)+")"); glow.addColorStop(1,"rgba(255,230,160,0)");
+  ctx.fillStyle=glow; ctx.fillRect(400,0,560,520);
+
+  var battingYou=isPlayerBatting();
+  var batShirt=battingYou?"#0e7a4a":"#b03a2e";
+  var bowlShirt=battingYou?"#b03a2e":"#0e7a4a";
+  /* fielders */
+  var fieldPos = S.field==="attack" ? [[330,420],[640,415],[415,362],[560,360]]
+               : S.field==="defensive" ? [[255,470],[715,465],[330,385],[645,380]]
+               : [[295,445],[680,440],[375,372],[600,368]];
+  fieldPos.forEach(function(f,i){
+    var crouch=Math.sin(now/500+i*2)*2;
+    person(f[0],f[1],0.74,bowlShirt,"#a06a35",{arm1:0.55,arm2:-0.55,bounce:crouch});
+  });
+  /* keeper behind stumps */
+  person(392,512,0.78,bowlShirt,"#c68642",{arm1:0.85,arm2:-0.85});
+  /* stumps (bricks + sticks) */
+  ctx.fillStyle="#a44a32"; rr(404,492,44,12,3); ctx.fill(); rr(408,480,36,12,3); ctx.fill();
+  ctx.strokeStyle="#e8d9ae"; ctx.lineWidth=5; ctx.lineCap="round";
+  [412,426,440].forEach(function(x){ctx.beginPath();ctx.moveTo(x,492);ctx.lineTo(x,448);ctx.stroke();});
+  /* far stumps */
+  ctx.strokeStyle="#e8d9ae"; ctx.lineWidth=3;
+  [474,482,490].forEach(function(x){ctx.beginPath();ctx.moveTo(x,356);ctx.lineTo(x,336);ctx.stroke();});
+
+  /* bowler */
+  var bowlerX=520,bowlerY=372,bowlerScale=0.82,armA=0.7;
+  if(S.phase==="runup"||S.phase==="bowlRunup"){
+    var rp=Math.min(1,(now-S.phaseStart)/650);
+    bowlerY=330+rp*42; bowlerScale=0.62+rp*0.2; armA=-2.4+rp*3.4;
+    bowlerX=520-rp*16;
+  }else if(S.phase==="ball"||S.phase==="bowlBall"){
+    bowlerY=374; armA=1.2;
+  }
+  person(bowlerX,bowlerY,bowlerScale,bowlShirt,"#8d5a2b",{arm1:0.8,arm2:armA});
+  /* non-striker */
+  person(548,392,0.6,batShirt,"#c68642",{arm1:0.5,arm2:-0.4});
+
+  /* batsman foreground */
+  var swing = (now-S.swingAt)<380 ? (now-S.swingAt)/380 : -1;
+  var batAngle = swing>=0 ? -2.2+swing*3.6 : -0.55+Math.sin(now/600)*0.06;
+  var bp=person(468,552,1.42,batShirt,"#c68642",{arm1:1.9,arm2:2.25});
+  ctx.save();
+  ctx.translate(452,452); ctx.rotate(batAngle);
+  ctx.fillStyle="#e3c07f"; rr(-7,-118,15,104,6); ctx.fill();
+  ctx.fillStyle="#7a4a21"; rr(-3.5,-22,7,30,3); ctx.fill();
+  ctx.restore();
+
+  /* rickshaw silhouette right */
+  ctx.save(); ctx.translate(838,540);
+  ctx.strokeStyle="#24304d"; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.arc(-38,26,30,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(52,30,24,0,7); ctx.stroke();
+  ctx.fillStyle="#14635a"; rr(-78,-52,96,58,14); ctx.fill();
+  ctx.fillStyle="#d94f30"; ctx.beginPath(); ctx.arc(-30,-52,52,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ffb627"; ctx.beginPath(); ctx.arc(66,-6,7,0,7); ctx.fill();
+  ctx.restore();
+  /* tea stall left */
+  ctx.save(); ctx.translate(96,548);
+  ctx.fillStyle="#5d3a1e"; rr(-62,-38,124,52,6); ctx.fill();
+  ctx.fillStyle="#0e7a4a"; ctx.beginPath(); ctx.moveTo(-72,-38); ctx.lineTo(0,-72); ctx.lineTo(72,-38); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#d9d9d9"; rr(-16,-58,32,22,5); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=3;
+  var steam=Math.sin(now/420)*4;
+  ctx.beginPath(); ctx.moveTo(0,-62); ctx.quadraticCurveTo(8+steam,-80,0,-96); ctx.stroke();
+  ctx.restore();
+  /* cat */
+  ctx.fillStyle="#22222c";
+  ctx.beginPath(); ctx.ellipse(250,566,26,12,0,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(274,556,10,0,7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(267,550); ctx.lineTo(265,538); ctx.lineTo(274,546); ctx.moveTo(276,546); ctx.lineTo(282,537); ctx.lineTo(284,550); ctx.fill();
+
+  /* ball */
+  var ball=null;
+  if((S.phase==="ball"||S.phase==="bowlBall") && S.delivery){
+    var p=Math.min(1.06,(now-S.phaseStart)/S.delivery.duration);
+    var lineOff=S.delivery.line*46*p;
+    var bx=504+(452-504)*p+lineOff;
+    var by=318+(448-318)*p - Math.sin(Math.min(1,p)*Math.PI)*26*(S.delivery.type==="bouncer"?1.7:1);
+    ball={x:bx,y:by,r:4+p*9};
+  }else if(S.phase==="flight" && S.outcome){
+    var fp=Math.min(1,(now-S.phaseStart)/880);
+    var o=S.outcome, tx,ty;
+    if(o.wicket==="window"){tx=96;ty=196;}
+    else if(o.wicket==="caught"){tx=330;ty=350;}
+    else if(o.wicket){tx=426;ty=452;}
+    else if(o.wide){tx=S.delivery&&S.delivery.line<0?330:590;ty=500;}
+    else if(o.runs===6){tx=640;ty=70;}
+    else if(o.runs===4){tx=o.shot==="cut"||o.delivery?742:210;ty=430;}
+    else if(o.runs===0){tx=470;ty=520;}
+    else{tx=300+o.runs*90;ty=400;}
+    var fx=452+(tx-452)*fp;
+    var fy=448+(ty-448)*fp - Math.sin(fp*Math.PI)*(o.runs>=4||o.wicket==="window"?130:44);
+    ball={x:fx,y:fy,r:13-fp*6};
+  }else if(S.phase==="bowlAim"||S.phase==="batReady"||S.phase==="runup"||S.phase==="bowlRunup"){
+    ball={x:bowlerX+16,y:bowlerY-58*bowlerScale,r:6};
+  }
+  if(ball){
+    ctx.fillStyle="rgba(0,0,0,.3)";
+    ctx.beginPath(); ctx.ellipse(ball.x,Math.min(575,ball.y+120),ball.r*1.1,ball.r*0.35,0,0,7); ctx.fill();
+    var bg=ctx.createRadialGradient(ball.x-ball.r*0.35,ball.y-ball.r*0.35,1,ball.x,ball.y,ball.r);
+    bg.addColorStop(0,"#f7ff8a"); bg.addColorStop(1,"#b7c90e");
+    ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,7); ctx.fill();
+    ctx.strokeStyle="rgba(90,110,10,.7)"; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r*0.72,-0.7,0.9); ctx.stroke();
+  }
+  /* load-shedding darkness */
+  if(S.flickerUntil>now && Math.sin(now/47)<=0){
+    ctx.fillStyle="rgba(5,8,20,.55)"; ctx.fillRect(0,0,W,H);
+  }
+  if(S.paused){
+    ctx.fillStyle="rgba(5,8,20,.45)"; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#f4f1e6"; ctx.textAlign="center";
+    ctx.font='800 44px "Hind Siliguri",sans-serif';
+    ctx.fillText(t("pause"),480,310);
+  }
+}
+
+/* ================= main loop ================= */
+var lastFrame=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  var dt=now-lastFrame; lastFrame=now;
+  if(S.screen!=="match"){ return; }
+  if(S.paused){ S.phaseStart+=dt; S.swingAt+=dt; drawScene(now); return; }
+  if(S.bannerUntil && now>S.bannerUntil){ $("banner").classList.remove("show"); S.bannerUntil=0; }
+  var elapsed=now-S.phaseStart;
+  if(S.phase==="batReady" && elapsed>0){
+    S.phase="runup"; S.phaseStart=now; renderControls();
+  }else if(S.phase==="runup" && elapsed>650){
+    S.phase="ball"; S.phaseStart=now; renderControls();
+  }else if(S.phase==="ball"){
+    var p=elapsed/S.delivery.duration;
+    $("meterNeedle").style.left=Math.min(100,p*100)+"%";
+    if(p>1.06){
+      /* no shot played */
+      S.swingAt=-9999;
+      var out;
+      if(S.delivery.wide) out={runs:1,wicket:null,wide:true};
+      else if(S.delivery.line===0 && Math.random()<0.62) out=W("bowled");
+      else { out=R(0); out.leave=true; }
+      resolveBall(out,now);
+    }
+  }else if(S.phase==="bowlAim"){
+    var speed=S.buffBalls>0?0.0009:0.00135;
+    S.needle=Math.sin(now*speed*2.2);
+    $("meterNeedle").style.left=((S.needle+1)/2*100)+"%";
+  }else if(S.phase==="bowlRunup" && elapsed>650){
+    S.phase="bowlBall"; S.phaseStart=now;
+  }else if(S.phase==="bowlBall"){
+    var bp2=elapsed/S.delivery.duration;
+    $("meterNeedle").style.left=Math.min(100,bp2*100)+"%";
+    if(bp2>=1){
+      S.swingAt=now;
+      if(!S.outcome.wide && S.outcome.runs>0) SFX.crack();
+      S.phase="flight"; S.phaseStart=now;
+      applyOutcome(S.outcome);
+      renderControls();
+    }
+  }else if(S.phase==="flight" && elapsed>1500){
+    afterBall(now);
+  }
+  drawScene(now);
+}
+requestAnimationFrame(loop);
+
+/* ================= wiring ================= */
+function setLang(lang){
+  S.lang=lang;
+  document.documentElement.lang=lang==="bn"?"bn":"en";
+  $("langBn").classList.toggle("active",lang==="bn");
+  $("langEn").classList.toggle("active",lang==="en");
+  renderTitle();
+  if(S.screen==="match"){
+    renderAll();
+    if(S.phase==="break"){
+      $("breakTitle").textContent=t("breakTitle"); $("breakBtn").textContent=t("breakBtn");
+      var nextTeam=S.inn1.team==="you"?"ai":"you";
+      $("breakText").textContent = nextTeam==="you"
+        ? t("breakTextBat",{team:teamName(S.inn1.team),score:S.inn1.score,wkts:S.inn1.wkts,target:S.target})
+        : t("breakTextBowl",{score:S.inn1.score,wkts:S.inn1.wkts,team:teamName(nextTeam),target:S.target});
+    }
+  }
+  if(S.screen==="end") renderEnd();
+}
+$("langBn").addEventListener("click",function(){setLang("bn")});
+$("langEn").addEventListener("click",function(){setLang("en")});
+$("muteBtn").addEventListener("click",function(){
+  S.muted=!S.muted;
+  $("muteBtn").textContent=S.muted?"🔇":"🔊";
+  if(!S.muted){ audio(); SFX.bell(); }
+});
+$("startBtn").addEventListener("click",startMatch);
+$("bowlBtn").addEventListener("click",bowlNow);
+$("pauseBtn").addEventListener("click",function(){
+  if(S.screen!=="match") return;
+  S.paused=!S.paused; renderControls();
+});
+$("againBtn").addEventListener("click",function(){
+  $("endScreen").classList.add("hidden");
+  $("titleScreen").classList.remove("hidden");
+  S.screen="title"; renderTitle();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("homeBtn").addEventListener("click",function(){
+  $("endScreen").classList.add("hidden");
+  $("titleScreen").classList.remove("hidden");
+  S.screen="title"; renderTitle();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("downloadBtn").addEventListener("click",downloadScorecard);
+document.addEventListener("keydown",function(e){
+  if(S.screen!=="match"||S.paused) return;
+  var k=e.key;
+  if(isPlayerBatting()){
+    if(k==="ArrowLeft"){e.preventDefault();audio();playShot("cut");}
+    else if(k==="ArrowDown"){e.preventDefault();audio();playShot("defend");}
+    else if(k==="ArrowRight"){e.preventDefault();audio();playShot("pull");}
+    else if(k==="ArrowUp"||k===" "){e.preventDefault();audio();playShot("loft");}
+  }else{
+    if(k>="1"&&k<="4"){S.selectedDelivery=DELIVERIES[+k-1];renderControls();}
+    else if(k===" "||k==="Enter"){e.preventDefault();bowlNow();}
+  }
+});
+renderTitle();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; Brishti Run, a Three.js night-taxi driving game through rainy Dhaka; Island Zero, a Godot 3D battle royale against AI bots; or Tong, a 14-day Dhaka cha-stall management game in English or বাংলা." />
+<meta name="description" content="Imaginary Projects by Md. Shourov — pick a game: Ulto Haat, a floating memory market above Dhaka; Neon Vesper: Protocol Mirage, a gritty twin-stick shooter RPG; Brishti Run, a Three.js night-taxi driving game through rainy Dhaka; Island Zero, a Godot 3D battle royale against AI bots;  Tong, a 14-day Dhaka cha-stall management game, or Goli Cricket, Dhaka para cricket where a window means out — all in বাংলা by default with English one tap away." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E" />
 <title>কাল্পনিক প্রকল্প — কোন খেলাটা খেলবেন?</title>
 <style>
@@ -49,6 +49,7 @@
   .card.brishti:hover,.card.brishti:focus-visible{border-color:rgba(255,210,63,.7);box-shadow:0 18px 44px rgba(255,210,63,.15)}
   .card.island:hover,.card.island:focus-visible{border-color:rgba(52,211,153,.7);box-shadow:0 18px 44px rgba(52,211,153,.15)}
   .card.tong:hover,.card.tong:focus-visible{border-color:rgba(251,146,60,.7);box-shadow:0 18px 44px rgba(251,146,60,.15)}
+  .card.goli:hover,.card.goli:focus-visible{border-color:rgba(74,222,128,.7);box-shadow:0 18px 44px rgba(74,222,128,.15)}
   .art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0e1320}
   .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .card:hover .art img{transform:scale(1.04)}
@@ -57,7 +58,7 @@
     font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     background:rgba(5,8,14,.78);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);
   }
-  .ulto .badge{color:var(--amber)} .neon .badge{color:var(--pink)} .brishti .badge{color:#ffd23f} .island .badge{color:#34d399} .tong .badge{color:#fb923c}
+  .ulto .badge{color:var(--amber)} .neon .badge{color:var(--pink)} .brishti .badge{color:#ffd23f} .island .badge{color:#34d399} .tong .badge{color:#fb923c} .goli .badge{color:#4ade80}
   .key{
     position:absolute;top:14px;right:14px;width:34px;height:34px;display:grid;place-items:center;
     border-radius:10px;background:rgba(5,8,14,.78);border:1px solid rgba(255,255,255,.18);
@@ -65,7 +66,7 @@
   }
   .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
   h2{margin:0;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.12;letter-spacing:-.01em}
-  .ulto h2 .accent{color:var(--amber)} .neon h2 .accent{color:var(--pink)} .brishti h2 .accent{color:#ffd23f} .island h2 .accent{color:#34d399} .tong h2 .accent{color:#fb923c}
+  .ulto h2 .accent{color:var(--amber)} .neon h2 .accent{color:var(--pink)} .brishti h2 .accent{color:#ffd23f} .island h2 .accent{color:#34d399} .tong h2 .accent{color:#fb923c} .goli h2 .accent{color:#4ade80}
   .desc{margin:0;color:var(--muted);line-height:1.6}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
   .tags li{
@@ -76,7 +77,7 @@
     margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;
     font-weight:800;font-size:1.05rem;
   }
-  .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f} .island .play{color:#34d399} .tong .play{color:#fb923c}
+  .ulto .play{color:var(--amber)} .neon .play{color:var(--pink)} .brishti .play{color:#ffd23f} .island .play{color:#34d399} .tong .play{color:#fb923c} .goli .play{color:#4ade80}
   .play .arrow{transition:transform .18s ease}
   .card:hover .play .arrow{transform:translateX(5px)}
   .lang-switch{position:fixed;top:16px;right:16px;z-index:10;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(11,14,20,.85);backdrop-filter:blur(8px)}
@@ -104,7 +105,7 @@
   <header>
     <span class="kicker" data-i18n="kicker">কাল্পনিক প্রকল্প · Imaginary Projects</span>
     <h1 data-i18n-html="h1">আজ কোন খেলাটা<br /><span class="bn">খেলবেন?</span></h1>
-    <p class="question" data-i18n-html="question">এক ছাদের নিচে পাঁচটা পাগলামি। <strong>একটা বেছে নিন</strong> — বৃষ্টির ওপরে স্মৃতির হাট, নিয়নের নিচে গোলাগুলি, ঝড়ে ট্যাক্সি, দ্বীপে শেষ মানুষ, নাকি কফির দোকানের বিরুদ্ধে টংয়ের যুদ্ধ। চা ঠান্ডা হওয়ার আগেই সিদ্ধান্ত নিন।</p>
+    <p class="question" data-i18n-html="question">এক ছাদের নিচে ছয়টা পাগলামি। <strong>একটা বেছে নিন</strong> — বৃষ্টির ওপরে স্মৃতির হাট, নিয়নের নিচে গোলাগুলি, ঝড়ে ট্যাক্সি, দ্বীপে শেষ মানুষ, কফির দোকানের বিরুদ্ধে টংয়ের যুদ্ধ, নাকি গলিতে ছক্কা-না-জানালা ক্রিকেট। চা ঠান্ডা হওয়ার আগেই সিদ্ধান্ত নিন।</p>
   </header>
 
   <section class="games" aria-label="Choose a game">
@@ -187,11 +188,27 @@
         <span class="play"><span data-i18n="play_tong">টং খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
       </div>
     </a>
+
+    <a class="card goli" href="./goli-cricket/" aria-label="Play Goli Cricket">
+      <div class="art">
+        <img src="./goli-cricket/assets/key-art.webp" alt="Para cricket in a Dhaka alley at golden hour, tape-tennis ball, brick stumps, balcony aunties watching" loading="eager" />
+        <span class="badge" data-i18n="badge_goli">খেলা ০৬ · ক্রিকেট / গলি</span>
+        <span class="key" aria-hidden="true" data-key="6">৬</span>
+      </div>
+      <div class="body">
+        <h2>গলি ক্রিকেট <span class="accent">ছক্কা না জানালা?</span></h2>
+        <p class="desc" data-i18n-html="desc_goli">পাড়ার টাইগার্স বনাম পাশের গলি ইউনাইটেড — টেপ-টেনিস বল, ইটের স্টাম্প, বারান্দায় খালাম্মারা তৃতীয় আম্পায়ার। ছক্কা মারুন, কিন্তু জানালায় লাগলেই আউট। গলির আইন, আপিল চলবে না!</p>
+        <ul class="tags">
+          <li>Batting + bowling</li><li>2/3/5 overs</li><li>Window = out</li><li>বাংলা / English</li><li>Keyboard / touch</li>
+        </ul>
+        <span class="play"><span data-i18n="play_goli">গলি ক্রিকেট খেলুন</span> <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </section>
 
   <footer>
     <p data-i18n-html="footer">কাল্পনিক প্রকল্প — বানিয়েছেন <a href="https://github.com/Shourov735">মোঃ শৌরভ</a> · <a href="https://github.com/Shourov735/imaginary-projects">গিটহাবে সোর্স</a> · কোনো খেলায় চা ফ্রি নয়, দুঃখিত।</p>
-    <p class="hint" data-i18n-html="hint">টিপস: কিবোর্ডে <strong>১</strong>–<strong>৫</strong> চাপলেই সরাসরি খেলায় ঢুকে যাবেন। আরও কাল্পনিক জগৎ আসছে — ভাড়া ছাড়াই থাকবে তারা।</p>
+    <p class="hint" data-i18n-html="hint">টিপস: কিবোর্ডে <strong>১</strong>–<strong>৬</strong> চাপলেই সরাসরি খেলায় ঢুকে যাবেন। আরও কাল্পনিক জগৎ আসছে — ভাড়া ছাড়াই থাকবে তারা।</p>
   </footer>
 </main>
 <script>
@@ -200,34 +217,36 @@
       title: 'কাল্পনিক প্রকল্প — কোন খেলাটা খেলবেন?',
       kicker: 'কাল্পনিক প্রকল্প · Imaginary Projects',
       h1: 'আজ কোন খেলাটা<br /><span class="bn">খেলবেন?</span>',
-      question: 'এক ছাদের নিচে পাঁচটা পাগলামি। <strong>একটা বেছে নিন</strong> — বৃষ্টির ওপরে স্মৃতির হাট, নিয়নের নিচে গোলাগুলি, ঝড়ে ট্যাক্সি, দ্বীপে শেষ মানুষ, নাকি কফির দোকানের বিরুদ্ধে টংয়ের যুদ্ধ। চা ঠান্ডা হওয়ার আগেই সিদ্ধান্ত নিন।',
-      badge_ulto: 'খেলা ০১ · গল্প / দরদাম', badge_neon: 'খেলা ০২ · অ্যাকশন / শুটার / RPG', badge_brishti: 'খেলা ০৩ · ড্রাইভিং / Three.js', badge_island: 'খেলা ০৪ · ব্যাটল রয়্যাল / Godot', badge_tong: 'খেলা ০৫ · ম্যানেজমেন্ট / চা',
+      question: 'এক ছাদের নিচে ছয়টা পাগলামি। <strong>একটা বেছে নিন</strong> — বৃষ্টির ওপরে স্মৃতির হাট, নিয়নের নিচে গোলাগুলি, ঝড়ে ট্যাক্সি, দ্বীপে শেষ মানুষ, কফির দোকানের বিরুদ্ধে টংয়ের যুদ্ধ, নাকি গলিতে ছক্কা-না-জানালা ক্রিকেট। চা ঠান্ডা হওয়ার আগেই সিদ্ধান্ত নিন।',
+      badge_ulto: 'খেলা ০১ · গল্প / দরদাম', badge_neon: 'খেলা ০২ · অ্যাকশন / শুটার / RPG', badge_brishti: 'খেলা ০৩ · ড্রাইভিং / Three.js', badge_island: 'খেলা ০৪ · ব্যাটল রয়্যাল / Godot', badge_tong: 'খেলা ০৫ · ম্যানেজমেন্ট / চা', badge_goli: 'খেলা ০৬ · ক্রিকেট / গলি',
       desc_ulto: 'ঢাকার ওপরে ভাসমান রাতের হাট, শুধু বৃষ্টি হলেই আসে — কিন্তু বৃষ্টি থেমে গেছে, আপনি আকাশে আটকা, আর এখন <em>আপনিই</em> দোকান। তিন রাতে নিজের স্মৃতি বেচে রিকশা ভাড়া জোগাড় করুন। দাদির গলার স্মৃতিটা বেচবেন না যেন!',
       desc_neon: 'হাই-টেক, রুক্ষ, আর একটু বেশি নিয়ন। আটটা জেলা জুড়ে টুইন-স্টিক গোলাগুলি — ক্লাস, অগমেন্ট, কালোবাজার, আর একটা Humanity মিটার যেটা আপনার প্রতিটা সিদ্ধান্তে ভ্রু কুঁচকায়।',
       desc_brishti: 'ঢাকার শেষ হলুদ ট্যাক্সি, মাঝরাতে বৃষ্টিভেজা এক্সপ্রেসওয়ে, আর যাত্রীরা অপেক্ষা করছে। বাস-ট্রাক-সিএনজি-রিকশার ফাঁক দিয়ে গলে যান, হর্নে রিকশা সরান, ফার্মগেট থেকে যাত্রাবাড়ী — জ্যাম এখানে শুধু শত্রু, বন্ধু নয়।',
       desc_island: 'মোঃ শৌরভের নিজের অফলাইন 3D ব্যাটল রয়্যাল, Godot ইঞ্জিনে বানানো। একা দ্বীপে নামুন AI বটদের বিরুদ্ধে, অস্ত্র লুট করুন, সংকুচিত জোন থেকে দৌড়ান — শেষে একজনই দাঁড়িয়ে থাকবে, আশা করি সেটা আপনি।',
       desc_tong: 'চৌদ্দ দিনে চাচার টংকে BeanBros কফি চেইনের হাত থেকে বাঁচান — তারপর কোণাটাই কিনে ফেলুন। সকালে বাজার, নিখুঁত ঢালাই, বৃষ্টি-লোডশেডিং-ঈদের ভিড়েও নিয়মিতদের খুশি রাখুন। কফি ৩০০ টাকা? আমাদের চা ৪০!',
-      play_ulto: 'উল্টো হাট খেলুন', play_neon: 'নিয়ন ভেসপার খেলুন', play_brishti: 'বৃষ্টি রান খেলুন', play_island: 'আইল্যান্ড জিরো খেলুন', play_tong: 'টং খেলুন',
+      desc_goli: 'পাড়ার টাইগার্স বনাম পাশের গলি ইউনাইটেড — টেপ-টেনিস বল, ইটের স্টাম্প, বারান্দায় খালাম্মারা তৃতীয় আম্পায়ার। ছক্কা মারুন, কিন্তু জানালায় লাগলেই আউট। গলির আইন, আপিল চলবে না!',
+      play_ulto: 'উল্টো হাট খেলুন', play_neon: 'নিয়ন ভেসপার খেলুন', play_brishti: 'বৃষ্টি রান খেলুন', play_island: 'আইল্যান্ড জিরো খেলুন', play_tong: 'টং খেলুন', play_goli: 'গলি ক্রিকেট খেলুন',
       footer: 'কাল্পনিক প্রকল্প — বানিয়েছেন <a href="https://github.com/Shourov735">মোঃ শৌরভ</a> · <a href="https://github.com/Shourov735/imaginary-projects">গিটহাবে সোর্স</a> · কোনো খেলায় চা ফ্রি নয়, দুঃখিত।',
-      hint: 'টিপস: কিবোর্ডে <strong>১</strong>–<strong>৫</strong> চাপলেই সরাসরি খেলায় ঢুকে যাবেন। আরও কাল্পনিক জগৎ আসছে — ভাড়া ছাড়াই থাকবে তারা।'
+      hint: 'টিপস: কিবোর্ডে <strong>১</strong>–<strong>৬</strong> চাপলেই সরাসরি খেলায় ঢুকে যাবেন। আরও কাল্পনিক জগৎ আসছে — ভাড়া ছাড়াই থাকবে তারা।'
     },
     en: {
       title: 'Imaginary Projects — Pick a Game',
       kicker: 'Imaginary Projects · কাল্পনিক প্রকল্প',
       h1: 'Which game do<br />you want to <span class="bn">play?</span>',
-      question: 'Five kinds of nonsense under one roof. <strong>Pick one</strong> — a memory market above the rain, gunfire below the neon, a taxi through the storm, the last human on an island, or a cha stall at war with a coffee chain. Decide before the tea goes cold.',
-      badge_ulto: 'Game 01 · Story / Haggling', badge_neon: 'Game 02 · Action / Shooter / RPG', badge_brishti: 'Game 03 · Driving / Three.js', badge_island: 'Game 04 · Battle Royale / Godot', badge_tong: 'Game 05 · Management / Cha',
+      question: 'Six kinds of nonsense under one roof. <strong>Pick one</strong> — a memory market above the rain, gunfire below the neon, a taxi through the storm, the last human on an island, a cha stall at war with a coffee chain, or six-or-window goli cricket. Decide before the tea goes cold.',
+      badge_ulto: 'Game 01 · Story / Haggling', badge_neon: 'Game 02 · Action / Shooter / RPG', badge_brishti: 'Game 03 · Driving / Three.js', badge_island: 'Game 04 · Battle Royale / Godot', badge_tong: 'Game 05 · Management / Cha', badge_goli: 'Game 06 · Cricket / Goli',
       desc_ulto: 'A floating night market above Dhaka that appears only when it rains — except the rain stopped, you are stranded in the sky, and now <em>you</em> are the stall. Sell your own memories across three nights to earn the rickshaw fare home. Just do not sell grandmother\u2019s voice.',
       desc_neon: 'High-tech, gritty, and slightly too much neon. Twin-stick gunfire across eight districts — classes, augments, a black market, and a Humanity meter that raises an eyebrow at every decision you make.',
       desc_brishti: 'Dhaka\u2019s last yellow taxi, a rain-slick expressway at midnight, and passengers waiting. Slip between buses, trucks, CNGs and rickshaws, honk rickshaws aside, Farmgate to Jatrabari — traffic here is only ever the enemy.',
       desc_island: 'Md. Shourov\u2019s own offline 3D battle royale, built with Godot. Drop alone against AI bots, loot weapons, outrun the shrinking zone — one person left standing, ideally you.',
       desc_tong: 'Fourteen days to save your uncle\u2019s cha stall from the BeanBros coffee chain — then buy the corner. Morning bazaar, perfect pours, regulars through rain, load-shedding and Eid rush. Their coffee is ৳300. Our cha is ৳40.',
-      play_ulto: 'Play Ulto Haat', play_neon: 'Play Neon Vesper', play_brishti: 'Play Brishti Run', play_island: 'Play Island Zero', play_tong: 'Play Tong',
+      desc_goli: 'Para Tigers vs Pasher Goli United — tape-tennis ball, brick stumps, balcony aunties as third umpire. Hit sixes, but touch a window and you are out. Goli law, no appeals!',
+      play_ulto: 'Play Ulto Haat', play_neon: 'Play Neon Vesper', play_brishti: 'Play Brishti Run', play_island: 'Play Island Zero', play_tong: 'Play Tong', play_goli: 'Play Goli Cricket',
       footer: 'Imaginary Projects by <a href="https://github.com/Shourov735">Md. Shourov</a> · <a href="https://github.com/Shourov735/imaginary-projects">Source on GitHub</a> · No game includes free tea, sorry.',
-      hint: 'Tip: press <strong>1</strong>–<strong>5</strong> to jump straight into a game. More imaginary worlds are moving in — rent-free, obviously.'
+      hint: 'Tip: press <strong>1</strong>–<strong>6</strong> to jump straight into a game. More imaginary worlds are moving in — rent-free, obviously.'
     }
   };
-  var BN_DIGITS = {'1':'১','2':'২','3':'৩','4':'৪','5':'৫'};
+  var BN_DIGITS = {'1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬'};
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.title = I18N[lang].title;
@@ -252,6 +271,7 @@
     if (event.key === '3') window.location.href = './brishti-run/';
     if (event.key === '4') window.location.href = './island-zero/';
     if (event.key === '5') window.location.href = './tong/';
+    if (event.key === '6') window.location.href = './goli-cricket/';
   });
 </script>
 </body>
