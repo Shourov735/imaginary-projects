@@ -25,7 +25,7 @@ Each project lives in its own folder and is meant to be opened, played with, and
 | [Island Zero](./island-zero/) | Md. Shourov's offline 3D battle royale, built with the Godot engine — single-player against AI bots on a shrinking island. Loot, fight, and be the last one standing. This folder is the Godot Web export; the game source is not in this repo. | Playable web build |
 | [TONG (টং) — The Last Cha Stall](./tong/) | A two-week, 14-day tea-stall management game, fully playable in English or বাংলা: save your uncle's Dhaka tong from the BeanBros coffee chain, then buy the corner. Morning bazaar haggling, perfect pours, regulars, quests, upgrades, and a different Dhaka every day. | Playable prototype |
 
-| [গলি ক্রিকেট: ছক্কা না জানালা? (Goli Cricket)](./goli-cricket/) | Dhaka para cricket: পাড়ার টাইগার্স vs পাশের গলি ইউনাইটেড with a tape-tennis ball and brick stumps. Time your shots, bowl yorkers and googlies, chase the target — but hit a window and you're out, goli law. Bangla by default, funny in both languages. | Playable prototype |
+| [গলি ক্রিকেট: ছক্কা না জানালা? (Goli Cricket)](./goli-cricket/) | Dhaka para cricket league: five rival paras with house rules, league table, semi-final and final, squad, super over, Khalamma Review, cha-fund upgrades — tape-tennis ball, brick stumps, and a window means out. Bangla by default, funny in both languages. | Playable prototype |
 
 ## Adding a new imaginary project
 

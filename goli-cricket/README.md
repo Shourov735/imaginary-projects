@@ -10,6 +10,11 @@ Open `index.html` in a browser, or play online: https://shourov735.github.io/ima
 
 ## What's in it
 
+- **Para League season**: five rival paras with their own grounds, personalities and house rules (balcony six = 8, one-tip catch, window zone, last-man-standing, drain boundary), league table, semi-final, 5-over final, trophy ending
+- Squad with batting order, form/fatigue, star player unlock (ঝড়ু মামা), man of the match
+- Super over, no-ball → free hit, Khalamma Review (2 per match), rain-shortened matches, balcony-gallery crowd meter, sledging choices
+- Earn respect + cha fund, buy upgrades at the tong shop, seals, season stats, downloadable season report
+
 - Batting with shot timing: cut, defence, pull, or swing for six — hit a window and you're out (goli law)
 - Bowling: yorker, slower, bouncer, googly with an aim needle and field settings
 - 2/3/5-over matches, three difficulties, toss choice, target chase, live scorecard

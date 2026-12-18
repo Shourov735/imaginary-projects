@@ -217,6 +217,77 @@
     .back-pill{font-size:.85rem; padding:7px 11px}
     .lang-switch button{padding:7px 11px}
   }
+  /* season / league */
+  .season-btn{display:block;width:100%;margin-top:12px;border:1px solid rgba(47,191,113,.6);border-radius:16px;padding:15px;
+    background:linear-gradient(90deg,#0e6e4a,#134e4a);color:#eafff3;font-size:1.18rem;font-weight:800}
+  .season-btn:hover{filter:brightness(1.12)}
+  .season-btn small{display:block;font-weight:500;font-size:.88rem;color:#b9f2d4;margin-top:3px}
+  .continue-btn{display:block;width:100%;margin-top:10px;border:1px dashed rgba(255,182,39,.6);border-radius:14px;padding:12px;
+    background:rgba(255,182,39,.08);color:var(--amber);font-weight:800;font-size:1.02rem}
+  .hub-hero{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .hub-hero img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 42%}
+  .hub-head{text-align:center;padding:22px 8px 4px}
+  .hub-head h2{font-size:clamp(1.8rem,5.4vw,2.9rem);margin:0;line-height:1.15}
+  .wallet{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px auto 0;max-width:760px}
+  .wallet .stat{flex:1 1 150px}
+  .fixture{max-width:860px;margin:18px auto 0;background:linear-gradient(180deg,#123524,var(--card));
+    border:1px solid rgba(47,191,113,.5);border-radius:var(--radius);padding:20px;text-align:center}
+  .fixture h3{margin:0 0 6px;font-size:clamp(1.25rem,4vw,1.7rem)}
+  .fixture p{color:var(--muted);line-height:1.65;margin:6px auto;max-width:640px}
+  .fixture .rule{display:inline-block;background:rgba(255,182,39,.14);border:1px dashed rgba(255,182,39,.55);
+    color:var(--amber);border-radius:999px;padding:6px 16px;font-weight:700;margin-top:6px}
+  .fixture .start-btn{max-width:440px;margin:16px auto 0}
+  .hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:960px;margin:18px auto 0}
+  .hub-grid .panel h3{color:var(--amber)}
+  tr.you-row td{color:var(--amber);font-weight:800}
+  tr.qualify td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+  .squad-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08);flex-wrap:wrap}
+  .squad-row:last-child{border-bottom:0}
+  .squad-row .who{flex:1 1 150px;line-height:1.35}
+  .squad-row .who small{display:block;color:var(--muted)}
+  .squad-row .nums{color:var(--muted);font-size:.86rem;line-height:1.5;text-align:right}
+  .squad-row .nums b{color:var(--ink)}
+  .mini-btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:10px;
+    min-height:38px;min-width:40px;padding:5px 10px;font-weight:800}
+  .mini-btn:disabled{opacity:.35}
+  .bar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;width:92px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--teal))}
+  .bar.fat i{background:linear-gradient(90deg,var(--amber),var(--red))}
+  .shop-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.08);flex-wrap:wrap}
+  .shop-row:last-child{border-bottom:0}
+  .shop-row .who{flex:1 1 190px;line-height:1.4}
+  .shop-row .who small{display:block;color:var(--muted)}
+  .buy-btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;background:linear-gradient(90deg,var(--amber),var(--amber2));color:#2a1500}
+  .buy-btn:disabled{opacity:.4}
+  .pips{letter-spacing:3px;color:var(--amber)}
+  .seals{display:flex;flex-wrap:wrap;gap:8px}
+  .seal{border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.04)}
+  .seal.got{border-color:var(--amber);color:var(--amber);background:rgba(255,182,39,.1);font-weight:700}
+  .results-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--muted);line-height:1.5;font-size:.94rem}
+  .results-list b{color:var(--ink)}
+  .crowd-wrap{display:flex;align-items:center;gap:12px;margin:12px 2px 0;color:var(--muted);font-size:.92rem;flex-wrap:wrap}
+  .crowd-bar{flex:1 1 160px;height:14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);overflow:hidden}
+  .crowd-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green),var(--amber));transition:width .5s}
+  .crowd-wrap .hot{color:var(--amber);font-weight:800}
+  .review-bar{margin-top:12px;background:rgba(255,182,39,.1);border:1px solid rgba(255,182,39,.6);border-radius:16px;
+    padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .review-bar p{margin:0;flex:1 1 220px;line-height:1.5}
+  .review-bar button{border-radius:12px;padding:11px 18px;font-weight:800;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+  .review-bar .primary{border:0;background:linear-gradient(90deg,var(--amber),var(--amber2));color:#2a1500}
+  .sledge-card{margin-top:16px;background:linear-gradient(180deg,#2a1c3d,var(--card));border:1px solid rgba(180,140,255,.5);
+    border-radius:var(--radius);padding:20px 18px;text-align:center}
+  .sledge-card h2{margin:0 0 6px;font-size:clamp(1.25rem,4vw,1.7rem)}
+  .sledge-card p{color:var(--muted);line-height:1.6;margin:0 auto 14px;max-width:560px}
+  .sledge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mom{max-width:680px;margin:16px auto 0;text-align:center;background:rgba(47,191,113,.1);
+    border:1px solid rgba(47,191,113,.5);border-radius:16px;padding:14px 18px;line-height:1.6}
+  .mom b{color:var(--amber)}
+  @media (max-width:760px){
+    .hub-grid{grid-template-columns:1fr}
+    .sledge-grid{grid-template-columns:1fr}
+    .squad-row .nums{text-align:left}
+    .hub-hero img{aspect-ratio:16/10}
+  }
   @media (prefers-reduced-motion:reduce){
     .banner,.toast,.shot-btn{transition:none}
     html{scroll-behavior:auto}
@@ -250,6 +321,8 @@
         <div><h3 id="tossLabel"></h3><div class="seg" id="tossSeg"></div></div>
       </div>
       <button class="start-btn" id="startBtn"></button>
+      <button class="season-btn" id="seasonBtn"></button>
+      <button class="continue-btn hidden" id="continueBtn"></button>
     </div>
 
     <div class="how">
@@ -278,7 +351,18 @@
       <div class="banner" id="banner" aria-live="polite"></div>
     </div>
 
+    <div class="crowd-wrap" id="crowdWrap"></div>
     <div class="over-chips" id="overChips"></div>
+    <div class="review-bar hidden" id="reviewBar">
+      <p id="reviewText"></p>
+      <button class="primary" id="reviewBtn"></button>
+      <button id="acceptBtn"></button>
+    </div>
+    <div class="sledge-card hidden" id="sledgeCard">
+      <h2 id="sledgeTitle"></h2>
+      <p id="sledgeText"></p>
+      <div class="sledge-grid" id="sledgeGrid"></div>
+    </div>
 
     <div class="meter-wrap" id="meterWrap">
       <div class="meter-label"><span id="meterLeft"></span><span id="meterRight"></span></div>
@@ -324,12 +408,61 @@
       <div><span class="rank-badge" id="rankBadge"></span></div>
       <p class="end-story" id="endStory"></p>
     </div>
+    <div class="mom hidden" id="momBox"></div>
     <div class="stat-grid" id="statGrid"></div>
     <div class="report"><h3 id="reportTitle"></h3><div id="reportBody"></div></div>
     <div class="end-actions">
+      <button class="primary hidden" id="seasonNextBtn"></button>
       <button class="primary" id="againBtn"></button>
       <button id="downloadBtn"></button>
       <button id="homeBtn"></button>
+    </div>
+  </section>
+
+  <!-- ============ SEASON HUB ============ -->
+  <section id="hubScreen" class="hidden">
+    <div class="hub-hero"><img src="assets/trophy.webp" alt="পাড়া লিগের ট্রফি হাতে বিজয়ী দল, বারান্দায় খালাম্মাদের উল্লাস" /></div>
+    <div class="hub-head">
+      <p class="kicker" id="hubKicker"></p>
+      <h2 id="hubTitle"></h2>
+      <p class="subtitle" id="hubSubtitle"></p>
+    </div>
+    <div class="wallet" id="wallet"></div>
+    <div class="fixture" id="fixtureBox"></div>
+    <div class="hub-grid">
+      <div class="panel"><h3 id="tableTitle"></h3><div id="leagueTable"></div>
+        <p class="card-sub" id="resultsTitle"></p><ul class="results-list" id="resultsList"></ul></div>
+      <div class="panel"><h3 id="squadTitle"></h3><div id="squadList"></div><div id="starBox"></div></div>
+      <div class="panel"><h3 id="shopTitle"></h3><div id="shopList"></div></div>
+      <div class="panel"><h3 id="sealsTitle"></h3><div class="seals" id="sealsList"></div>
+        <p class="card-sub" id="seasonStatsTitle"></p><div id="seasonStats"></div></div>
+    </div>
+    <div class="end-actions">
+      <button id="seasonReportBtn"></button>
+      <button id="hubHomeBtn"></button>
+      <button id="abandonBtn"></button>
+    </div>
+  </section>
+
+  <!-- ============ SEASON END ============ -->
+  <section id="seasonEndScreen" class="hidden">
+    <div class="end-hero"><img src="assets/trophy.webp" alt="" /></div>
+    <div class="end-title">
+      <h2 id="seasonEndTitle"></h2>
+      <div><span class="rank-badge" id="seasonEndBadge"></span></div>
+      <p class="end-story" id="seasonEndStory"></p>
+    </div>
+    <div class="stat-grid" id="seasonEndStats"></div>
+    <div class="hub-grid">
+      <div class="panel"><h3 id="finalTableTitle"></h3><div id="finalTable"></div></div>
+      <div class="panel"><h3 id="finalSealsTitle"></h3><div class="seals" id="finalSeals"></div>
+        <p class="card-sub" id="finalResultsTitle"></p><ul class="results-list" id="finalResults"></ul></div>
+    </div>
+    <div class="report"><h3 id="seasonReportTitle"></h3><div id="seasonReportBody"></div></div>
+    <div class="end-actions">
+      <button class="primary" id="newSeasonBtn"></button>
+      <button id="seasonDownloadBtn"></button>
+      <button id="seasonHomeBtn"></button>
     </div>
   </section>
 
@@ -609,6 +742,243 @@ en:{
           "Next-match fortune: the next lane will come seeking revenge. Be ready."],
  share:"📸 Screenshot it, send it to a friend — 'Can you beat this rank?'"}};
 
+/* ================= season expansion: strings ================= */
+Object.assign(STR.bn,{
+  seasonStart:"🏆 পাড়া লিগ সিজন শুরু করুন", seasonStartSub:"৫টা লিগ ম্যাচ, সেমি-ফাইনাল, ফাইনাল — ট্রফি কার গলিতে যাবে?",
+  seasonContinue:"▶️ সিজন চালিয়ে যান — {stage}",
+  quickNote:"ঝটপট এক ম্যাচ",
+  hubKicker:"পাড়া লিগ · ছয় পাড়া, এক ট্রফি", hubTitle:"🏆 পাড়া লিগ সিজন",
+  hubSubtitle:"প্রতি পাড়ার নিজের মাঠ, নিজের আইন, নিজের অহংকার। লিগ টেবিলের সেরা চার দল সেমিতে যাবে — বাকিরা চা খেয়ে গল্প বলবে।",
+  walletRespect:"পাড়ার সম্মান", walletCha:"চা তহবিল (টাকা)", walletStage:"সিজনের ধাপ", walletRecord:"জয়-হার-টাই",
+  stageLeague:"লিগ পর্ব · ম্যাচ {n}/৫", stageSemi:"সেমি-ফাইনাল", stageFinal:"ফাইনাল 🏆", stageDone:"সিজন শেষ",
+  nextFixture:"পরের ম্যাচ", vsLine:"{you} বনাম {opp}", groundLine:"মাঠ: {ground} · {overs} ওভার",
+  houseRule:"🏠 ঘরের আইন: {rule}", playMatch:"মাঠে নামুন! 🏏", tossInHub:"টস জিতেছেন — আগে কী করবেন?",
+  tableTitle:"📊 লিগ টেবিল", resultsTitle:"সাম্প্রতিক ফলাফল", noResults:"এখনো কোনো ম্যাচ হয়নি। চায়ের কাপ গরম, টেবিল ঠান্ডা।",
+  colTeam:"দল", colP:"ম্যা", colW:"জ", colL:"হা", colT:"টাই", colPts:"পয়েন্ট", colDiff:"রান-পার্থক্য",
+  squadTitle:"👥 আপনার স্কোয়াড (ব্যাটিং অর্ডার সাজান)", formWord:"ফর্ম", fatigueWord:"ক্লান্তি",
+  batWord:"ব্যাট", bowlWord:"বল",
+  starLocked:"⭐ স্টার খেলোয়াড় ঝড়ু মামা এখনো আসেননি — ২টা জয় বা ৬০ সম্মান হলেই তিনি নিজে এসে হাজির হবেন।",
+  starReady:"⭐ ঝড়ু মামা এসে গেছেন! তাঁকে দলে নিলে শেষ খেলোয়াড় বসবেন।",
+  starIn:"ঝড়ু মামাকে দলে নিন ⭐", starDone:"⭐ ঝড়ু মামা দলে আছেন। বারান্দা গ্যালারি এখন তাঁর নামে স্লোগান দেয়।",
+  shopTitle:"🛒 টং দোকানের আপগ্রেড", levelWord:"লেভেল", maxWord:"সর্বোচ্চ", buyWord:"কিনুন ৳{cost}",
+  sealsTitle:"🏅 সম্মান-সিল (অর্জন)", seasonStatsTitle:"সিজনের হিসাব",
+  statRuns:"দলের মোট রান", statSixesS:"মোট ছক্কা", statWktsS:"মোট উইকেট", statMom:"ম্যাচসেরা (আপনাদের)",
+  statHigh:"সর্বোচ্চ দলীয় স্কোর", statReviews:"সফল রিভিউ",
+  seasonReport:"⬇️ সিজন রিপোর্ট ডাউনলোড", hubHome:"শুরুর পাতা", abandon:"সিজন ছেড়ে দিন",
+  crowdLabel:"📣 বারান্দা গ্যালারির উত্তেজনা", crowdHot:"🔥 গ্যালারি ফুটছে — আত্মবিশ্বাস তুঙ্গে, টাইমিং সহজ!",
+  crowdCold:"গ্যালারি চুপচাপ — একটা বাউন্ডারি চাই!", reviewsLeft:"খালাম্মা রিভিউ বাকি {n}",
+  freeHitNext:"⚡ ফ্রি হিট! পরের বলে আউট হওয়ার ভয় নেই (জানালা ছাড়া)।",
+  banner_noball:"নো-বল! ⚡", banner_freehit:"ফ্রি হিট! ⚡",
+  reviewTitle:"🧕 খালাম্মা রিভিউ নেবেন? তিনি বারান্দা থেকে সব দেখেছেন। বাকি আছে {n}টা।",
+  reviewBtn:"রিভিউ নিন 🧕", acceptBtn:"মেনে নিন",
+  sledgeTitle:"🗣️ ওভারের ফাঁকে মনস্তাত্ত্বিক যুদ্ধ",
+  sledgeText:"প্রতিপক্ষ ক্যাপ্টেন তাকিয়ে আছেন। আপনার চাল কী, ক্যাপ্টেন?",
+  sledge_friendly:"☕ চা অফার করুন", sledge_friendly_sub:"গ্যালারি খুশি, মন শান্ত",
+  sledge_funny:"😏 মজার খোঁচা দিন", sledge_funny_sub:"কাজ হলে দারুণ, না হলে বিপদ",
+  sledge_silent:"🧘 চুপচাপ ফোকাস", sledge_silent_sub:"পরের বলগুলোতে মনোযোগ বাড়বে",
+  momTitle:"🏅 ম্যাচসেরা: <b>{name}</b> ({team}) — {detail}",
+  momDetail:"{r} রান, {w} উইকেট",
+  seasonEarned:"🏆 সিজন আয়: +{respect} সম্মান, +৳{cha} চা তহবিল। {note}",
+  seasonNext:"সিজন হাবে যান →", seasonNextFinal:"সিজনের ফলাফল দেখুন 🏆",
+  superOverTitle:"সুপার ওভার! ⚡",
+  champTitle:"চ্যাম্পিয়ন! ট্রফি আপনার গলিতে! 🏆🎉",
+  runnerTitle:"ফাইনালে হার — ট্রফি গেল পাশের পাড়ায় 💪",
+  semiOutTitle:"সেমি-ফাইনালে বিদায় — তবু মাথা উঁচু 💪",
+  leagueOutTitle:"লিগ পর্বেই বিদায় — পরের সিজনে প্রতিশোধ ☕",
+  champBadge:"পাড়া লিগ চ্যাম্পিয়ন 🏆", runnerBadge:"রানার্স-আপ 🥈", semiBadge:"সেমি-ফাইনালিস্ট", leagueBadge:"লিগ পর্ব",
+  newSeason:"নতুন সিজন শুরু 🏆",
+  seasonReportTitle2:"🧾 খালাম্মার সিজন রিপোর্ট",
+  dlSeasonTitle:"গলি ক্রিকেট — পাড়া লিগ সিজন রিপোর্ট",
+  wonBy:"{team} জিতল", tiedLine:"টাই {a}–{b}",
+  semiLabel:"সেমি-ফাইনাল", finalLabel:"ফাইনাল", leagueLabel:"লিগ",
+  youShort:"আপনারা"
+});
+Object.assign(STR.en,{
+  seasonStart:"🏆 Start the Para League season", seasonStartSub:"5 league matches, a semi-final, a final — whose lane takes the trophy?",
+  seasonContinue:"▶️ Continue the season — {stage}",
+  quickNote:"One quick match",
+  hubKicker:"Para League · six paras, one trophy", hubTitle:"🏆 Para League Season",
+  hubSubtitle:"Every para has its own ground, its own law, its own pride. The top four reach the semis — the rest tell stories over cha.",
+  walletRespect:"Para respect", walletCha:"Cha fund (taka)", walletStage:"Season stage", walletRecord:"Won-Lost-Tied",
+  stageLeague:"League stage · match {n}/5", stageSemi:"Semi-final", stageFinal:"The Final 🏆", stageDone:"Season over",
+  nextFixture:"Next match", vsLine:"{you} vs {opp}", groundLine:"Ground: {ground} · {overs} overs",
+  houseRule:"🏠 House rule: {rule}", playMatch:"Take the field! 🏏", tossInHub:"You won the toss — first move?",
+  tableTitle:"📊 League table", resultsTitle:"Recent results", noResults:"No matches yet. The cha is hot, the table is cold.",
+  colTeam:"Team", colP:"P", colW:"W", colL:"L", colT:"T", colPts:"Pts", colDiff:"Run diff",
+  squadTitle:"👥 Your squad (set the batting order)", formWord:"Form", fatigueWord:"Fatigue",
+  batWord:"Bat", bowlWord:"Bowl",
+  starLocked:"⭐ Star player Jhoru Mama has not arrived yet — 2 wins or 60 respect and he will show up on his own.",
+  starReady:"⭐ Jhoru Mama has arrived! Bringing him in benches your last player.",
+  starIn:"Bring Jhoru Mama in ⭐", starDone:"⭐ Jhoru Mama is in the team. The balcony gallery chants his name now.",
+  shopTitle:"🛒 Tong-stall upgrades", levelWord:"Level", maxWord:"Max", buyWord:"Buy ৳{cost}",
+  sealsTitle:"🏅 Honour seals (achievements)", seasonStatsTitle:"Season numbers",
+  statRuns:"Team runs", statSixesS:"Total sixes", statWktsS:"Total wickets", statMom:"Man of the match (yours)",
+  statHigh:"Highest team score", statReviews:"Successful reviews",
+  seasonReport:"⬇️ Download season report", hubHome:"Start page", abandon:"Abandon season",
+  crowdLabel:"📣 Balcony gallery excitement", crowdHot:"🔥 The gallery is boiling — confidence high, timing easier!",
+  crowdCold:"The gallery is quiet — a boundary is needed!", reviewsLeft:"Khalamma reviews left: {n}",
+  freeHitNext:"⚡ Free hit! No dismissal on the next ball (except the window).",
+  banner_noball:"NO-BALL! ⚡", banner_freehit:"FREE HIT! ⚡",
+  reviewTitle:"🧕 Take a Khalamma review? She saw everything from the balcony. {n} left.",
+  reviewBtn:"Review it 🧕", acceptBtn:"Accept it",
+  sledgeTitle:"🗣️ Mind games between overs",
+  sledgeText:"The rival captain is staring at you. Your move, Captain?",
+  sledge_friendly:"☕ Offer cha", sledge_friendly_sub:"Gallery happy, minds calm",
+  sledge_funny:"😏 A funny sledge", sledge_funny_sub:"Brilliant if it lands, trouble if not",
+  sledge_silent:"🧘 Silent focus", sledge_silent_sub:"Sharper focus for the next balls",
+  momTitle:"🏅 Man of the match: <b>{name}</b> ({team}) — {detail}",
+  momDetail:"{r} runs, {w} wickets",
+  seasonEarned:"🏆 Season earnings: +{respect} respect, +৳{cha} cha fund. {note}",
+  seasonNext:"Go to the season hub →", seasonNextFinal:"See the season result 🏆",
+  superOverTitle:"SUPER OVER! ⚡",
+  champTitle:"Champions! The trophy comes to your lane! 🏆🎉",
+  runnerTitle:"Beaten in the final — the trophy goes next door 💪",
+  semiOutTitle:"Out in the semi-final — heads held high 💪",
+  leagueOutTitle:"Out in the league stage — revenge next season ☕",
+  champBadge:"Para League Champions 🏆", runnerBadge:"Runners-up 🥈", semiBadge:"Semi-finalists", leagueBadge:"League stage",
+  newSeason:"Start a new season 🏆",
+  seasonReportTitle2:"🧾 Khalamma's season report",
+  dlSeasonTitle:"Goli Cricket — Para League Season Report",
+  wonBy:"{team} won", tiedLine:"Tied {a}–{b}",
+  semiLabel:"Semi-final", finalLabel:"Final", leagueLabel:"League",
+  youShort:"You"
+});
+STR.bn.rules.push("নো-বল হলে পরের বল ফ্রি হিট — জানালা ছাড়া কোনো আউট নেই।",
+  "প্রতি ম্যাচে দুইটা খালাম্মা রিভিউ। তাঁর রায়ই শেষ কথা, ডিআরএসের বাবা।",
+  "টাই হলে সুপার ওভার। সুপার ওভারও টাই হলে বাউন্ডারি গুনে বিজয়ী।",
+  "বৃষ্টি এলে ম্যাচ ছোট হতে পারে — ছাতা আনুন, অভিযোগ নয়।");
+STR.en.rules.push("A no-ball means a free hit next ball — no dismissal except the window.",
+  "Two Khalamma reviews per match. Her verdict is final; DRS could never.",
+  "A tie goes to a super over. Still tied? Boundaries decide it.",
+  "Rain may shorten the match — bring an umbrella, not complaints.");
+Object.assign(COMM.bn,{
+  noball:["নো-বল! {bowler} লাইন পেরিয়ে গেলেন। আম্পায়ারের হাত আকাশে — পরের বল ফ্রি হিট!",
+          "নো-বল ডাকলেন আম্পায়ার! বারান্দা থেকে খালাম্মা: 'আমি আগেই দেখেছি পা বাইরে ছিল।'"],
+  freehit:["ফ্রি হিটের বল! {batter} ব্যাট ঘোরাচ্ছেন রাজার মতো — আউটের ভয় নেই, শুধু জানালাটা বাঁচিয়ে।"],
+  reviewWin:["🧕 খালাম্মা বারান্দা থেকে হাত নাড়লেন: 'না না, বল লাগেইনি!' সিদ্ধান্ত বদলে গেল — {batter} বেঁচে গেলেন!",
+             "🧕 রিভিউ সফল! খালাম্মার চশমা ডিআরএসের চেয়ে শক্তিশালী। {batter} আবার ক্রিজে।"],
+  reviewLose:["🧕 খালাম্মা মাথা নাড়লেন: 'আউটই ছিল বাবা, আমি সব দেখেছি।' রিভিউ শেষ, {batter} ফিরছেন।",
+              "🧕 রিভিউ ব্যর্থ! খালাম্মার রায় অপরিবর্তনীয়। গ্যালারি থেকে সহানুভূতির হাততালি।"],
+  rain:["🌧️ বৃষ্টি নামল! ছাতা, পলিথিন, বারান্দায় দৌড় — ম্যাচ এক ওভার ছোট হয়ে গেল। পিচ এখন সাবানের মতো পিচ্ছিল!",
+        "🌧️ ঝমঝম বৃষ্টি! রিকশাওয়ালা মামা বললেন, 'এই বৃষ্টিতে খেলা মানে আসল গলি ক্রিকেট।' ম্যাচ সংক্ষিপ্ত হলো।"],
+  super:["⚡ সুপার ওভার! দুই দলই সমান — এখন এক ওভারেই পাড়ার ভাগ্য। খালাম্মারা বারান্দায় দাঁড়িয়ে, কেউ বসে নেই!",
+         "⚡ টাই ভাঙতে সুপার ওভার! চায়ের দোকানে বাজি আবার শুরু, টং মামা খাতা খুললেন।"],
+  sledgeFriendly:["☕ আপনি প্রতিপক্ষকে চা অফার করলেন। গ্যালারি মুগ্ধ — 'এই তো আসল ক্যাপ্টেন!' উত্তেজনা বেড়ে গেল।"],
+  sledgeFunnyWin:["😏 আপনার খোঁচা: 'তোমাদের বোলার তো আমার নানির চেয়েও ধীরে বল করে!' পুরো গলি হেসে উঠল, প্রতিপক্ষের মনোযোগ নড়ে গেল।"],
+  sledgeFunnyLose:["😏 খোঁচাটা উল্টো ফল দিল — প্রতিপক্ষের চোখে আগুন। পরের ওভারে সাবধান, ওরা এখন প্রতিশোধের মুডে!"],
+  sledgeSilent:["🧘 আপনি চুপচাপ ব্যাটে টেপ পেঁচালেন। এই নীরবতাই সবচেয়ে ভয়ংকর — মনোযোগ এখন তুঙ্গে।"],
+  auntie:["🧕 বারান্দা থেকে খালাম্মা: 'এই ছেলেটাকে জাতীয় দলে নেওয়া উচিত, আমি বলছি!'",
+          "🧕 খালাম্মার মন্তব্য: 'বলটা আমার বারান্দায় এলে আমি নিজেই ক্যাচ ধরতাম।'",
+          "🧕 পাশের বারান্দা থেকে: 'আস্তে খেলো বাবা, আমার ফুলের টবগুলো বাঁচাও!'",
+          "🧕 খালাম্মা চা-ওয়ালাকে ডাকলেন: 'সবার জন্য চা, আজ খেলা জমেছে!'",
+          "🧕 বারান্দা থেকে ভবিষ্যদ্বাণী: 'পরের বলেই উইকেট, লিখে রাখো!'"]
+});
+Object.assign(COMM.en,{
+  noball:["No-ball! {bowler} overstepped. The umpire's arm goes up — free hit next ball!",
+          "No-ball called! From the balcony, Khalamma: 'I saw that foot outside ages ago.'"],
+  freehit:["The free-hit ball! {batter} swings like royalty — no fear of dismissal, just mind the window."],
+  reviewWin:["🧕 Khalamma waves from the balcony: 'No no, it never touched!' The decision is overturned — {batter} survives!",
+             "🧕 Review successful! Khalamma's glasses are stronger than DRS. {batter} is back at the crease."],
+  reviewLose:["🧕 Khalamma shakes her head: 'It was out, baba, I saw everything.' Review gone, {batter} walks back.",
+              "🧕 Review failed! Khalamma's verdict cannot be appealed. Sympathetic applause from the gallery."],
+  rain:["🌧️ Rain! Umbrellas, polythene, a dash for the balconies — the match is shortened by an over. The pitch is soap now!",
+        "🌧️ Pouring rain! Rickshaw mama says, 'Cricket in this rain is real goli cricket.' The match is shortened."],
+  super:["⚡ Super over! Scores level — one over decides the para's fate. Every aunty is standing; nobody sits!",
+         "⚡ A super over to break the tie! Betting restarts at the cha stall; tong mama opens his notebook."],
+  sledgeFriendly:["☕ You offer the opposition cha. The gallery melts — 'Now that is a captain!' Excitement rises."],
+  sledgeFunnyWin:["😏 Your sledge: 'Your bowler is slower than my grandmother!' The whole lane laughs; their focus wobbles."],
+  sledgeFunnyLose:["😏 The sledge backfires — fire in the opposition's eyes. Careful next over; they want revenge!"],
+  sledgeSilent:["🧘 You quietly re-tape your bat. This silence is the scariest thing in the lane — focus at its peak."],
+  auntie:["🧕 From the balcony, Khalamma: 'This boy belongs in the national team, I am telling you!'",
+          "🧕 Khalamma observes: 'If that ball came to my balcony, I would have caught it myself.'",
+          "🧕 From the next balcony: 'Play gently, baba, save my flower pots!'",
+          "🧕 Khalamma calls the cha man: 'Cha for everyone, today's match is on fire!'",
+          "🧕 A balcony prophecy: 'Wicket next ball, write it down!'"]
+});
+SIGNS_CANVAS.bn.push(["বিরিয়ানি হাউস","খেলা শেষে ভোজ"],["মোবাইল সার্ভিস","স্ক্রিন ভাঙলে মনও ভাঙে"],
+  ["সেলুন","চুল কাটা ৮০, গল্প ফ্রি"],["ফার্মেসি","জ্বর নাই, জয়ের নেশা আছে"],
+  ["বই ঘর","পরীক্ষা কাল, আজ ক্রিকেট"],["মিষ্টি ঘর","জিতলে মিষ্টি, হারলে চা"]);
+SIGNS_CANVAS.en.push(["BIRYANI HOUSE","feast after the match"],["MOBILE SERVICE","broken screen, broken heart"],
+  ["SALOON","haircut 80, stories free"],["PHARMACY","no fever, only victory fever"],
+  ["BOOK HOUSE","exam tomorrow, cricket today"],["MISHTI GHAR","win: sweets, lose: cha"]);
+
+/* ================= rivals, squad, upgrades, seals ================= */
+var RIVALS=[
+ {id:"pasher",name:["পাশের গলি ইউনাইটেড","Pasher Goli United"],ground:["চেনা গলি, টং দোকানের সামনে","The home lane, by the tong stall"],
+  person:["পুরনো শত্রু, পুরনো বন্ধু। হারলে চা খাওয়ায়, জিতলে সারা সপ্তাহ শোনায়।","Old enemies, old friends. Lose and they buy cha; win and they mention it all week."],
+  rule:"balcony",ruleName:["বারান্দা ছক্কা = ৮ রান","Balcony six = 8 runs"],
+  ruleDesc:["ছক্কা বারান্দায় পৌঁছালে ৮ রান। খালাম্মারা ক্যাচ ধরলে অবশ্য আউট নয়, প্রশংসা।","A six reaching the balcony counts 8. If an aunty catches it: praise, not out."],
+  strength:1,color:"#b03a2e",sky:["#173a5e","#c95d2c","#f2a541"],
+  players:[["সুমন দা","Sumon Da"],["পলাশ","Palash"],["রাজু (স্পিডস্টার)","Raju (Speedstar)"],["মিঠু","Mithu"],["অয়ন","Ayon"],["কালাম চাচা","Kalam Chacha"]]},
+ {id:"lakepara",name:["লেকপাড়া লিজেন্ডস","Lakepara Legends"],ground:["লেকের ধারের সরু রাস্তা","The narrow road by the lake"],
+  person:["শান্ত, হিসেবি, ভদ্র — কিন্তু এক টিপে ক্যাচ ধরায় ওস্তাদ। ওদের হাসি মানেই ফাঁদ।","Calm, calculating, polite — and masters of the one-tip catch. Their smile is a trap."],
+  rule:"onetip",ruleName:["এক টিপ এক হাত = আউট","One-tip one-hand = out"],
+  ruleDesc:["বল একবার টিপ খেয়ে এক হাতে ধরলেই আউট। ডিফেন্সেও সাবধান!","One bounce, one hand, and you are out. Even defending is dangerous here!"],
+  strength:1,color:"#155e63",sky:["#123a4e","#2a7a8c","#e9c46a"],
+  players:[["শান্ত ভাই","Shanto Bhai"],["নীরব","Nirob"],["হিসাবি হাসান","Hisabi Hasan"],["টিপু","Tipu"],["সাগর","Sagor"],["বুড়ো দাদু","Buro Dadu"]]},
+ {id:"biriyani",name:["পুরান ঢাকা বিরিয়ানি একাদশ","Old Dhaka Biriyani XI"],ground:["বিরিয়ানির গন্ধে ভরা গলি","A lane that smells of biriyani"],
+  person:["আক্রমণাত্মক, উদার, ক্ষুধার্ত। ওদের জানালাগুলো বিখ্যাত — আর বিপজ্জনক।","Aggressive, generous, hungry. Their windows are famous — and dangerous."],
+  rule:"windowzone",ruleName:["জানালা-জোন: বাউন্ডারিতেও ঝুঁকি","Window zone: boundaries carry risk"],
+  ruleDesc:["জানালার সারি এত কাছে যে কিছু চারও জানালায় লেগে আউট হতে পারে।","The windows sit so close that some fours clip one and become outs."],
+  strength:2,color:"#8a4b2a",sky:["#2e1a3d","#b03a2e","#f2a541"],
+  players:[["কাচ্চি কামাল","Kacchi Kamal"],["বোরহানি বাবু","Borhani Babu"],["জালি কাবাব জয়","Jali Kabab Joy"],["ফিরনি ফারুক","Firni Faruk"],["রেজালা রনি","Rezala Roni"],["হাজী সাহেব","Haji Saheb"]]},
+ {id:"uttara",name:["উত্তরা সেক্টর স্ট্রাইকার্স","Uttara Sector Strikers"],ground:["চওড়া সেক্টর রোড, সন্ধ্যার ফ্লাডলাইট","A wide sector road under evening floodlights"],
+  person:["শৃঙ্খলাবদ্ধ, ফিটনেস-পাগল, ওয়ার্ম-আপ ছাড়া নামে না। শেষ পর্যন্ত লড়ে।","Disciplined, fitness-mad, never play without a warm-up. They fight to the very end."],
+  rule:"lastman",ruleName:["শেষ ব্যাটার একাই লড়বে","Last man standing"],
+  ruleDesc:["পাঁচ উইকেট পড়লেও শেষ ব্যাটার একা খেলা চালিয়ে যাবেন। ছয় উইকেটেই ইনিংস শেষ।","Even at five down, the last batter fights on alone. Six wickets end the innings."],
+  strength:2,color:"#1d4e89",sky:["#0d2b4d","#3a6ea5","#ffd98a"],
+  players:[["ক্যাপ্টেন কুল","Captain Cool"],["জিম জামিল","Gym Jamil"],["প্রোটিন পলাশ","Protein Palash"],["স্প্রিন্ট সাকিব","Sprint Sakib"],["যোগা ইউসুফ","Yoga Yusuf"],["শেষ ভরসা শুভ","Last Hope Shubho"]]},
+ {id:"badda",name:["বাড্ডা বাঁশবাড়ি বয়েজ","Badda Bashbari Boys"],ground:["বাঁশের বেড়া ঘেরা মাঠ-গলি","A bamboo-fenced lane-ground"],
+  person:["দুর্দান্ত ফিল্ডিং, পাগলাটে ব্যাটিং। ড্রেনে বল গেলে ওরা উৎসব করে।","Brilliant fielding, mad batting. A ball in the drain is a festival for them."],
+  rule:"drain",ruleName:["ড্রেন বাউন্ডারি = ৬ রান","Drain boundary = 6 runs"],
+  ruleDesc:["চার ড্রেনে গড়িয়ে গেলে ছয় রান। বল তুলতে যাবে যে মেরেছে সে-ই, অবশ্যই।","A four rolling into the drain counts six. Whoever hit it fetches it, obviously."],
+  strength:3,color:"#5c3a63",sky:["#241433","#7a3b69","#ff9e5e"],
+  players:[["বাঁশ বাবুল","Bash Babul"],["ড্রেন ডন","Drain Don"],["ঝড় ঝুমন","Jhor Jhumon"],["কাদা কাইয়ুম","Kada Kaiyum"],["ফিল্ডিং ফয়সাল","Fielding Faisal"],["বুড়া বাঘা","Bura Bagha"]]}
+];
+var SQUAD=[
+ {id:"you",name:["আপনি (ক্যাপ্টেন)","You (Captain)"],role:["অলরাউন্ডার, সিদ্ধান্তের মালিক","All-rounder, maker of decisions"],bat:8,bowl:7,form:55,fatigue:0},
+ {id:"rafik",name:["রফিক মামা","Rafik Mama"],role:["ধৈর্যশীল ওপেনার, চা-প্রেমী","Patient opener, cha lover"],bat:7,bowl:4,form:52,fatigue:0},
+ {id:"tuntuni",name:["টুনটুনি","Tuntuni"],role:["ঝড়ো ব্যাটার, ছোট কিন্তু ভয়ংকর","Storm batter, small but terrifying"],bat:8,bowl:3,form:58,fatigue:0},
+ {id:"babu",name:["বাবু ভাই","Babu Bhai"],role:["স্পিন জাদুকর","Spin magician"],bat:5,bowl:8,form:50,fatigue:0},
+ {id:"chhoton",name:["ছোটন","Chhoton"],role:["স্কোরবোর্ডের চক-রক্ষক, ফিনিশার","Chalk-keeper of the scoreboard, finisher"],bat:6,bowl:5,form:50,fatigue:0},
+ {id:"liton",name:["লিটন জুনিয়র","Liton Junior"],role:["পেসার, রিকশার চেয়ে দ্রুত","Pacer, faster than a rickshaw"],bat:4,bowl:8,form:54,fatigue:0}
+];
+var STAR={id:"jhoru",name:["ঝড়ু মামা ⭐","Jhoru Mama ⭐"],role:["কিংবদন্তি স্টার, এক হাতে ম্যাচ ঘোরান","Legendary star, turns matches single-handed"],bat:10,bowl:8,form:75,fatigue:0};
+var UPGRADES=[
+ {id:"tape",icon:"🎾",name:["ভালো টেপ-বল","Better tape ball"],desc:["টাইমিংয়ের সবুজ ঘর বড় হবে।","A wider green timing zone."],costs:[50,90,140]},
+ {id:"bat",icon:"🏏",name:["নতুন ব্যাট","New bat"],desc:["বাউন্ডারির সম্ভাবনা বাড়বে।","Boundaries come more easily."],costs:[60,100,150]},
+ {id:"flood",icon:"🔦",name:["ফ্লাডলাইট ব্যাটারি","Floodlight battery"],desc:["লোডশেডিংয়ে বল ধীর হবে না, নিশানা কাঁটা শান্ত থাকবে।","Load-shedding will not slow the ball; the needle stays calmer."],costs:[45,85,130]},
+ {id:"cha",icon:"☕",name:["দলের জন্য চা","Cha for the team"],desc:["ক্লান্তি কমবে, ফর্ম বাড়বে, মনোযোগের বল বেশি।","Less fatigue, better form, more focus balls."],costs:[40,75,120]}
+];
+var SEALS=[
+ {id:"firstSix",name:["প্রথম ছক্কা 🚀","First six 🚀"]},
+ {id:"chaseWin",name:["তাড়া করে জয় 🏃","Chase master 🏃"]},
+ {id:"threeWkts",name:["তিন উইকেট 🎯","Three wickets 🎯"]},
+ {id:"fifty",name:["দলীয় পঞ্চাশ 🔥","Team fifty 🔥"]},
+ {id:"reviewWin",name:["খালাম্মা বাঁচালেন 🧕","Saved by Khalamma 🧕"]},
+ {id:"superWin",name:["সুপার ওভার জয় ⚡","Super-over win ⚡"]},
+ {id:"windowSafe",name:["জানালা অক্ষত জয় 🪟","Windows intact 🪟"]},
+ {id:"trophy",name:["ট্রফি 🏆","The trophy 🏆"]}
+];
+var SEASON=null;
+function L(pair){ return pair[S.lang==="bn"?0:1]; }
+function squadPlayer(id){
+  if(id==="jhoru") return STAR;
+  for(var i=0;i<SQUAD.length;i++) if(SQUAD[i].id===id) return SQUAD[i];
+  return SQUAD[0];
+}
+function battingOrder(){
+  if(SEASON && SEASON.order) return SEASON.order;
+  return SQUAD.map(function(p){return p.id});
+}
+function upgradeLevel(id){
+  return (SEASON && SEASON.upgrades[id])||0;
+}
+function maxWkts(){
+  if(S.maxWktsOverride) return S.maxWktsOverride;
+  return S.houseRule==="lastman"?6:5;
+}
+
 /* ================= state ================= */
 var S = {
   lang:"bn", screen:"title", muted:false, paused:false,
@@ -618,7 +988,11 @@ var S = {
   selectedDelivery:"yorker", field:"balanced",
   commentary:[], ballLog:[], buffBalls:0, slowNext:false, flickerUntil:0,
   chaDone:{}, loadDone:false, swingAt:-9999, result:null, bannerUntil:0,
-  needle:0, crowdExciteUntil:0, windowFlashUntil:0, pausedAt:0
+  needle:0, crowdExciteUntil:0, windowFlashUntil:0, pausedAt:0,
+  mode:"quick", rival:null, houseRule:null, crowd:50, reviewsLeft:2,
+  freeHit:false, rainDone:false, rainActive:false, superPlayed:false, superMain:null,
+  maxWktsOverride:0, reviewPending:false, preBall:null, opponentAggro:0,
+  seasonRecorded:false, mom:null, seasonEarning:null, windowOuts:0
 };
 var SHOTS=["cut","defend","pull","loft"];
 var DELIVERIES=["yorker","slower","bouncer","googly"];
@@ -632,8 +1006,15 @@ function t(key,params){
   if(params) for(var k in params) s=s.split("{"+k+"}").join(params[k]);
   return bnNum(s);
 }
-function teamName(team){ return t(team==="you"?"youTeam":"aiTeam"); }
-function playerName(ref){ return TEAMS[ref.team].names[ref.i][S.lang==="bn"?0:1]; }
+function teamName(team){
+  if(team==="ai" && S.rival) return L(S.rival.name);
+  return t(team==="you"?"youTeam":"aiTeam");
+}
+function playerName(ref){
+  if(ref.team==="you") return L(squadPlayer(battingOrder()[ref.i]||"you").name);
+  if(S.rival) return L(S.rival.players[ref.i]);
+  return TEAMS.ai.names[ref.i][S.lang==="bn"?0:1];
+}
 function oversText(balls){ return bnNum(Math.floor(balls/6))+"."+bnNum(balls%6); }
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
@@ -702,13 +1083,21 @@ function commText(e){
 
 function startMatch(){
   audio(); SFX.bell();
+  S.matchOvers=S.overs;
   S.inningsNo=1; S.target=null; S.commentary=[]; S.ballLog=[];
-  S.buffBalls=0; S.slowNext=false; S.chaDone={}; S.loadDone=false; S.result=null; S.paused=false;
+  S.buffBalls=upgradeLevel("cha"); S.slowNext=false; S.chaDone={}; S.loadDone=false; S.result=null; S.paused=false;
+  S.crowd=50; S.reviewsLeft=2; S.freeHit=false; S.rainDone=false; S.rainActive=false;
+  S.superPlayed=false; S.superMain=null; S.maxWktsOverride=0; S.reviewPending=false;
+  S.opponentAggro=0; S.seasonRecorded=false; S.mom=null; S.seasonEarning=null; S.windowOuts=0;
   var firstTeam = S.toss==="bat" ? "you" : "ai";
   S.inn=newInnings(firstTeam); S.inn1=S.inn; S.inn2=null;
   S.screen="match";
   $("titleScreen").classList.add("hidden");
   $("endScreen").classList.add("hidden");
+  $("hubScreen").classList.add("hidden");
+  $("seasonEndScreen").classList.add("hidden");
+  $("reviewBar").classList.add("hidden");
+  $("sledgeCard").classList.add("hidden");
   $("matchScreen").classList.remove("hidden");
   $("breakCard").classList.add("hidden");
   addComm("start");
@@ -728,7 +1117,8 @@ function makeDelivery(){
   var line=[-1,-1,0,0,0,1,1][Math.floor(Math.random()*7)];
   var wide = Math.random() < (S.difficulty==="hard"?0.04:0.07);
   if(wide) line = Math.random()<0.5?-2:2;
-  return {type:type, duration:base, line:line, wide:wide};
+  var noBall = !wide && Math.random()<0.06;
+  return {type:type, duration:base, line:line, wide:wide, noBall:noBall};
 }
 function setupNextBall(at){
   S.outcome=null;
@@ -761,6 +1151,7 @@ function battingOutcome(shot,quality){
     var o=e[0],w=e[1];
     if(S.difficulty==="hard"){ if(o.wicket)w*=1.35; if(o.runs>=4)w*=0.85; }
     if(S.difficulty==="easy"){ if(o.wicket)w*=0.65; if(o.runs>=4)w*=1.15; }
+    if(o.runs>=4) w*=1+0.13*upgradeLevel("bat");
     return [o,w];
   });
   var out=weightedPick(table);
@@ -770,6 +1161,7 @@ function battingOutcome(shot,quality){
 function bowlingOutcome(){
   var acc=1-Math.abs(S.needle); /* 1 = perfect */
   var tier = acc>0.88?"perfect":acc>0.68?"good":acc>0.42?"ok":"poor";
+  if(tier==="poor" && Math.random()<0.18) return {runs:0,wicket:null,wide:false,noBall:true,delivery:S.selectedDelivery,quality:tier};
   if(tier==="poor" && Math.random()<0.3) return {runs:1,wicket:null,wide:true,delivery:S.selectedDelivery,quality:tier};
   var tables={
     perfect:[[R(0),6],[W("bowled"),1.4],[W("lbw"),0.8],[R(1),1.5],[R(2),0.3]],
@@ -795,6 +1187,7 @@ function bowlingOutcome(){
     /* AI skill */
     if(S.difficulty==="hard"){ if(o.runs>=4)w*=1.3; if(o.wicket)w*=0.75; }
     if(S.difficulty==="easy"){ if(o.runs>=4)w*=0.65; if(o.wicket)w*=1.25; }
+    if(S.opponentAggro>0){ if(o.runs>=4)w*=1.4; if(o.wicket)w*=1.25; if(o.runs===0)w*=0.65; }
     /* chase aggression */
     if(needRate>11){ if(o.runs>=4)w*=1.35; if(o.wicket)w*=1.3; if(o.runs===0)w*=0.7; }
     return [o,w];
@@ -805,14 +1198,41 @@ function bowlingOutcome(){
 }
 
 /* ================= applying a ball ================= */
+function transformOutcome(out){
+  if(out.transformed) return out;
+  out.transformed=true;
+  if((S.freeHit||out.noBall) && out.wicket && out.wicket!=="window"){ out.wicket=null; if(S.freeHit&&!out.noBall) out.runs=Math.max(out.runs,1); }
+  if(!out.wicket && !out.wide){
+    if(S.houseRule==="balcony" && out.runs===6) out.runs=8;
+    else if(S.houseRule==="drain" && out.runs===4) out.runs=6;
+    else if(S.houseRule==="windowzone" && out.runs===4 && !out.noReview && Math.random()<0.15){ out.runs=0; out.wicket="window"; }
+    else if(S.houseRule==="onetip" && out.runs===0 && !out.leave && !out.noBall && !out.noReview && Math.random()<0.12){ out.wicket="caught"; }
+  }
+  return out;
+}
+function snapshotBall(){
+  S.preBall=JSON.parse(JSON.stringify({inn:S.inn,ballLog:S.ballLog,commentary:S.commentary,
+    crowd:S.crowd,buff:S.buffBalls,freeHit:S.freeHit,windowOuts:S.windowOuts}));
+}
 function applyOutcome(out){
+  transformOutcome(out);
   var inn=S.inn, bIdx=currentBowlerIdx();
   if(!inn.bowling[bIdx]) inn.bowling[bIdx]={balls:0,runs:0,wkts:0};
   var bowl=inn.bowling[bIdx];
   var batterBefore=strikerRef(), bowlerBefore=bowlerRef();
   var overBefore=Math.floor(inn.balls/6)+"."+(inn.balls%6);
   var symbol, cat;
-  if(out.wide){
+  if(out.noBall){
+    inn.score+=1+out.runs; inn.extras+=1; bowl.runs+=1+out.runs;
+    var batNB=inn.batting[inn.striker]; batNB.b+=1; batNB.r+=out.runs;
+    if(out.runs===4){batNB.f+=1; inn.fours+=1;}
+    if(out.runs>=6){batNB.s+=1; inn.sixes+=1;}
+    if(out.wicket){ inn.wkts+=1; bowl.wkts+=1; batNB.out=out.wicket;
+      if(inn.wkts<maxWkts()){ inn.striker=inn.next; inn.batting[inn.striker].didBat=true; inn.next+=1; } }
+    else if(out.runs%2===1){ var tmpNB=inn.striker; inn.striker=inn.non; inn.non=tmpNB; }
+    symbol="nb"; cat="noball";
+    inn.overBalls.push({symbol:symbol,cls:"wide"});
+  }else if(out.wide){
     inn.score+=1; inn.extras+=1; bowl.runs+=1;
     symbol="wd"; cat="wide";
     inn.overBalls.push({symbol:symbol,cls:"wide"});
@@ -825,16 +1245,18 @@ function applyOutcome(out){
       bat.out=out.wicket;
       symbol="W"; cat=out.wicket;
       inn.overBalls.push({symbol:symbol,cls:"wkt"});
-      if(inn.wkts<5){
-        inn.striker=inn.next; inn.batting[inn.striker].didBat=true; inn.next+=1;
+      if(out.wicket==="window" && inn.team==="you") S.windowOuts+=1;
+      if(inn.wkts<maxWkts()){
+        if(inn.next<=5){ inn.striker=inn.next; inn.batting[inn.striker].didBat=true; inn.next+=1; }
+        else { inn.striker=inn.non; } /* last man standing alone */
       }
     }else{
       inn.score+=out.runs; bat.r+=out.runs; bowl.runs+=out.runs;
       if(out.runs===4){bat.f+=1; inn.fours+=1;}
-      if(out.runs===6){bat.s+=1; inn.sixes+=1;}
+      if(out.runs>=6){bat.s+=1; inn.sixes+=1;}
       symbol=String(out.runs);
       cat = out.runs===0?(out.leave?"leave":"dot"):out.runs===1?"single":out.runs===2?"two":out.runs===4?"four":"six";
-      inn.overBalls.push({symbol:symbol,cls:out.runs===4?"four":out.runs===6?"six":""});
+      inn.overBalls.push({symbol:symbol,cls:out.runs===4?"four":out.runs>=6?"six":""});
       if(out.runs%2===1){ var tmp=inn.striker; inn.striker=inn.non; inn.non=tmp; }
     }
   }
@@ -846,7 +1268,32 @@ function applyOutcome(out){
     batter:batterBefore,bowler:bowlerBefore,over:overBefore,extra:{}});
   if(S.commentary.length>30) S.commentary.pop();
   if(S.buffBalls>0) S.buffBalls-=1;
+  if(S.opponentAggro>0) S.opponentAggro-=1;
   S.slowNext=false;
+  /* crowd meter */
+  var favour = inn.team==="you" ? 1 : -1;
+  if(out.wicket) S.crowd += favour*-11;
+  else if(out.runs>=4) S.crowd += favour*9;
+  else if(out.runs>0) S.crowd += favour*3;
+  else if(!out.wide) S.crowd += favour*-2;
+  S.crowd=Math.max(0,Math.min(100,S.crowd));
+  /* auntie reaction on big moments */
+  if((out.runs>=4||out.wicket) && Math.random()<0.4){
+    S.commentary.splice(1,0,{cat:"auntie",idx:Math.floor(Math.random()*COMM[S.lang].auntie.length),
+      batter:batterBefore,bowler:bowlerBefore,over:overBefore,extra:{}});
+  }
+  /* free hit bookkeeping */
+  var wasFreeHit=S.freeHit;
+  if(out.noBall){ S.freeHit=true; setTimeout(function(){showToast(t("freeHitNext"))},600); }
+  else if(out.wide && wasFreeHit){ S.freeHit=true; }
+  else S.freeHit=false;
+  if(wasFreeHit && !out.noBall){
+    S.commentary.splice(1,0,{cat:"freehit",idx:0,batter:batterBefore,bowler:bowlerBefore,over:overBefore,extra:{}});
+  }
+  /* khalamma review window */
+  S.reviewPending = !!(inn.team==="you" && out.wicket && out.wicket!=="window" &&
+    S.reviewsLeft>0 && !out.noReview && inn.wkts<maxWkts());
+  if(S.reviewPending) showReviewBar(); else $("reviewBar").classList.add("hidden");
   showBanner(out);
   playOutcomeSound(out);
   renderAll();
@@ -861,10 +1308,11 @@ function playOutcomeSound(out){
 }
 function showBanner(out){
   var b=$("banner"), main, sub="";
-  if(out.wicket==="window"){ main=t("banner_window"); sub=playerName({team:S.inn.team,i:S.inn.striker})+" — "+t("banner_wicket"); }
+  if(out.noBall){ main=t("banner_noball"); sub=t("banner_freehit"); }
+  else if(out.wicket==="window"){ main=t("banner_window"); sub=playerName({team:S.inn.team,i:S.inn.striker})+" — "+t("banner_wicket"); }
   else if(out.wicket){ main=t("banner_wicket"); }
   else if(out.wide){ main=t("banner_wide"); }
-  else if(out.runs===6){ main=t("banner_six"); }
+  else if(out.runs>=6){ main=t("banner_six"); if(out.runs===8) sub=bnNum("8!"); }
   else if(out.runs===4){ main=t("banner_four"); }
   else if(out.runs===0){ main=t("banner_dot"); }
   else { main=t("banner_runs",{n:out.runs}); }
@@ -881,7 +1329,7 @@ function showToast(msg){
 
 function inningsOver(){
   var inn=S.inn;
-  if(inn.wkts>=5) return true;
+  if(inn.wkts>=maxWkts()) return true;
   if(inn.balls>=S.overs*6) return true;
   if(S.inningsNo===2 && inn.score>=S.target) return true;
   return false;
@@ -907,7 +1355,7 @@ function afterBall(now){
     return;
   }
   /* over complete? */
-  if(inn.balls>0 && inn.balls%6===0 && !S.outcome.wide && inn.overBalls.length>=6){
+  if(inn.balls>0 && inn.balls%6===0 && !S.outcome.wide && !S.outcome.noBall && inn.overBalls.length>=6){
     var tmp=inn.striker; inn.striker=inn.non; inn.non=tmp;
     inn.overBalls=[];
     addComm("overEnd");
@@ -917,11 +1365,19 @@ function afterBall(now){
     if(oversDone===1 && S.overs>=3 && !S.chaDone[S.inningsNo]){
       S.chaDone[S.inningsNo]=true; S.buffBalls=3;
       addComm("cha"); showToast(commText(S.commentary[0])); SFX.bell();
+    }else if(!S.rainDone && S.overs>=3 && oversDone<S.overs-1 && Math.random()<0.22){
+      S.rainDone=true; S.rainActive=true;
+      var oldOvers=S.overs; S.overs-=1;
+      if(S.inningsNo===2 && S.target){
+        S.target=Math.max(inn.score+2, Math.ceil(S.target*S.overs/oldOvers));
+      }
+      addComm("rain"); showToast(commText(S.commentary[0])); SFX.bell();
     }else if(!S.loadDone && Math.random()<0.35 && oversDone<S.overs){
-      S.loadDone=true; S.slowNext=true; S.flickerUntil=performance.now()+3200;
+      S.loadDone=true; if(upgradeLevel("flood")===0) S.slowNext=true; S.flickerUntil=performance.now()+3200;
       addComm("load"); showToast(commText(S.commentary[0]));
     }
     renderAll();
+    if(oversDone<S.overs && !S.superPlayed){ showSledge(); return; }
   }
   setupNextBall(now+500);
 }
@@ -955,7 +1411,7 @@ function playShot(shot){
     resolveBall(out,now); return;
   }
   var diff=Math.abs(p-0.93);
-  var win = S.buffBalls>0?1.55:1;
+  var win = 1 + (S.buffBalls>0?0.55:0) + (S.crowd>=70?0.3:0) + upgradeLevel("tape")*0.14;
   var quality = diff<=0.05*win?"perfect":diff<=0.11*win?"good":diff<=0.19*win?"ok":"poor";
   /* line vs shot match */
   var line=S.delivery.line;
@@ -965,10 +1421,16 @@ function playShot(shot){
   var ti=tiers.indexOf(quality);
   if(match && ti<3 && Math.random()<0.5) ti+=1;
   if(mismatch && ti>0) ti-=1;
+  var strikerP=squadPlayer(battingOrder()[S.inn.striker]||"you");
+  if(strikerP.form>=65 && ti<3 && Math.random()<0.35) ti+=1;
+  if(strikerP.fatigue>=60 && ti>0 && Math.random()<0.4) ti-=1;
   quality=tiers[ti];
-  resolveBall(battingOutcome(shot,quality),now);
+  var shotOut=battingOutcome(shot,quality);
+  if(S.delivery.noBall) shotOut.noBall=true;
+  resolveBall(shotOut,now);
 }
 function resolveBall(out,now){
+  snapshotBall();
   S.outcome=out;
   S.phase="flight"; S.phaseStart=now;
   S.flightFrom={x:452,y:428};
@@ -985,25 +1447,157 @@ function bowlNow(){
   renderControls();
 }
 
+
+/* ================= review, sledge, super over, mom ================= */
+function showReviewBar(){
+  $("reviewText").textContent=t("reviewTitle",{n:S.reviewsLeft});
+  $("reviewBtn").textContent=t("reviewBtn");
+  $("acceptBtn").textContent=t("acceptBtn");
+  $("reviewBar").classList.remove("hidden");
+}
+function acceptReview(){
+  if(!S.reviewPending) return;
+  S.reviewPending=false;
+  $("reviewBar").classList.add("hidden");
+  S.phaseStart=performance.now()-1100;
+  SFX.click();
+}
+function takeReview(){
+  if(!S.reviewPending || !S.preBall) return;
+  var kind=S.outcome?S.outcome.wicket:null;
+  S.reviewsLeft-=1;
+  S.reviewPending=false;
+  $("reviewBar").classList.add("hidden");
+  var chance=kind==="lbw"?0.55:kind==="caught"?0.4:0.25;
+  audio();
+  if(Math.random()<chance){
+    var snap=S.preBall;
+    S.inn=snap.inn; S.ballLog=snap.ballLog; S.commentary=snap.commentary;
+    S.crowd=Math.min(100,snap.crowd+8); S.buffBalls=snap.buff; S.freeHit=snap.freeHit;
+    S.windowOuts=snap.windowOuts;
+    if(S.inningsNo===1) S.inn1=S.inn; else S.inn2=S.inn;
+    awardSeal("reviewWin");
+    if(SEASON) SEASON.stats.reviews+=1;
+    addComm("reviewWin");
+    showToast(commText(S.commentary[0]));
+    SFX.cheer(false);
+    var dot=R(0); dot.noReview=true; dot.leave=false;
+    S.outcome=dot; S.phase="flight"; S.phaseStart=performance.now();
+    applyOutcome(dot);
+  }else{
+    addComm("reviewLose");
+    showToast(commText(S.commentary[0]));
+    SFX.sad();
+    S.phaseStart=performance.now()-900;
+    renderAll();
+  }
+}
+function showSledge(){
+  S.phase="sledge";
+  $("sledgeTitle").textContent=t("sledgeTitle");
+  $("sledgeText").textContent=t("sledgeText");
+  $("sledgeGrid").innerHTML=["friendly","funny","silent"].map(function(k,i){
+    return '<button class="shot-btn" data-sledge="'+k+'">'+esc(t("sledge_"+k))+
+      "<small>"+esc(t("sledge_"+k+"_sub"))+"</small><kbd>"+bnNum(i+1)+"</kbd></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sledge]"),function(b){
+    b.addEventListener("click",function(){chooseSledge(b.getAttribute("data-sledge"));});
+  });
+  $("sledgeCard").classList.remove("hidden");
+  $("sledgeCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function chooseSledge(kind){
+  if(S.phase!=="sledge") return;
+  audio();
+  $("sledgeCard").classList.add("hidden");
+  var cat;
+  if(kind==="friendly"){ S.crowd=Math.min(100,S.crowd+10); S.buffBalls+=1; S.opponentAggro=0; cat="sledgeFriendly"; SFX.bell(); }
+  else if(kind==="silent"){ S.buffBalls+=2; S.crowd=Math.min(100,S.crowd+3); cat="sledgeSilent"; SFX.click(); }
+  else if(Math.random()<0.55){ S.crowd=Math.min(100,S.crowd+12); S.buffBalls+=2; cat="sledgeFunnyWin"; SFX.cheer(false); }
+  else { S.opponentAggro=6; S.crowd=Math.max(0,S.crowd-5); cat="sledgeFunnyLose"; SFX.appeal(); }
+  addComm(cat);
+  showToast(commText(S.commentary[0]));
+  renderAll();
+  setupNextBall(performance.now()+500);
+}
+function startSuperOver(youInn,aiInn){
+  S.superPlayed=true;
+  S.superMain={youInn:youInn,aiInn:aiInn,inn1:S.inn1,inn2:S.inn2,overs:S.overs};
+  S.overs=1; S.maxWktsOverride=2; S.inningsNo=1; S.target=null;
+  S.reviewsLeft=Math.max(S.reviewsLeft,1); S.freeHit=false; S.rainActive=false;
+  S.inn=newInnings("you"); S.inn1=S.inn; S.inn2=null;
+  $("breakCard").classList.add("hidden");
+  addComm("super");
+  showToast(t("superOverTitle")+" "+commText(S.commentary[0]));
+  var b=$("banner");
+  b.innerHTML=esc(t("superOverTitle"));
+  b.classList.add("show"); S.bannerUntil=performance.now()+2400;
+  S.crowd=Math.min(100,S.crowd+15);
+  SFX.cheer(true); setTimeout(function(){SFX.bell()},400);
+  renderAll();
+  setupNextBall(performance.now()+1100);
+}
+function computeMom(inningsList){
+  var cand={};
+  function get(team,i){
+    var k=team+":"+i;
+    if(!cand[k]) cand[k]={team:team,i:i,r:0,w:0,f:0,s:0,conceded:0};
+    return cand[k];
+  }
+  inningsList.forEach(function(inn){
+    if(!inn) return;
+    var ft=inn.team==="you"?"ai":"you";
+    inn.batting.forEach(function(b,i){ var c=get(inn.team,i); c.r+=b.r; c.f+=b.f; c.s+=b.s; });
+    Object.keys(inn.bowling).forEach(function(k){
+      var c=get(ft,+k); c.w+=inn.bowling[k].wkts; c.conceded+=inn.bowling[k].runs;
+    });
+  });
+  var best=null;
+  Object.keys(cand).forEach(function(k){
+    var c=cand[k];
+    c.impact=c.r+c.f+c.s*2+c.w*18-c.conceded*0.25;
+    if(!best||c.impact>best.impact) best=c;
+  });
+  return best;
+}
+function awardSeal(id){
+  if(SEASON && !SEASON.seals[id]){ SEASON.seals[id]=true; return true; }
+  return false;
+}
+
 /* ================= end ================= */
 function endMatch(){
   S.phase="end"; S.screen="end";
   var youInn = S.inn1.team==="you"?S.inn1:S.inn2;
   var aiInn = S.inn1.team==="ai"?S.inn1:S.inn2;
   var result = youInn.score>aiInn.score?"win":youInn.score<aiInn.score?"lose":"tie";
+  if(result==="tie" && !S.superPlayed){ startSuperOver(youInn,aiInn); return; }
+  if(result==="tie" && S.superPlayed && S.superMain){
+    var youBound=youInn.fours+youInn.sixes+S.superMain.youInn.fours+S.superMain.youInn.sixes;
+    var aiBound=aiInn.fours+aiInn.sixes+S.superMain.aiInn.fours+S.superMain.aiInn.sixes;
+    if(youBound!==aiBound) result=youBound>aiBound?"win":"lose";
+  }
   var marginRuns=Math.abs(youInn.score-aiInn.score);
-  var marginWkts = S.inn2.team==="you" ? 5-S.inn2.wkts : 5-S.inn2.wkts;
+  var marginWkts = maxWkts()-S.inn2.wkts;
   var points=0;
   if(result==="win") points+=50+Math.min(25,marginRuns)+ (S.inn2.team==="you"?marginWkts*4:0);
   if(result==="tie") points+=38;
   if(result==="lose") points+=Math.max(5,30-marginRuns);
   points+=youInn.sixes*3+aiInn.wkts*2;
+  if(S.superPlayed && result==="win") points+=10;
   if(S.difficulty==="hard") points+=8;
   var rank = points>=92?"S":points>=74?"A":points>=52?"B":points>=34?"C":"D";
   if(result==="lose" && (rank==="S"||rank==="A")) rank="B";
+  var momInnings=S.superMain?[S.superMain.inn1,S.superMain.inn2,S.inn1,S.inn2]:[S.inn1,S.inn2];
+  S.mom=computeMom(momInnings);
   S.result={result:result,rank:rank,youInn:youInn,aiInn:aiInn,
     verdictIdx:Math.floor(Math.random()*2),mamaIdx:Math.floor(Math.random()*3),
     reviewIdx:Math.floor(Math.random()*3),fortuneIdx:Math.floor(Math.random()*3)};
+  if(S.mode==="season" && SEASON && !S.seasonRecorded){
+    S.seasonRecorded=true;
+    recordSeasonResult(result,youInn,aiInn);
+  }
+  if(S.matchOvers) S.overs=S.matchOvers;
   $("matchScreen").classList.add("hidden");
   $("endScreen").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1023,6 +1617,12 @@ function endStoryText(){
     if(r.result==="win") base="Para Tigers "+you.score+"/"+you.wkts+" — Pasher Goli United "+ai.score+"/"+ai.wkts+". A victory parade at the lane entrance; biscuits rain from the balconies instead of flowers!";
     else if(r.result==="lose") base="Para Tigers "+you.score+"/"+you.wkts+" — Pasher Goli United "+ai.score+"/"+ai.wkts+". They won today, but at the cha stall, you will tell the story.";
     else base="Both teams finished on "+you.score+"! A tie this rare in goli history — the umpire sat down for cha himself.";
+  }
+  if(S.superMain){
+    var sm=S.superMain;
+    base += S.lang==="bn"
+      ? " মূল ম্যাচ টাই ছিল ("+sm.youInn.score+"–"+sm.aiInn.score+"), সুপার ওভারে "+you.score+"–"+ai.score+"।"
+      : " The main match was tied ("+sm.youInn.score+"–"+sm.aiInn.score+"); the super over finished "+you.score+"–"+ai.score+".";
   }
   return bnNum(base);
 }
@@ -1045,6 +1645,17 @@ function renderEnd(){
   $("reportTitle").textContent=t("reportTitle");
   $("reportBody").innerHTML="<p>"+esc(bnNum(verdict))+"</p><p>"+esc(bnNum(rep.mama[r.mamaIdx]))+"</p><p>"+
     esc(bnNum(rep.review[r.reviewIdx]))+"</p><p>"+esc(bnNum(rep.fortune[r.fortuneIdx]))+"</p><p><b>"+esc(bnNum(rep.share))+"</b></p>";
+  if(S.mom){
+    $("momBox").classList.remove("hidden");
+    $("momBox").innerHTML=t("momTitle",{name:esc(playerName({team:S.mom.team,i:S.mom.i})),
+      team:esc(teamName(S.mom.team)),
+      detail:esc(t("momDetail",{r:S.mom.r,w:S.mom.w}))})+
+      (S.seasonEarning?"<br>"+esc(bnNum(S.seasonEarning)):"");
+  }else $("momBox").classList.add("hidden");
+  var inSeason=(S.mode==="season" && SEASON);
+  $("seasonNextBtn").classList.toggle("hidden",!inSeason);
+  $("againBtn").classList.toggle("hidden",!!inSeason);
+  if(inSeason) $("seasonNextBtn").textContent=SEASON.finished?t("seasonNextFinal"):t("seasonNext");
   $("againBtn").textContent=t("again");
   $("downloadBtn").textContent=t("download");
   $("homeBtn").textContent=t("home");
@@ -1055,7 +1666,10 @@ function downloadScorecard(){
   lines.push(t("dlTitle"));
   lines.push(teamName("you")+" "+t("vsWord")+" "+teamName("ai")+" · "+bnNum(S.overs)+" "+t("oversShort"));
   lines.push(t("dlResult")+": "+t(r.result==="win"?"endWin":r.result==="lose"?"endLose":"endTie")+" · "+t("rankWord")+" "+r.rank);
-  lines.push(endStoryText()); lines.push("");
+  lines.push(endStoryText());
+  if(S.mom) lines.push(t("momTitle",{name:playerName({team:S.mom.team,i:S.mom.i}),team:teamName(S.mom.team),
+    detail:t("momDetail",{r:S.mom.r,w:S.mom.w})}).replace(/<[^>]+>/g,""));
+  lines.push("");
   [S.inn1,S.inn2].forEach(function(inn,ix){
     if(!inn) return;
     lines.push("— "+t("dlInnings")+" "+bnNum(ix+1)+": "+teamName(inn.team)+" "+bnNum(inn.score+"/"+inn.wkts)+" ("+oversText(inn.balls)+" "+t("overWord")+")");
@@ -1096,6 +1710,11 @@ function renderTitle(){
   $("oversLabel").textContent=t("oversLabel");
   $("tossLabel").textContent=t("tossLabel");
   $("startBtn").textContent=t("start");
+  $("seasonBtn").innerHTML=esc(t("seasonStart"))+"<small>"+esc(t("seasonStartSub"))+"</small>";
+  if(SEASON){
+    $("continueBtn").classList.remove("hidden");
+    $("continueBtn").textContent=t("seasonContinue",{stage:stageLabel()});
+  }else $("continueBtn").classList.add("hidden");
   $("how1t").textContent=t("how1t"); $("how1p").textContent=t("how1p");
   $("how2t").textContent=t("how2t"); $("how2p").textContent=t("how2p");
   $("how3t").textContent=t("how3t"); $("how3p").textContent=t("how3p");
@@ -1137,7 +1756,8 @@ function renderScorebug(){
   }else if(inn.balls>0){
     sub+=" · "+t("crr",{x:(inn.score/(inn.balls/6)).toFixed(1)});
   }
-  sub+=" · "+t("wicketsLeft",{n:5-inn.wkts});
+  sub+=" · "+t("wicketsLeft",{n:maxWkts()-inn.wkts});
+  if(S.freeHit) sub+=" · ⚡ "+t("banner_freehit");
   $("sbSub").textContent=sub;
   var st=inn.batting[inn.striker], ns=inn.batting[inn.non];
   var bIdx=currentBowlerIdx(), bw=inn.bowling[bIdx]||{balls:0,runs:0,wkts:0};
@@ -1161,7 +1781,7 @@ function renderComm(){
 function inningsCardHTML(inn,label){
   var ft=inn.team==="you"?"ai":"you";
   var rows=inn.batting.map(function(b,i){
-    var atCrease = S.inn===inn && (i===inn.striker||i===inn.non) && inn.wkts<5;
+    var atCrease = S.inn===inn && (i===inn.striker||i===inn.non) && inn.wkts<maxWkts();
     var how = !b.didBat ? t("didNotBat") : b.out ? outText(b.out,inn) : t("notOut");
     return '<tr class="'+(atCrease?"at-crease":!b.didBat?"did-not":"")+'"><td>'+esc(playerName({team:inn.team,i:i}))+(atCrease&&i===inn.striker?" *":"")+
       '<span class="out-how">'+esc(how)+'</span></td><td><b>'+bnNum(b.r)+"</b></td><td>"+bnNum(b.b)+"</td><td>"+bnNum(b.f)+"</td><td>"+bnNum(b.s)+"</td></tr>";
@@ -1227,7 +1847,15 @@ function renderControls(){
     $("meterSweet").style.left="42%"; $("meterSweet").style.width="16%";
   }
 }
-function renderAll(){ renderScorebug(); renderComm(); renderCard(); renderControls(); }
+function renderCrowd(){
+  var hot=S.crowd>=70;
+  $("crowdWrap").innerHTML="<span>"+esc(t("crowdLabel"))+"</span>"+
+    '<span class="crowd-bar"><i style="width:'+Math.round(S.crowd)+'%"></i></span>'+
+    "<b>"+bnNum(Math.round(S.crowd))+"</b>"+
+    (hot?'<span class="hot">'+esc(t("crowdHot"))+"</span>":S.crowd<32?"<span>"+esc(t("crowdCold"))+"</span>":"")+
+    "<span>🧕 "+esc(t("reviewsLeft",{n:S.reviewsLeft}))+"</span>";
+}
+function renderAll(){ renderScorebug(); renderComm(); renderCard(); renderControls(); renderCrowd(); }
 
 /* ================= canvas scene ================= */
 var cv=$("cv"), ctx=cv.getContext("2d");
@@ -1303,8 +1931,9 @@ function building(side,now){
 function drawScene(now){
   var W=960,H=600;
   /* sky */
+  var skyCols=(S.rival&&S.rival.sky)||["#173a5e","#c95d2c","#f2a541"];
   var sky=ctx.createLinearGradient(0,0,0,360);
-  sky.addColorStop(0,"#173a5e"); sky.addColorStop(0.55,"#c95d2c"); sky.addColorStop(1,"#f2a541");
+  sky.addColorStop(0,skyCols[0]); sky.addColorStop(0.55,skyCols[1]); sky.addColorStop(1,skyCols[2]);
   ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
   /* sun + distant skyline */
   ctx.fillStyle="#ffd98a"; ctx.beginPath(); ctx.arc(480,300,44,0,7); ctx.fill();
@@ -1349,8 +1978,9 @@ function drawScene(now){
   ctx.fillStyle=glow; ctx.fillRect(400,0,560,520);
 
   var battingYou=isPlayerBatting();
-  var batShirt=battingYou?"#0e7a4a":"#b03a2e";
-  var bowlShirt=battingYou?"#b03a2e":"#0e7a4a";
+  var rivalColor=(S.rival&&S.rival.color)||"#b03a2e";
+  var batShirt=battingYou?"#0e7a4a":rivalColor;
+  var bowlShirt=battingYou?rivalColor:"#0e7a4a";
   /* fielders */
   var fieldPos = S.field==="attack" ? [[330,420],[640,415],[415,362],[560,360]]
                : S.field==="defensive" ? [[255,470],[715,465],[330,385],[645,380]]
@@ -1450,6 +2080,15 @@ function drawScene(now){
     ctx.strokeStyle="rgba(90,110,10,.7)"; ctx.lineWidth=1.6;
     ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r*0.72,-0.7,0.9); ctx.stroke();
   }
+  if(S.rainActive){
+    ctx.strokeStyle="rgba(180,220,255,.55)"; ctx.lineWidth=2; ctx.lineCap="round";
+    ctx.beginPath();
+    for(var ri=0;ri<70;ri++){
+      var rx=(ri*137+now*0.55)%1020-30, ry=(ri*89+now*0.9)%640-20;
+      ctx.moveTo(rx,ry); ctx.lineTo(rx-7,ry+22);
+    }
+    ctx.stroke();
+  }
   /* load-shedding darkness */
   if(S.flickerUntil>now && Math.sin(now/47)<=0){
     ctx.fillStyle="rgba(5,8,20,.55)"; ctx.fillRect(0,0,W,H);
@@ -1482,13 +2121,15 @@ function loop(now){
       /* no shot played */
       S.swingAt=-9999;
       var out;
-      if(S.delivery.wide) out={runs:1,wicket:null,wide:true};
+      if(S.delivery.noBall) out={runs:0,wicket:null,wide:false,noBall:true};
+      else if(S.delivery.wide) out={runs:1,wicket:null,wide:true};
       else if(S.delivery.line===0 && Math.random()<0.62) out=W("bowled");
       else { out=R(0); out.leave=true; }
       resolveBall(out,now);
     }
   }else if(S.phase==="bowlAim"){
-    var speed=S.buffBalls>0?0.0009:0.00135;
+    var speed=(S.buffBalls>0||S.crowd>=70)?0.0009:0.00135;
+    speed*=1-0.1*upgradeLevel("flood");
     S.needle=Math.sin(now*speed*2.2);
     $("meterNeedle").style.left=((S.needle+1)/2*100)+"%";
   }else if(S.phase==="bowlRunup" && elapsed>650){
@@ -1497,18 +2138,408 @@ function loop(now){
     var bp2=elapsed/S.delivery.duration;
     $("meterNeedle").style.left=Math.min(100,bp2*100)+"%";
     if(bp2>=1){
+      snapshotBall();
       S.swingAt=now;
       if(!S.outcome.wide && S.outcome.runs>0) SFX.crack();
       S.phase="flight"; S.phaseStart=now;
       applyOutcome(S.outcome);
       renderControls();
     }
-  }else if(S.phase==="flight" && elapsed>1500){
+  }else if(S.phase==="flight" && elapsed>(S.reviewPending?9000:1500)){
+    S.reviewPending=false; $("reviewBar").classList.add("hidden");
     afterBall(now);
   }
   drawScene(now);
 }
 requestAnimationFrame(loop);
+
+
+/* ================= para league season engine ================= */
+function rivalById(id){
+  for(var i=0;i<RIVALS.length;i++) if(RIVALS[i].id===id) return RIVALS[i];
+  return null;
+}
+function displayTeam(id){
+  if(id==="you") return t("youTeam");
+  var r=rivalById(id); return r?L(r.name):id;
+}
+function newSeason(){
+  SQUAD.forEach(function(pl){ pl.form=50+Math.floor(Math.random()*9); pl.fatigue=0; });
+  STAR.form=75; STAR.fatigue=0;
+  var table=[{id:"you",p:0,w:0,l:0,t:0,pts:0,rf:0,ra:0}];
+  RIVALS.forEach(function(r){ table.push({id:r.id,p:0,w:0,l:0,t:0,pts:0,rf:0,ra:0}); });
+  SEASON={round:0,stage:"league",table:table,results:[],respect:0,chaFund:60,
+    upgrades:{tape:0,bat:0,flood:0,cha:0},seals:{},
+    order:SQUAD.map(function(pl){return pl.id}),
+    stats:{runs:0,sixes:0,wkts:0,mom:0,high:0,reviews:0,wins:0},
+    starUnlocked:false,starIn:false,finished:false,finishKind:null,
+    semiOpponent:null,finalOpponent:null,semiPairs:null,championId:null};
+}
+function sortedTable(){
+  return SEASON.table.slice().sort(function(a,b){
+    return b.pts-a.pts || (b.rf-b.ra)-(a.rf-a.ra) || b.rf-a.rf;
+  });
+}
+function tableEntry(id){
+  for(var i=0;i<SEASON.table.length;i++) if(SEASON.table[i].id===id) return SEASON.table[i];
+  return null;
+}
+function stageLabel(){
+  if(!SEASON) return "";
+  if(SEASON.finished) return t("stageDone");
+  if(SEASON.stage==="league") return t("stageLeague",{n:SEASON.round+1});
+  if(SEASON.stage==="semi") return t("stageSemi");
+  return t("stageFinal");
+}
+function currentRival(){
+  if(!SEASON) return null;
+  if(SEASON.stage==="league") return RIVALS[SEASON.round];
+  if(SEASON.stage==="semi") return rivalById(SEASON.semiOpponent);
+  if(SEASON.stage==="final") return rivalById(SEASON.finalOpponent);
+  return null;
+}
+function fixtureOvers(){
+  if(!SEASON) return 3;
+  return SEASON.stage==="final"?5:3;
+}
+function hideAllScreens(){
+  ["titleScreen","matchScreen","endScreen","hubScreen","seasonEndScreen"].forEach(function(id){
+    $(id).classList.add("hidden");
+  });
+}
+function showTitle(){
+  hideAllScreens(); S.screen="title"; S.mode="quick"; S.rival=null; S.houseRule=null;
+  $("titleScreen").classList.remove("hidden");
+  renderTitle();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showHub(){
+  if(!SEASON) newSeason();
+  if(SEASON.finished){ showSeasonEnd(); return; }
+  hideAllScreens(); S.screen="hub";
+  $("hubScreen").classList.remove("hidden");
+  renderSeason();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function tableHTML(){
+  var rows=sortedTable().map(function(e,i){
+    return '<tr class="'+(e.id==="you"?"you-row":"")+(i<4?" qualify":"")+'"><td>'+bnNum(i+1)+". "+esc(displayTeam(e.id))+
+      "</td><td>"+bnNum(e.p)+"</td><td>"+bnNum(e.w)+"</td><td>"+bnNum(e.l)+"</td><td>"+bnNum(e.t)+
+      "</td><td><b>"+bnNum(e.pts)+"</b></td><td>"+bnNum(e.rf-e.ra)+"</td></tr>";
+  }).join("");
+  return "<table><tr><th>"+esc(t("colTeam"))+"</th><th>"+esc(t("colP"))+"</th><th>"+esc(t("colW"))+
+    "</th><th>"+esc(t("colL"))+"</th><th>"+esc(t("colT"))+"</th><th>"+esc(t("colPts"))+
+    "</th><th>"+esc(t("colDiff"))+"</th></tr>"+rows+"</table>";
+}
+function resultsHTML(){
+  if(!SEASON.results.length) return "<li>"+esc(t("noResults"))+"</li>";
+  return SEASON.results.slice(-8).reverse().map(function(r){
+    var label=r.stage==="semi"?t("semiLabel"):r.stage==="final"?t("finalLabel"):t("leagueLabel");
+    var line = r.aScore===r.bScore
+      ? t("tiedLine",{a:r.aScore,b:r.bScore})
+      : t("wonBy",{team:displayTeam(r.aScore>r.bScore?r.a:r.b),a:r.aScore,b:r.bScore});
+    return "<li><b>"+esc(label)+":</b> "+esc(displayTeam(r.a))+" "+bnNum(r.aScore)+"–"+bnNum(r.bScore)+" "+esc(displayTeam(r.b))+"<br>"+esc(line)+"</li>";
+  }).join("");
+}
+function sealsHTML(){
+  return SEALS.map(function(seal){
+    var got=!!SEASON.seals[seal.id];
+    return '<span class="seal '+(got?"got":"")+'">'+(got?"🏅 ":"🔒 ")+esc(bnNum(L(seal.name)))+"</span>";
+  }).join("");
+}
+function renderSeason(){
+  if(!SEASON) return;
+  $("hubKicker").textContent=t("hubKicker");
+  $("hubTitle").textContent=t("hubTitle");
+  $("hubSubtitle").textContent=t("hubSubtitle");
+  var you=tableEntry("you");
+  $("wallet").innerHTML=[
+    [bnNum(SEASON.respect),t("walletRespect")],
+    ["৳"+bnNum(SEASON.chaFund),t("walletCha")],
+    [stageLabel(),t("walletStage")],
+    [bnNum(you.w+"-"+you.l+"-"+you.t),t("walletRecord")]
+  ].map(function(x){return '<div class="stat"><b>'+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>"}).join("");
+  var rival=currentRival();
+  if(rival){
+    $("fixtureBox").innerHTML="<h3>"+esc(t("nextFixture"))+": "+esc(t("vsLine",{you:t("youTeam"),opp:L(rival.name)}))+"</h3>"+
+      "<p>"+esc(t("groundLine",{ground:L(rival.ground),overs:fixtureOvers()}))+"</p>"+
+      "<p>"+esc(L(rival.person))+"</p>"+
+      '<span class="rule">'+esc(t("houseRule",{rule:L(rival.ruleName)}))+"</span>"+
+      "<p>"+esc(L(rival.ruleDesc))+"</p>"+
+      '<h3 style="margin-top:14px;font-size:1rem;color:var(--amber)">'+esc(t("tossInHub"))+"</h3>"+
+      '<div class="seg" style="max-width:440px;margin:0 auto">'+
+      ["bat","bowl"].map(function(x){
+        return '<button data-hub-toss="'+x+'" class="'+(S.toss===x?"active":"")+'">'+esc(t("toss_"+x))+"<small>"+esc(t("toss_"+x+"_sub"))+"</small></button>";
+      }).join("")+"</div>"+
+      '<button class="start-btn" id="playSeasonBtn">'+esc(t("playMatch"))+"</button>";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-hub-toss]"),function(b){
+      b.addEventListener("click",function(){S.toss=b.getAttribute("data-hub-toss"); SFX.click(); renderSeason();});
+    });
+    $("playSeasonBtn").addEventListener("click",startSeasonMatch);
+  }
+  $("tableTitle").textContent=t("tableTitle");
+  $("leagueTable").innerHTML=tableHTML();
+  $("resultsTitle").textContent=t("resultsTitle");
+  $("resultsList").innerHTML=resultsHTML();
+  /* squad */
+  $("squadTitle").textContent=t("squadTitle");
+  $("squadList").innerHTML=SEASON.order.map(function(id,i){
+    var pl=squadPlayer(id);
+    return '<div class="squad-row"><b>'+bnNum(i+1)+'.</b><div class="who">'+esc(L(pl.name))+
+      "<small>"+esc(L(pl.role))+"</small></div>"+
+      '<div class="nums">'+esc(t("batWord"))+" <b>"+bnNum(pl.bat)+"</b> · "+esc(t("bowlWord"))+" <b>"+bnNum(pl.bowl)+"</b><br>"+
+      esc(t("formWord"))+" "+bnNum(Math.round(pl.form))+' <span class="bar" style="display:inline-block;vertical-align:middle"><i style="width:'+Math.round(pl.form)+'%"></i></span><br>'+
+      esc(t("fatigueWord"))+" "+bnNum(Math.round(pl.fatigue))+' <span class="bar fat" style="display:inline-block;vertical-align:middle"><i style="width:'+Math.round(pl.fatigue)+'%"></i></span></div>'+
+      '<button class="mini-btn" data-move="'+i+':-1" '+(i===0?"disabled":"")+' aria-label="Move up">↑</button>'+
+      '<button class="mini-btn" data-move="'+i+':1" '+(i===SEASON.order.length-1?"disabled":"")+' aria-label="Move down">↓</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-move]"),function(b){
+    b.addEventListener("click",function(){
+      var parts=b.getAttribute("data-move").split(":"), i=+parts[0], j=i+(+parts[1]);
+      var tmp=SEASON.order[i]; SEASON.order[i]=SEASON.order[j]; SEASON.order[j]=tmp;
+      SFX.click(); renderSeason();
+    });
+  });
+  if(SEASON.starIn){
+    $("starBox").innerHTML='<p class="card-sub">'+esc(t("starDone"))+"</p>";
+  }else if(SEASON.starUnlocked){
+    $("starBox").innerHTML='<p class="card-sub">'+esc(t("starReady"))+'</p><button class="buy-btn" id="starBtn">'+esc(t("starIn"))+"</button>";
+    $("starBtn").addEventListener("click",function(){
+      SEASON.order[SEASON.order.length-1]="jhoru";
+      SEASON.starIn=true; SFX.cheer(true); renderSeason();
+    });
+  }else{
+    $("starBox").innerHTML='<p class="card-sub">'+esc(t("starLocked"))+"</p>";
+  }
+  /* shop */
+  $("shopTitle").textContent=t("shopTitle");
+  $("shopList").innerHTML=UPGRADES.map(function(u){
+    var lvl=SEASON.upgrades[u.id], maxed=lvl>=3, cost=maxed?0:u.costs[lvl];
+    var pips="●".repeat(lvl)+"○".repeat(3-lvl);
+    return '<div class="shop-row"><div class="who">'+u.icon+" <b>"+esc(L(u.name))+'</b> <span class="pips">'+pips+"</span>"+
+      "<small>"+esc(L(u.desc))+"</small></div>"+
+      '<button class="buy-btn" data-buy="'+u.id+'" '+((maxed||SEASON.chaFund<cost)?"disabled":"")+">"+
+      esc(maxed?t("maxWord"):t("buyWord",{cost:cost}))+"</button></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
+    b.addEventListener("click",function(){buyUpgrade(b.getAttribute("data-buy"));});
+  });
+  $("sealsTitle").textContent=t("sealsTitle");
+  $("sealsList").innerHTML=sealsHTML();
+  $("seasonStatsTitle").textContent=t("seasonStatsTitle");
+  var st=SEASON.stats;
+  $("seasonStats").innerHTML="<table>"+
+    [[t("statRuns"),st.runs],[t("statSixesS"),st.sixes],[t("statWktsS"),st.wkts],
+     [t("statHigh"),st.high],[t("statMom"),st.mom],[t("statReviews"),st.reviews]]
+    .map(function(r){return "<tr><td>"+esc(r[0])+"</td><td><b>"+bnNum(r[1])+"</b></td></tr>"}).join("")+"</table>";
+  $("seasonReportBtn").textContent=t("seasonReport");
+  $("hubHomeBtn").textContent=t("hubHome");
+  $("abandonBtn").textContent=t("abandon");
+}
+function buyUpgrade(id){
+  var u=null;
+  UPGRADES.forEach(function(x){ if(x.id===id) u=x; });
+  if(!u) return;
+  var lvl=SEASON.upgrades[id];
+  if(lvl>=3 || SEASON.chaFund<u.costs[lvl]) return;
+  SEASON.chaFund-=u.costs[lvl];
+  SEASON.upgrades[id]=lvl+1;
+  if(id==="cha"){
+    SEASON.order.forEach(function(pid){
+      var pl=squadPlayer(pid);
+      pl.fatigue=Math.max(0,pl.fatigue-18);
+      pl.form=Math.min(100,pl.form+4);
+    });
+  }
+  audio(); SFX.bell();
+  renderSeason();
+}
+function startSeasonMatch(){
+  var rival=currentRival();
+  if(!rival) return;
+  S.mode="season"; S.rival=rival; S.houseRule=rival.rule;
+  S.overs=fixtureOvers();
+  var diff=rival.strength+(SEASON.stage==="final"?1:0);
+  S.difficulty=diff<=1?"easy":diff===2?"normal":"hard";
+  startMatch();
+}
+function applyResultToTable(aId,bId,aScore,bScore,stage){
+  if(stage==="league"){
+    var a=tableEntry(aId), b=tableEntry(bId);
+    a.p+=1; b.p+=1; a.rf+=aScore; a.ra+=bScore; b.rf+=bScore; b.ra+=aScore;
+    if(aScore>bScore){ a.w+=1; b.l+=1; a.pts+=2; }
+    else if(bScore>aScore){ b.w+=1; a.l+=1; b.pts+=2; }
+    else { a.t+=1; b.t+=1; a.pts+=1; b.pts+=1; }
+  }
+  SEASON.results.push({a:aId,b:bId,aScore:aScore,bScore:bScore,stage:stage});
+}
+function simScore(strength){
+  return Math.round(16+Math.random()*22+strength*3);
+}
+function simMatch(aId,bId,stage){
+  var aS=aId==="you"?2:rivalById(aId).strength;
+  var bS=bId==="you"?2:rivalById(bId).strength;
+  var aScore=simScore(aS), bScore=simScore(bS);
+  if(stage!=="league" && aScore===bScore) aScore+=1;
+  applyResultToTable(aId,bId,aScore,bScore,stage);
+  return aScore>bScore?aId:bId;
+}
+function recordSeasonResult(result,youInn,aiInn){
+  var rival=S.rival;
+  var mainYou=S.superMain?S.superMain.youInn:youInn;
+  var mainAi=S.superMain?S.superMain.aiInn:aiInn;
+  var stage=SEASON.stage;
+  /* table uses main-match scores; a super-over win still counts as a win */
+  var aScore=mainYou.score, bScore=mainAi.score;
+  if(aScore===bScore && result!=="tie"){ if(result==="win") aScore+=1; else bScore+=1; }
+  applyResultToTable("you",rival.id,aScore,bScore,stage);
+  /* stats + seals */
+  var st=SEASON.stats;
+  st.runs+=mainYou.score; st.sixes+=mainYou.sixes; st.wkts+=mainAi.wkts;
+  st.high=Math.max(st.high,mainYou.score);
+  if(result==="win") st.wins+=1;
+  if(S.mom && S.mom.team==="you") st.mom+=1;
+  if(mainYou.sixes>0) awardSeal("firstSix");
+  if(result==="win" && S.inn2 && !S.superMain && S.inn2.team==="you") awardSeal("chaseWin");
+  if(result==="win" && S.superMain && S.superMain.inn2.team==="you") awardSeal("chaseWin");
+  if(mainAi.wkts>=3) awardSeal("threeWkts");
+  if(mainYou.score>=50) awardSeal("fifty");
+  if(S.superPlayed && result==="win") awardSeal("superWin");
+  if(result==="win" && S.windowOuts===0) awardSeal("windowSafe");
+  /* squad form + fatigue */
+  SEASON.order.forEach(function(pid,i){
+    var pl=squadPlayer(pid);
+    var bat=mainYou.batting[i]||{r:0,out:null,didBat:false};
+    var bowl=mainAi.bowling[i]||{wkts:0};
+    var delta=Math.max(-8,Math.min(12,bat.r/3+bowl.wkts*6-((bat.out&&bat.r<5)?4:0)));
+    pl.form=Math.max(5,Math.min(100,pl.form+delta));
+    pl.fatigue=Math.min(100,pl.fatigue+Math.max(3,11-upgradeLevel("cha")*3-(bat.didBat?0:4)));
+  });
+  /* earnings */
+  var respect=result==="win"?20:result==="tie"?10:6;
+  var cha=(result==="win"?60:result==="tie"?35:20)+mainYou.sixes*5+mainAi.wkts*4;
+  if(S.mom && S.mom.team==="you") respect+=10;
+  SEASON.respect+=respect; SEASON.chaFund+=cha;
+  var note="";
+  if(!SEASON.starUnlocked && (st.wins>=2 || SEASON.respect>=60)){
+    SEASON.starUnlocked=true;
+    note=S.lang==="bn"?"⭐ ঝড়ু মামা এসে গেছেন — হাবে তাঁকে দলে নিন!":"⭐ Jhoru Mama has arrived — bring him in from the hub!";
+  }
+  S.seasonEarning=t("seasonEarned",{respect:respect,cha:cha,note:note});
+  /* advance the season */
+  if(stage==="league"){
+    var others=RIVALS.filter(function(r){return r.id!==rival.id}).map(function(r){return r.id});
+    var rot=SEASON.round%others.length;
+    var ring=others.slice(rot).concat(others.slice(0,rot));
+    simMatch(ring[0],ring[1],"league");
+    simMatch(ring[2],ring[3],"league");
+    SEASON.round+=1;
+    if(SEASON.round>=5){
+      var seeds=sortedTable().map(function(e){return e.id});
+      var youSeed=seeds.indexOf("you");
+      if(youSeed<4){
+        SEASON.stage="semi";
+        SEASON.semiPairs=[[seeds[0],seeds[3]],[seeds[1],seeds[2]]];
+        var pair=SEASON.semiPairs[youSeed===0||youSeed===3?0:1];
+        SEASON.semiOpponent=pair[0]==="you"?pair[1]:pair[0];
+      }else{
+        var w1=simMatch(seeds[0],seeds[3],"semi");
+        var w2=simMatch(seeds[1],seeds[2],"semi");
+        SEASON.championId=simMatch(w1,w2,"final");
+        SEASON.finished=true; SEASON.finishKind="league";
+      }
+    }
+  }else if(stage==="semi"){
+    var otherPair=SEASON.semiPairs[0].indexOf("you")>=0?SEASON.semiPairs[1]:SEASON.semiPairs[0];
+    var otherWinner=simMatch(otherPair[0],otherPair[1],"semi");
+    if(result==="win"){
+      SEASON.stage="final";
+      SEASON.finalOpponent=otherWinner;
+    }else{
+      SEASON.championId=simMatch(rival.id,otherWinner,"final");
+      SEASON.finished=true; SEASON.finishKind="semi";
+    }
+  }else if(stage==="final"){
+    SEASON.finished=true;
+    SEASON.finishKind=result==="win"?"champion":"runner";
+    SEASON.championId=result==="win"?"you":rival.id;
+    if(result==="win") awardSeal("trophy");
+  }
+}
+function showSeasonEnd(){
+  hideAllScreens(); S.screen="seasonEnd";
+  $("seasonEndScreen").classList.remove("hidden");
+  renderSeasonEnd();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderSeasonEnd(){
+  if(!SEASON) return;
+  var kind=SEASON.finishKind||"league";
+  var titles={champion:"champTitle",runner:"runnerTitle",semi:"semiOutTitle",league:"leagueOutTitle"};
+  var badges={champion:"champBadge",runner:"runnerBadge",semi:"semiBadge",league:"leagueBadge"};
+  $("seasonEndTitle").textContent=t(titles[kind]);
+  $("seasonEndBadge").textContent=t(badges[kind]);
+  var champ=SEASON.championId?displayTeam(SEASON.championId):"";
+  var story;
+  if(S.lang==="bn"){
+    story=kind==="champion"
+      ? "ট্রফি এখন আপনার গলির টং দোকানে শোভা পাচ্ছে, চায়ের কাপের পাশে। খালাম্মারা বারান্দা থেকে ফুল ছুড়েছেন, রিকশাওয়ালা মামা বিজয় মিছিলে নেতৃত্ব দিয়েছেন। পাশের পাড়াগুলো ইতিমধ্যে পরের সিজনের চ্যালেঞ্জ পাঠিয়েছে।"
+      : "চ্যাম্পিয়ন হলো "+champ+"। তবু এই সিজনের গল্প চায়ের দোকানে বহুদিন চলবে — ছক্কা, জানালা, রিভিউ আর সেই বৃষ্টির ম্যাচ। পরের সিজনে প্রতিশোধ, ক্যাপ্টেন।";
+  }else{
+    story=kind==="champion"
+      ? "The trophy now sits at your lane's tong stall, beside the cha cups. Aunties threw flowers from the balconies, rickshaw mama led the parade, and the rival paras have already sent next season's challenge."
+      : champ+" took the trophy. Still, this season's stories will live at the cha stall for a long time — the sixes, the windows, the reviews, that rain match. Revenge next season, Captain.";
+  }
+  $("seasonEndStory").textContent=bnNum(story);
+  var you=tableEntry("you"), st=SEASON.stats;
+  $("seasonEndStats").innerHTML=[
+    [bnNum(you.w+"-"+you.l+"-"+you.t),t("walletRecord")],
+    [bnNum(SEASON.respect),t("walletRespect")],
+    [bnNum(st.sixes),t("statSixesS")],
+    [bnNum(st.wkts),t("statWktsS")]
+  ].map(function(x){return '<div class="stat"><b>'+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>"}).join("");
+  $("finalTableTitle").textContent=t("tableTitle");
+  $("finalTable").innerHTML=tableHTML();
+  $("finalSealsTitle").textContent=t("sealsTitle");
+  $("finalSeals").innerHTML=sealsHTML();
+  $("finalResultsTitle").textContent=t("resultsTitle");
+  $("finalResults").innerHTML=resultsHTML();
+  $("seasonReportTitle").textContent=t("seasonReportTitle2");
+  var rep=REPORT[S.lang];
+  var verdict=kind==="champion"?rep.verdictWin[0]:rep.verdictLose[0];
+  $("seasonReportBody").innerHTML="<p>"+esc(bnNum(verdict))+"</p><p>"+esc(bnNum(rep.mama[1]))+"</p><p>"+
+    esc(bnNum(rep.review[0]))+"</p><p>"+esc(bnNum(rep.fortune[2]))+"</p><p><b>"+esc(bnNum(rep.share))+"</b></p>";
+  $("newSeasonBtn").textContent=t("newSeason");
+  $("seasonDownloadBtn").textContent=t("seasonReport");
+  $("seasonHomeBtn").textContent=t("home");
+}
+function downloadSeasonReport(){
+  if(!SEASON) return;
+  var lines=[t("dlSeasonTitle"),stageLabel(),""];
+  lines.push(t("tableTitle")+":");
+  sortedTable().forEach(function(e,i){
+    lines.push("  "+bnNum(i+1)+". "+displayTeam(e.id)+" — "+t("colP")+" "+bnNum(e.p)+
+      " "+t("colW")+" "+bnNum(e.w)+" "+t("colL")+" "+bnNum(e.l)+" "+t("colT")+" "+bnNum(e.t)+
+      " "+t("colPts")+" "+bnNum(e.pts)+" ("+bnNum(e.rf-e.ra)+")");
+  });
+  lines.push(""); lines.push(t("resultsTitle")+":");
+  SEASON.results.forEach(function(r){
+    lines.push("  "+displayTeam(r.a)+" "+bnNum(r.aScore)+"–"+bnNum(r.bScore)+" "+displayTeam(r.b));
+  });
+  var st=SEASON.stats;
+  lines.push("");
+  lines.push(t("walletRespect")+": "+bnNum(SEASON.respect)+" · "+t("walletCha")+": ৳"+bnNum(SEASON.chaFund));
+  lines.push(t("statRuns")+": "+bnNum(st.runs)+" · "+t("statSixesS")+": "+bnNum(st.sixes)+
+    " · "+t("statWktsS")+": "+bnNum(st.wkts)+" · "+t("statHigh")+": "+bnNum(st.high));
+  lines.push(t("sealsTitle")+": "+SEALS.filter(function(x){return SEASON.seals[x.id]})
+    .map(function(x){return L(x.name)}).join(", "));
+  lines.push(""); lines.push(t("footer"));
+  var blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="goli-cricket-season-report.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
 
 /* ================= wiring ================= */
 function setLang(lang){
@@ -1528,6 +2559,10 @@ function setLang(lang){
     }
   }
   if(S.screen==="end") renderEnd();
+  if(S.screen==="hub") renderSeason();
+  if(S.screen==="seasonEnd") renderSeasonEnd();
+  if(S.reviewPending) showReviewBar();
+  if(S.phase==="sledge") showSledge();
 }
 $("langBn").addEventListener("click",function(){setLang("bn")});
 $("langEn").addEventListener("click",function(){setLang("en")});
@@ -1536,28 +2571,49 @@ $("muteBtn").addEventListener("click",function(){
   $("muteBtn").textContent=S.muted?"🔇":"🔊";
   if(!S.muted){ audio(); SFX.bell(); }
 });
-$("startBtn").addEventListener("click",startMatch);
+$("startBtn").addEventListener("click",function(){
+  S.mode="quick"; S.rival=null; S.houseRule=null;
+  startMatch();
+});
+$("seasonBtn").addEventListener("click",function(){
+  audio(); SFX.bell();
+  if(!SEASON || SEASON.finished) newSeason();
+  showHub();
+});
+$("continueBtn").addEventListener("click",function(){
+  audio(); SFX.click();
+  if(SEASON && SEASON.finished) showSeasonEnd(); else showHub();
+});
+$("seasonNextBtn").addEventListener("click",function(){
+  audio(); SFX.click();
+  if(SEASON && SEASON.finished) showSeasonEnd(); else showHub();
+});
+$("reviewBtn").addEventListener("click",takeReview);
+$("acceptBtn").addEventListener("click",acceptReview);
+$("seasonReportBtn").addEventListener("click",downloadSeasonReport);
+$("seasonDownloadBtn").addEventListener("click",downloadSeasonReport);
+$("hubHomeBtn").addEventListener("click",showTitle);
+$("seasonHomeBtn").addEventListener("click",showTitle);
+$("abandonBtn").addEventListener("click",function(){ SEASON=null; showTitle(); });
+$("newSeasonBtn").addEventListener("click",function(){ newSeason(); showHub(); });
 $("bowlBtn").addEventListener("click",bowlNow);
 $("pauseBtn").addEventListener("click",function(){
   if(S.screen!=="match") return;
   S.paused=!S.paused; renderControls();
 });
-$("againBtn").addEventListener("click",function(){
-  $("endScreen").classList.add("hidden");
-  $("titleScreen").classList.remove("hidden");
-  S.screen="title"; renderTitle();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
-$("homeBtn").addEventListener("click",function(){
-  $("endScreen").classList.add("hidden");
-  $("titleScreen").classList.remove("hidden");
-  S.screen="title"; renderTitle();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
+$("againBtn").addEventListener("click",showTitle);
+$("homeBtn").addEventListener("click",showTitle);
 $("downloadBtn").addEventListener("click",downloadScorecard);
 document.addEventListener("keydown",function(e){
   if(S.screen!=="match"||S.paused) return;
   var k=e.key;
+  if(S.phase==="sledge"){
+    if(k==="1") chooseSledge("friendly");
+    else if(k==="2") chooseSledge("funny");
+    else if(k==="3") chooseSledge("silent");
+    return;
+  }
+  if(S.reviewPending && (k==="r"||k==="R")){ takeReview(); return; }
   if(isPlayerBatting()){
     if(k==="ArrowLeft"){e.preventDefault();audio();playShot("cut");}
     else if(k==="ArrowDown"){e.preventDefault();audio();playShot("defend");}
