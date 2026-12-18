@@ -129,6 +129,11 @@ h2.endTitle{margin:0;font-size:clamp(28px,7vw,42px);font-weight:900}
 .stat .v{font-size:24px;font-weight:900;color:var(--amber)}
 .stat .k{font-size:11px;letter-spacing:.12em;color:var(--dim)}
 #endStory{color:#cfe0f5;line-height:1.55;font-size:15px}
+#endFunny{margin:12px 0 4px;padding:12px 14px;border:1.5px dashed rgba(255,182,39,.55);border-radius:14px;background:rgba(255,182,39,.07);text-align:left}
+#endFunny .efTitle{font-weight:900;color:var(--amber);margin-bottom:6px}
+#endFunny .efLine{color:#e8f1ff;line-height:1.55;font-size:14.5px;margin:3px 0}
+#endFunny .efShare{color:var(--teal);font-weight:800}
+
 #errBox{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--bottom-pad));z-index:50;display:none;
   background:#3a0d18;border:1px solid var(--pink);color:#ffd7e2;border-radius:10px;padding:10px 14px;font-size:13px}
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:4;
@@ -311,6 +316,7 @@ html[lang="bn"] h1.title{line-height:1.15}
       <h2 class="endTitle" id="endTitle">শিফট শেষ</h2>
       <div><span class="rankBadge" id="rankBadge">র‍্যাংক C</span></div>
       <p id="endStory"></p>
+      <div id="endFunny"></div>
       <div class="statGrid" id="statGrid"></div>
       <div class="chipRow" id="sealRow"></div>
       <div class="chipRow" id="upgradeRow"></div>
@@ -397,6 +403,15 @@ bn:{
  rankTitles:{S:"👑 এক্সপ্রেসওয়ের কিংবদন্তি",A:"🌟 ঢাকার সেরা ড্রাইভার",B:"🚕 জমজমাট রাতের শিফট",C:"🌧️ বর্ষা থেকে বেঁচে ফিরলেন",D:"🛺 রিকশাওয়ালারা সালাম জানিয়েছে"},
  storyHull:"বেচারা হলুদ ট্যাক্সিটা {km} কিমি বর্ষা-যুদ্ধের পর হার মানল — {delivered} জন যাত্রী পৌঁছে, ৳{fare} ভাড়া তুলে। তেজগাঁওয়ের গ্যারেজে শুক্রবারের মধ্যে ঠিক হয়ে যাবে। সম্ভবত। মেকানিক মামা বলেছেন \"হয়ে যাবে, ইনশাআল্লাহ\" — মানে সোমবার।",
  storyDawn:"বৃষ্টি থামল, বুড়িগঙ্গার ওপর আকাশ ফ্যাকাশে, আর আপনি ঢাকার শেষ হলুদ ট্যাক্সি পার্ক করলেন {km} কিমি চালিয়ে — {delivered} জন যাত্রী বাড়ি পৌঁছেছে, ড্যাশবোর্ডে ৳{fare}। ঢাকা ঘুমায়। এবার আপনার চা প্রাপ্য, মামা।",
+ endFunny:{title:"🧾 মামার রিপোর্ট কার্ড (অফিসিয়াল, সিলসহ)",
+  verdictClean:"🪞 আয়না দুটোই বেঁচে আছে! ঢাকায় এটা প্রায় অলৌকিক ঘটনা।",
+  verdictCrash:"🔧 ধাক্কা {n}টা — মেকানিক মামা নতুন খাতা খুলেছেন, আপনার নামে আলাদা পাতা।",
+  verdictNoFare:"🧑 যাত্রী শূন্য! ট্যাক্সি ঘুরল, শহর দেখল, ভাড়া উঠল না — পর্যটক মামা।",
+  verdictRich:"💸 ভাড়া দেখে টংয়ের মামা বললেন, 'আজ চা আমার পক্ষ থেকে!'",
+  mama:["মেকানিক মামা: 'গাড়ি ঠিক হয়ে যাবে। আপনার ড্রাইভিং? ওটা আল্লাহর হাতে।'","মেকানিক মামা: 'হর্নটা ভালো আছে, বাকিটা... থাক, চা খান।'","মেকানিক মামা: 'এই ট্যাক্সি আপনার চেয়ে বেশি বৃষ্টি দেখেছে, তবু হাল ছাড়েনি।'","মেকানিক মামা: 'কাল আবার আসবেন, গাড়ি রেডি থাকবে। ইনশাআল্লাহ মানে সোমবার, মনে আছে তো?'"],
+  review:["⭐⭐⭐⭐⭐ যাত্রীর রিভিউ: 'মামা হর্ন বাজালেন, জ্যাম সরে গেল। জাদু নাকি?'","⭐⭐⭐⭐ যাত্রীর রিভিউ: 'পৌঁছেছি বেঁচে। এক তারা কম, কারণ গান ছিল না।'","⭐⭐⭐⭐⭐ যাত্রীর রিভিউ: 'বৃষ্টিতে ভিজিনি, মন ভিজেছে। আবার উঠব।'","⭐⭐⭐ যাত্রীর রিভিউ: 'গতি ভালো, আমার হার্টবিট আরও ভালো ছিল।'"],
+  fortune:["🔮 পরের শিফটের ভাগ্য: সবুজ বাতি বেশি, জ্যাম কম, চা গরম।","🔮 পরের শিফটের ভাগ্য: একজন VIP উঠবেন, বকশিশে মন ভরবে।","🔮 পরের শিফটের ভাগ্য: বৃষ্টি বাড়বে, কিন্তু হর্ন আপনার পক্ষে।","🔮 পরের শিফটের ভাগ্য: রিকশাওয়ালারা আজও সালাম জানাবে।"],
+  share:"📸 স্ক্রিনশট নিন, বন্ধুকে পাঠান — লিখুন: 'তুই এই র‍্যাংক পারবি?'"},
  stats:["ভাড়া উঠেছে","শেষ স্কোর","দূরত্ব","পৌঁছেছেন","VIP ভাড়া","নিয়ার মিস","সেরা কম্বো","টাকার টোকেন","মিশন শেষ","ড্রিফট পয়েন্ট","ধাক্কা","শেষ এলাকা"],
  newBest:"★ এই সেশনের নতুন সেরা স্কোর! মামা, আপনি তো আগুন!",sessionBest:"সেশনের সেরা: {n}",
  again:"↻  আরেক শিফট চালাই",downloadLog:"⬇  ট্রিপের খাতা নামান",
@@ -497,6 +512,15 @@ en:{
  rankTitles:{S:"👑 Legend of the Expressway",A:"🌟 Dhaka's Finest Driver",B:"🚕 Solid Night Shift",C:"🌧️ Survived the Monsoon",D:"🛺 The Rickshaws Send Regards"},
  storyHull:"The old yellow taxi finally gave up after {km} km of monsoon warfare, delivering {delivered} passengers and earning ৳{fare}. The Tejgaon garage will have her running by Friday. Probably. Mechanic mama said \"inshallah\" — so, Monday.",
  storyDawn:"The rain thins, the sky pales over the Buriganga, and you park the last yellow taxi after {km} km, {delivered} passengers delivered and ৳{fare} in the glovebox. Dhaka sleeps. You earned the cha, mama.",
+ endFunny:{title:"🧾 Mama's Report Card (official, stamped)",
+  verdictClean:"🪞 Both mirrors survived! In Dhaka that is nearly a miracle.",
+  verdictCrash:"🔧 {n} collisions — mechanic mama opened a new ledger, with a page just for you.",
+  verdictNoFare:"🧑 Zero passengers! The taxi toured the city and earned nothing — tourist mama.",
+  verdictRich:"💸 Seeing the fare, the tong mama said: 'Cha is on me today!'",
+  mama:["Mechanic mama: 'The car will be fixed. Your driving? That is in Allah's hands.'","Mechanic mama: 'The horn is fine. The rest... never mind, have some cha.'","Mechanic mama: 'This taxi has seen more rain than you, and it never gave up.'","Mechanic mama: 'Come tomorrow, she will be ready. Inshallah means Monday, remember?'"],
+  review:["⭐⭐⭐⭐⭐ Passenger review: 'Mama honked, the jam moved. Magic?'","⭐⭐⭐⭐ Passenger review: 'Arrived alive. One star off: no music.'","⭐⭐⭐⭐⭐ Passenger review: 'I stayed dry, my heart got wet. Riding again.'","⭐⭐⭐ Passenger review: 'Speed was great. My heartbeat was greater.'"],
+  fortune:["🔮 Next shift fortune: more green beacons, less jam, hot cha.","🔮 Next shift fortune: a VIP will board, tip will fill your heart.","🔮 Next shift fortune: rain will rise, but the horn is on your side.","🔮 Next shift fortune: the rickshaw-pullers will salute again."],
+  share:"📸 Screenshot this, send it to a friend: 'Can you beat this rank?'"},
  stats:["FARE EARNED","FINAL SCORE","DISTANCE","DELIVERED","VIP FARES","NEAR MISSES","BEST COMBO","TAKA TOKENS","QUESTS DONE","DRIFT POINTS","COLLISIONS","FINAL DISTRICT"],
  newBest:"★ New best score this session! Mama, you're on fire!",sessionBest:"Session best: {n}",
  again:"↻  DRIVE ANOTHER SHIFT",downloadLog:"⬇  Download trip log",
@@ -622,15 +646,48 @@ var buildingTexes=[
   buildingTex("#14202e",["#a8e6ff","#ffe9a8","#ffffff"]),
   buildingTex("#2a2130",["#ffd98a","#ffb37a","#d8f3ff"])
 ];
-var signTexts=[["চা ঘর","#2ee6c8"],["হোটেল সালাদিয়া","#ffb627"],["মোবাইল সার্ভিস","#ff4d7d"],
-  ["ঢাকা রেস্তোরাঁ","#7dd0ff"],["ফার্মেসি ২৪ ঘণ্টা","#9dff70"],["বই ঘর","#ffd76a"],
-  ["মিষ্টি মুখ","#ff9de2"],["গ্যারেজ","#ffb627"],["কফি হাউস","#2ee6c8"],["সিনেমা হল","#ff6b6b"]];
+var signTexts=[
+ ["চা ঘর","বাকি বন্ধ, ভালোবাসা চালু","#2ee6c8"],["হোটেল সালাদিয়া","ভাত আছে, টেনশন নাই","#ffb627"],
+ ["মামা, ভাড়া কত?","মিটার নষ্ট, মন ভালো","#ff4d7d"],["জ্যামে বসে জীবন শেষ","তবু চা গরম","#7dd0ff"],
+ ["ভাই, একটু সাইড দেন","হর্নই এখানে ভাষা","#9dff70"],["মোবাইল সার্ভিস","স্ক্রিন ভাঙলে মনও ভাঙে","#ffd76a"],
+ ["ঢাকা রেস্তোরাঁ","বিরিয়ানি খেলে ঘুম ফ্রি","#ff9de2"],["ফার্মেসি ২৪ ঘণ্টা","ঘুমের ওষুধ? চা খান","#ff6b6b"],
+ ["বই ঘর","পরীক্ষা কাল, আজ আড্ডা","#2ee6c8"],["মিষ্টি মুখ","ডায়েট কাল থেকে","#ffb627"],
+ ["গ্যারেজ","হয়ে যাবে, ইনশাআল্লাহ (সোমবার)","#ff4d7d"],["কফি হাউস","কফি ৩৫০, ফেনা ফ্রি","#7dd0ff"],
+ ["সিনেমা হল","টিকিট নাই, পপকর্ন আছে","#9dff70"],["রিকশা স্ট্যান্ড","সালাম মামা, সাইড দিলাম","#ffd76a"],
+ ["বৃষ্টি আসছে","ছাতা ভুলে গেছেন তো?","#ff9de2"],["টং দোকান","ওয়াই-ফাই নাই, চা-ফাই আছে","#ff6b6b"],
+ ["হর্ন বাজান","ঢাকা শুনবে","#2ee6c8"],["সিএনজি স্ট্যান্ড","মিটারে যাব না, মন চাইলে যাব","#ffb627"],
+ ["মায়ের দোয়া হোটেল","খেয়ে যান, দোয়া ফ্রি","#ff4d7d"],["লোডশেডিং","মোমবাতি জ্বালান, গল্প শুরু","#7dd0ff"],
+ ["ক্রিকেট লাইভ","ছক্কা! চা ফ্রি (শর্ত প্রযোজ্য)","#9dff70"],["ঈদ মোবারক","সালামি বাকি আছে","#ffd76a"],
+ ["পরীক্ষার হল","শেষ রাতে সিলেবাস শেষ","#ff9de2"],["ঢাকার শেষ ট্যাক্সি","হলুদ মানেই ভরসা","#ffb627"]];
 var signTexes=signTexts.map(function(s){
-  return canvasTex(256,96,function(g,w,h){
+  return canvasTex(512,192,function(g,w,h){
     g.fillStyle="#071120";g.fillRect(0,0,w,h);
-    g.strokeStyle=s[1];g.lineWidth=5;g.strokeRect(5,5,w-10,h-10);
-    g.fillStyle=s[1];g.font="bold 40px 'Noto Sans Bengali',sans-serif";
-    g.textAlign="center";g.textBaseline="middle";g.fillText(s[0],w/2,h/2+2);
+    g.strokeStyle=s[2];g.lineWidth=7;g.strokeRect(7,7,w-14,h-14);
+    g.fillStyle=s[2];g.textAlign="center";g.textBaseline="middle";
+    g.font="bold 52px 'Hind Siliguri','Noto Sans Bengali',sans-serif";
+    g.fillText(s[0],w/2,h/2-34,w-36);
+    g.fillStyle="rgba(255,255,255,.92)";
+    g.font="bold 36px 'Hind Siliguri','Noto Sans Bengali',sans-serif";
+    g.fillText(s[1],w/2,h/2+36,w-36);
+  });
+});
+/* painted wall slogans on building sides facing the road */
+var wallTexts=[
+ ["জ্যামে আছি,","মন ভালো আছে"],["হর্ন বাজান,","ঢাকা জাগবে"],["মামা, সাইড দেন!",""],
+ ["বৃষ্টি মানেই","চা-এর ডাক"],["ভাড়া নিয়ে","ঝগড়া নয়"],["ঢাকা ঘুমায় না,","শুধু জ্যামে বসে"],
+ ["ছাতা ভুলেছেন?","ট্যাক্সি আছে"],["মিটার নষ্ট,","মন ঠিক আছে"],["বিরিয়ানি খান,","টেনশন ভুলুন"],
+ ["পরীক্ষা কাল,","আজ চা"],["সালাম মামা!",""],["হলুদ ট্যাক্সি,","শহরের ভরসা"],
+ ["লোডশেডিংয়ে","গল্প জমে"],["ক্রিকেট জিতলে","চা ফ্রি"]];
+var wallTexes=wallTexts.map(function(s,i){
+  var cols=["#ffd76a","#2ee6c8","#ff9de2","#7dd0ff","#ffb627"];
+  return canvasTex(512,288,function(g,w,h){
+    g.fillStyle="rgba(10,16,30,.88)";g.fillRect(0,0,w,h);
+    g.strokeStyle=cols[i%cols.length];g.globalAlpha=.75;g.lineWidth=6;
+    g.strokeRect(10,10,w-20,h-20);g.globalAlpha=1;
+    g.fillStyle=cols[i%cols.length];g.textAlign="center";g.textBaseline="middle";
+    g.font="900 74px 'Hind Siliguri','Noto Sans Bengali',sans-serif";
+    if(s[1]){g.fillText(s[0],w/2,h/2-48,w-40);g.fillText(s[1],w/2,h/2+48,w-40);}
+    else g.fillText(s[0],w/2,h/2,w-40);
   });
 });
 var busSideTex=canvasTex(512,128,function(g,w,h){
@@ -768,8 +825,16 @@ for(var bi=0;bi<34;bi++){
   var sideMat=new THREE.MeshStandardMaterial({map:tex,roughness:.85,metalness:.05,
     emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.5});
   var topMat=std(0x101827,.95,0);
-  var b=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),[sideMat,sideMat,topMat,topMat,sideMat,sideMat]);
+  var b=new THREE.Group();
+  var bmesh=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),[sideMat,sideMat,topMat,topMat,sideMat,sideMat]);
+  bmesh.position.y=bh/2-13;b.add(bmesh);
   var bside=bi%2===0?-1:1;
+  if(bi%3!==2){ /* painted funny slogan on the wall facing the road */
+    var wall=new THREE.Mesh(new THREE.PlaneGeometry(bd*.94,Math.min(bh*.36,11)),
+      new THREE.MeshBasicMaterial({map:wallTexes[bi%wallTexes.length]}));
+    wall.position.set(-bside*(bw/2+.07),bh*.55-13,0);
+    wall.rotation.y=-bside*Math.PI/2;b.add(wall);
+  }
   b.userData={dist:bi*19+rand(0,8),side:bside,off:rand(17,34),h:bh};
   scene.add(b);buildings.push(b);
 }
@@ -777,10 +842,10 @@ for(var bi=0;bi<34;bi++){
 var signs=[];
 for(var gi=0;gi<12;gi++){
   var sg=new THREE.Group();
-  var panel=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.4),
+  var panel=new THREE.Mesh(new THREE.PlaneGeometry(8.2,3.05),
     new THREE.MeshBasicMaterial({map:signTexes[gi%signTexes.length]}));
   sg.add(panel);
-  var back=box(6.6,2.6,.18,MAT.dark);back.position.z=-.12;sg.add(back);
+  var back=box(8.4,3.25,.18,MAT.dark);back.position.z=-.12;sg.add(back);
   var post=cyl(.09,.09,7,poleMat,8);post.position.y=-4.4;sg.add(post);
   sg.userData={dist:gi*52+26,side:gi%2===0?-1:1};
   scene.add(sg);signs.push(sg);
@@ -1550,6 +1615,15 @@ function renderEnd(){
   $("statGrid").innerHTML=vals.map(function(v,i){
     return '<div class="stat"><div class="v num">'+v+'</div><div class="k">'+STR[L].stats[i]+'</div></div>';
   }).join("");
+  var ef=STR[L].endFunny,seed=Math.abs(score+G.crashes*7+G.deliveries*13);
+  var verdict=G.deliveries===0?ef.verdictNoFare:(G.crashes===0?ef.verdictClean:
+    (G.fare>=2500?ef.verdictRich:ef.verdictCrash.split("{n}").join(numStr(G.crashes))));
+  $("endFunny").innerHTML='<div class="efTitle">'+ef.title+'</div>'+
+    '<div class="efLine">'+verdict+'</div>'+
+    '<div class="efLine">'+ef.mama[seed%ef.mama.length]+'</div>'+
+    '<div class="efLine">'+ef.review[(seed>>2)%ef.review.length]+'</div>'+
+    '<div class="efLine">'+ef.fortune[(seed>>3)%ef.fortune.length]+'</div>'+
+    '<div class="efLine efShare">'+ef.share+'</div>';
   $("sealRow").innerHTML=sealChipsHTML();
   $("upgradeRow").innerHTML=upgradeChipsHTML();
   $("endBest").textContent=endNewBest?T("newBest"):T("sessionBest",{n:fmtN(sessionBest)});
@@ -2057,8 +2131,7 @@ function placeWorld(dt,t){
     while(b.userData.dist<d-30)b.userData.dist+=34*19;
     while(b.userData.dist>d+34*19)b.userData.dist-=34*19;
     var bd=b.userData.dist;
-    b.position.set(centerAt(bd)+b.userData.side*b.userData.off,
-      b.userData.h/2-13,-(bd-d));
+    b.position.set(centerAt(bd)+b.userData.side*b.userData.off,0,-(bd-d));
     b.rotation.y=b.userData.side>0?-.12:.12;
   });
   signs.forEach(function(sg){
