@@ -1518,6 +1518,11 @@ function startGame(){
   var diff=G.diff;
   clearTraffic();clearPickups();
   G=freshState(diff);G.mode="playing";
+  /* title-screen idle cruise advanced G.dist; rewind the recycled
+     environment pools too, or the road stays parked far ahead */
+  segments.forEach(function(seg,i){seg.userData.dist=i*SEG_LEN;});
+  buildings.forEach(function(b,i){b.userData.dist=i*19+4;});
+  signs.forEach(function(sg,i){sg.userData.dist=i*52+26;});
   placeBeacon(true);placeCha(true);newQuest();
   /* seed some traffic so the road is alive immediately */
   for(var d=55;d<230;d+=rand(26,44))spawnTraffic(d+rand(-6,6));
@@ -2043,12 +2048,14 @@ function placeWorld(dt,t){
   var d=G.dist;
   segments.forEach(function(seg){
     while(seg.userData.dist+SEG_LEN<d-24)seg.userData.dist+=SEG_LEN*SEG_N;
+    while(seg.userData.dist>d+SEG_LEN*SEG_N)seg.userData.dist-=SEG_LEN*SEG_N;
     var sd=seg.userData.dist+SEG_LEN/2;
     seg.position.set(centerAt(sd),0,-(sd-d));
     seg.rotation.y=-Math.atan(slopeAt(sd));
   });
   buildings.forEach(function(b){
     while(b.userData.dist<d-30)b.userData.dist+=34*19;
+    while(b.userData.dist>d+34*19)b.userData.dist-=34*19;
     var bd=b.userData.dist;
     b.position.set(centerAt(bd)+b.userData.side*b.userData.off,
       b.userData.h/2-13,-(bd-d));
@@ -2056,6 +2063,7 @@ function placeWorld(dt,t){
   });
   signs.forEach(function(sg){
     while(sg.userData.dist<d-30)sg.userData.dist+=12*52;
+    while(sg.userData.dist>d+12*52)sg.userData.dist-=12*52;
     var sd2=sg.userData.dist;
     sg.position.set(centerAt(sd2)+sg.userData.side*12.6,4.6,-(sd2-d));
     sg.rotation.y=sg.userData.side>0?-.5:.5;
@@ -2222,5 +2230,6 @@ applyLang("bn");
 requestAnimationFrame(frame);
 })();
 </script>
+<a id="collection-home" href="../" title="সব খেলার পাতায় ফিরুন · Back to all games" aria-label="সব খেলার পাতায় ফিরুন · Back to all games" style="position:fixed;top:calc(118px + env(safe-area-inset-top,0px));left:12px;z-index:95;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(8,12,24,.72);border:1px solid rgba(255,255,255,.28);color:#fff;font:700 13px 'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← সব পাগলামি · All games</a>
 </body>
 </html>
