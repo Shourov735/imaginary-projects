@@ -14,6 +14,7 @@ Each project lives in its own folder and is meant to be opened, played with, and
 - [Play Island Zero](https://shourov735.github.io/imaginary-projects/island-zero/)
 - [Play TONG](https://shourov735.github.io/imaginary-projects/tong/)
 - [Play Goli Cricket (গলি ক্রিকেট)](https://shourov735.github.io/imaginary-projects/goli-cricket/)
+- [Play Bhooter Mess (ভূতের মেস)](https://shourov735.github.io/imaginary-projects/bhooter-mess/)
 
 ## Projects
 
@@ -26,6 +27,8 @@ Each project lives in its own folder and is meant to be opened, played with, and
 | [TONG (টং) — The Last Cha Stall](./tong/) | A two-week, 14-day tea-stall management game, fully playable in English or বাংলা: save your uncle's Dhaka tong from the BeanBros coffee chain, then buy the corner. Morning bazaar haggling, perfect pours, regulars, quests, upgrades, and a different Dhaka every day. | Playable prototype |
 
 | [গলি ক্রিকেট: ছক্কা না জানালা? (Goli Cricket)](./goli-cricket/) | Dhaka para cricket league: five rival paras with house rules, league table, semi-final and final, squad, super over, Khalamma Review, cha-fund upgrades — tape-tennis ball, brick stumps, and a window means out. Bangla by default, funny in both languages. | Playable prototype |
+
+| [ভূতের মেস (Bhooter Mess)](./bhooter-mess/) | Funny horror: night guard Rafiq survives seven nights in a haunted Mirpur mess, delivering cha, ilish and candles to nine ghostly residents — including a bhoot terrified of load-shedding. Bangla by default, funny in both languages. | Playable prototype |
 
 ## Adding a new imaginary project
 
