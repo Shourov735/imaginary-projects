@@ -34,7 +34,6 @@ body{
 button{font-family:inherit;cursor:pointer;min-height:2.25rem}
 button:focus-visible,a:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:64px 14px 40px}
-/* fixed chrome */
 .pill{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));z-index:60;
   display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
   background:#12163acc;border:1px solid var(--line);color:var(--ink);text-decoration:none;
@@ -44,7 +43,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--moon);outline-offse
 .chipBtn{border:1px solid var(--line);background:#12163acc;color:var(--ink);border-radius:999px;
   padding:8px 14px;font-weight:700;font-size:.92rem;backdrop-filter:blur(6px);min-height:40px;min-width:44px}
 .chipBtn:hover{border-color:var(--moon)}
-/* menu */
 .hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);
   box-shadow:0 24px 60px #000a}
 .hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -60,47 +58,52 @@ h1 .glow{color:var(--moon)}
 .panel{background:linear-gradient(180deg,var(--panel),#1a1f47);border:1px solid var(--line);
   border-radius:var(--radius);padding:16px;margin-top:16px}
 .panel h2{margin:0 0 10px;font-size:1.25rem;color:var(--moon)}
+.panel img.weekArt{width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:12px}
 .howGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .how{background:#141941;border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.6}
 .how b{color:var(--teal)}
-.diffRow{display:flex;gap:10px;flex-wrap:wrap}
+.diffRow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .diffBtn{flex:1 1 150px;text-align:left;background:#141941;color:var(--ink);
   border:2px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.45}
 .diffBtn b{font-size:1.1rem;display:block}
 .diffBtn small{color:var(--muted)}
 .diffBtn[aria-pressed="true"]{border-color:var(--moon);background:#2a2a55;box-shadow:0 0 0 2px #ffd97a55}
+.pickLabel{font-weight:700;color:var(--teal);margin:4px 0 8px}
 .bigBtn{display:block;width:100%;margin-top:16px;padding:16px;border:none;border-radius:16px;
   background:linear-gradient(180deg,#ffd97a,#f5b942);color:#3a2703;font-size:1.3rem;font-weight:800;
   box-shadow:0 6px 0 #a97c14}
 .bigBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #a97c14}
 .ghostBtn{background:#141941;color:var(--ink);border:1px solid var(--line);border-radius:12px;
   padding:12px 16px;font-weight:700;font-size:1rem}
-.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
 .rosterCard{background:#141941;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .rosterCard svg{width:56px;height:64px}
 .rosterCard b{display:block;margin-top:2px}
 .rosterCard small{color:var(--muted);line-height:1.4;display:block}
+.rosterCard .fav{color:var(--teal);font-weight:700}
+.rosterCard .heartsRow{color:var(--pink);letter-spacing:1px;font-size:.95rem;min-height:1.2em}
+.rosterCard .unlockTag{display:inline-block;background:#2a2a55;border:1px solid var(--line);
+  color:var(--moon);border-radius:999px;padding:1px 9px;font-size:.76rem;font-weight:700;margin-top:4px}
 .keys{color:var(--muted);font-size:.92rem;line-height:1.7}
 kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;
   padding:1px 7px;font-family:inherit;font-weight:700;color:var(--moon)}
-/* HUD */
 #game{display:none}
 .hud{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:10px}
 .hudBox{background:#141941cc;border:1px solid var(--line);border-radius:12px;padding:6px 12px;
-  min-width:86px;text-align:center}
+  min-width:82px;text-align:center}
 .hudBox small{display:block;color:var(--muted);font-size:.78rem;font-weight:600}
 .hudBox b{font-size:1.18rem}
 #hearts{letter-spacing:2px;font-size:1.05rem}
-.progressWrap{flex:1 1 170px;background:#141941cc;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.progressWrap{flex:1 1 140px;background:#141941cc;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
 .progressWrap small{color:var(--muted);font-size:.78rem;font-weight:600;display:flex;justify-content:space-between}
 .bar{height:12px;background:#0d1130;border-radius:999px;overflow:hidden;margin-top:4px;border:1px solid var(--line)}
 .bar>i{display:block;height:100%;width:0%;border-radius:999px;
   background:linear-gradient(90deg,#5eead4,#ffd97a);transition:width .4s}
+.bar.trust>i{background:linear-gradient(90deg,#f9a8d4,#ffd97a)}
 #dialog{min-height:52px;background:#fff8e6;color:#33270a;border-radius:14px;padding:9px 14px;
   font-size:1.02rem;line-height:1.5;margin-bottom:10px;position:relative;font-weight:600}
 #dialog b{color:#8a5a00}
 #dialog:empty::after{content:"…";color:#b39b5e}
-/* stage */
 #stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);
   background:linear-gradient(180deg,#232a63,#1a2050 55%,#141941);box-shadow:0 18px 44px #0009}
 #stageSign{position:absolute;top:8px;left:50%;transform:translateX(-50%) rotate(-1deg);z-index:5;
@@ -109,7 +112,7 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 .moon{position:absolute;top:34px;right:16px;width:44px;height:44px;border-radius:50%;z-index:1;
   background:radial-gradient(circle at 38% 36%,#fff6d8,#ffd97a 70%);box-shadow:0 0 34px #ffd97a99}
 #rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:68px 12px 12px;position:relative;z-index:2}
-.room{position:relative;border:2px solid #454e96;border-radius:14px;min-height:132px;padding:6px;
+.room{position:relative;border:2px solid #454e96;border-radius:14px;min-height:136px;padding:6px;
   background:linear-gradient(180deg,#2b326e,#20265a);color:var(--ink);text-align:center;overflow:hidden}
 .room::before{content:"";position:absolute;inset:0;
   background:radial-gradient(120px 70px at 50% 0%,#ffd97a26,transparent 70%)}
@@ -118,16 +121,19 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 .room.occupied{border-color:var(--pink);background:linear-gradient(180deg,#3a2f6e,#26205c)}
 .room.urgent{border-color:var(--red);animation:urgentPulse .55s infinite alternate}
 @keyframes urgentPulse{from{box-shadow:0 0 0 0 #fb718500}to{box-shadow:0 0 18px 3px #fb718588}}
-.room .emptyTxt{position:relative;z-index:2;color:#7d83b8;font-size:.85rem;margin-top:44px;display:block}
-.ghostWrap{position:relative;z-index:2;animation:bob 2.2s ease-in-out infinite}
+.room .emptyTxt{position:relative;z-index:2;color:#7d83b8;font-size:.85rem;margin-top:46px;display:block}
+.ghostWrap{position:relative;z-index:2;animation:bob 2.2s ease-in-out infinite;display:block}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.ghostWrap svg{width:58px;height:66px;filter:drop-shadow(0 6px 10px #0008)}
+.ghostWrap svg{width:56px;height:64px;filter:drop-shadow(0 6px 10px #0008)}
 .ghostWrap.small svg{width:42px;height:48px}
 .ghostName{font-size:.86rem;font-weight:700;line-height:1.25}
-.demand{display:inline-flex;align-items:center;gap:5px;background:#fff8e6;color:#33270a;
+.friendHearts{color:var(--pink);font-size:.72rem;letter-spacing:1px;line-height:1}
+.demand{display:inline-flex;align-items:center;gap:4px;background:#fff8e6;color:#33270a;
   border-radius:999px;padding:2px 10px 2px 6px;font-weight:800;font-size:.88rem;margin-top:3px;
-  box-shadow:0 3px 8px #0006}
+  box-shadow:0 3px 8px #0006;flex-wrap:wrap;justify-content:center}
 .demand svg{width:20px;height:20px}
+.demand .chainNext{opacity:.45;display:inline-flex;align-items:center;gap:2px}
+.demand .chainTag{background:#8a5a00;color:#fff8e6;border-radius:999px;padding:0 7px;font-size:.72rem}
 .patience{height:8px;background:#0d1130;border-radius:999px;margin:6px 8px 2px;overflow:hidden}
 .patience>i{display:block;height:100%;background:var(--green);border-radius:999px}
 .patience.low>i{background:var(--red)}
@@ -138,8 +144,7 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 .floatPts{position:absolute;z-index:8;font-weight:800;color:var(--moon);font-size:1.15rem;
   text-shadow:0 2px 6px #000;pointer-events:none;animation:floatUp 1.15s ease-out forwards}
 @keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
-/* stations */
-#stations{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:4px 12px 14px;position:relative;z-index:2}
+#stations{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 12px 14px;position:relative;z-index:2}
 .station{background:linear-gradient(180deg,#313a7d,#232a63);border:2px solid #454e96;color:var(--ink);
   border-radius:14px;padding:8px 4px 7px;text-align:center;line-height:1.3}
 .station svg{width:34px;height:34px;display:block;margin:0 auto 2px}
@@ -147,7 +152,6 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 .station small{color:var(--muted);font-size:.74rem}
 .station.wanted{border-color:var(--moon);box-shadow:0 0 14px #ffd97a66}
 .station:active{transform:scale(.96)}
-/* guard + darkness */
 #guard{position:absolute;z-index:6;width:54px;height:72px;margin:-62px 0 0 -27px;pointer-events:none;
   filter:drop-shadow(0 8px 8px #000a);transition:none}
 #guard svg{width:100%;height:100%}
@@ -158,29 +162,32 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 #dark.on{opacity:1}
 #stage.flicker{animation:flick .12s 6}
 @keyframes flick{0%,100%{filter:brightness(1)}50%{filter:brightness(.35)}}
+#stage.frozen{box-shadow:0 0 0 3px #5eead488,0 18px 44px #0009}
 #carryBar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .carrySlot{display:inline-flex;align-items:center;gap:6px;background:#141941;border:1px dashed var(--line);
   border-radius:999px;padding:5px 12px;font-weight:700;min-height:38px}
 .carrySlot svg{width:20px;height:20px}
 .carrySlot.filled{border-style:solid;border-color:var(--moon)}
 #hintLine{color:var(--muted);font-size:.92rem}
-/* toast */
+#whistleBtn{background:linear-gradient(180deg,#5eead4,#2dd4bf);color:#06302a;border:none;
+  border-radius:999px;padding:9px 16px;font-weight:800;font-size:.98rem;box-shadow:0 4px 0 #0f766e}
+#whistleBtn:disabled{opacity:.45;box-shadow:none;cursor:default}
 #toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,20px);z-index:70;background:#fff8e6;color:#33270a;font-weight:700;
   padding:11px 18px;border-radius:14px;box-shadow:0 12px 30px #000a;opacity:0;pointer-events:none;
   transition:.3s;max-width:min(92vw,560px);text-align:center;line-height:1.5}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-/* overlays */
 .overlay{position:fixed;inset:0;z-index:80;background:#070a22d9;display:none;
   align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .overlay.open{display:flex}
 .card{background:linear-gradient(180deg,#232a63,#171c47);border:1px solid var(--line);
-  border-radius:20px;max-width:640px;width:100%;padding:22px;box-shadow:0 30px 70px #000c;
+  border-radius:20px;max-width:680px;width:100%;padding:22px;box-shadow:0 30px 70px #000c;
   max-height:calc(100dvh - 32px);overflow-y:auto}
 .card h2{margin:0 0 8px;font-size:1.7rem;color:var(--moon);line-height:1.3}
+.card h3{margin:16px 0 6px;color:var(--teal);font-size:1.1rem}
 .card p{line-height:1.7;margin:8px 0}
 .card img.endArt{width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
-.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
 .statGrid div{background:#12163a;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .statGrid small{display:block;color:var(--muted);font-weight:600}
 .statGrid b{font-size:1.3rem}
@@ -191,12 +198,24 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 .upgrade .ico{font-size:1.7rem;display:block}
 .upgrade b{font-size:1.05rem}
 .upgrade small{color:var(--muted);display:block}
+.eventBox{background:#2a2a55;border:1px solid var(--moon);border-radius:14px;padding:14px;margin:14px 0}
+.eventBox h3{margin-top:0;color:var(--moon)}
+.choiceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.choice{background:#141941;border:2px solid var(--line);color:var(--ink);border-radius:14px;
+  padding:13px;text-align:left;line-height:1.55}
+.choice:hover{border-color:var(--teal)}
+.choice b{display:block;font-size:1.02rem;color:var(--teal)}
+.choice small{color:var(--muted)}
 .btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btnRow .bigBtn{flex:1 1 200px;margin-top:0}
 .btnRow .ghostBtn{flex:1 1 140px}
 .seals{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .seal{background:#2a2a55;border:1px solid var(--moon);color:var(--moon);border-radius:999px;
   padding:5px 13px;font-weight:700;font-size:.9rem}
+.report{width:100%;border-collapse:collapse;margin:10px 0}
+.report td{padding:8px 10px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top}
+.report td.grade{font-weight:800;color:var(--moon);font-size:1.15rem;text-align:center;width:56px}
+.report td small{color:var(--muted);display:block}
 #jumpscare{position:fixed;inset:0;z-index:90;background:#05071add;display:none;
   align-items:center;justify-content:center;flex-direction:column;gap:6px;text-align:center;padding:20px}
 #jumpscare.open{display:flex}
@@ -208,19 +227,25 @@ kbd{background:#0d1130;border:1px solid var(--line);border-bottom-width:3px;bord
 footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;line-height:1.7}
 @media (max-width:640px){
   .wrap{padding:60px 10px 32px}
+  #backPill{font-size:.74rem;padding:6px 9px;min-height:36px;left:8px}
+  #chrome{right:8px;gap:5px}
+  .chipBtn{padding:6px 8px;font-size:.8rem;min-width:36px;min-height:36px}
+  .room .keyHint{display:none}
+  .room .roomNo{font-size:.72rem;white-space:nowrap}
   #rooms{gap:7px;padding:66px 8px 8px}
-  .room{min-height:118px;padding:4px 2px}
-  .ghostWrap svg{width:46px;height:53px}
+  .room{min-height:110px;padding:4px 2px}
+  .ghostWrap svg{width:40px;height:46px}
   .ghostName{font-size:.78rem}
-  .demand{font-size:.78rem;padding:2px 8px 2px 4px}
-  #stations{grid-template-columns:repeat(3,1fr);padding:2px 8px 12px}
-  .station b{font-size:.8rem}
+  .demand{font-size:.76rem;padding:2px 8px 2px 4px}
+  .demand svg{width:17px;height:17px}
+  #stations{padding:2px 8px 12px;gap:6px}
+  .station b{font-size:.76rem}
+  .station small{font-size:.68rem}
+  .station svg{width:28px;height:28px}
   #guard{width:44px;height:59px;margin:-50px 0 0 -22px}
-  .hudBox{min-width:70px;padding:5px 8px}
+  .hudBox{min-width:66px;padding:5px 8px}
   .hero img{aspect-ratio:auto;height:430px}
   .heroCap{padding:90px 14px 14px}
-  #backPill{font-size:.82rem;padding:7px 10px}
-  .chipBtn{padding:7px 10px;font-size:.85rem}
 }
 @media (prefers-reduced-motion:reduce){
   .ghostWrap,.catMark{animation:none}
@@ -232,12 +257,12 @@ footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;lin
 <a class="pill" id="backPill" href="../">← সব পাগলামি · All games</a>
 <div id="chrome">
   <button class="chipBtn" id="langBtn" type="button">English</button>
+  <button class="chipBtn" id="codexBtn" type="button" style="display:none" aria-label="codex">📖</button>
   <button class="chipBtn" id="muteBtn" type="button" aria-label="sound">🔊</button>
   <button class="chipBtn" id="pauseBtn" type="button" style="display:none">⏸</button>
 </div>
 
 <main class="wrap">
-  <!-- MENU -->
   <section id="menu">
     <div class="hero">
       <img src="assets/key-art.webp" alt="" id="heroImg">
@@ -256,7 +281,16 @@ footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;lin
     </div>
 
     <div class="panel">
+      <h2 id="week2Title"></h2>
+      <img class="weekArt" src="assets/week-2-election.webp" alt="" id="week2Img">
+      <p id="week2Txt" style="line-height:1.75;margin:0"></p>
+    </div>
+
+    <div class="panel">
       <h2 id="diffTitle"></h2>
+      <p class="pickLabel" id="modeLabel"></p>
+      <div class="diffRow" id="modeRow"></div>
+      <p class="pickLabel" id="diffLabel"></p>
       <div class="diffRow" id="diffRow"></div>
       <button class="bigBtn" id="startBtn" type="button"></button>
     </div>
@@ -268,7 +302,6 @@ footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;lin
     <footer id="menuFooter"></footer>
   </section>
 
-  <!-- GAME -->
   <section id="game">
     <div class="hud">
       <div class="hudBox"><small id="hudNightL"></small><b id="hudNight"></b></div>
@@ -279,6 +312,10 @@ footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;lin
       <div class="progressWrap">
         <small><span id="hudQuotaL"></span><span id="hudQuota"></span></small>
         <div class="bar"><i id="quotaBar"></i></div>
+      </div>
+      <div class="progressWrap">
+        <small><span id="hudTrustL"></span><span id="hudTrust"></span></small>
+        <div class="bar trust"><i id="trustBar"></i></div>
       </div>
     </div>
     <div id="dialog" aria-live="polite"></div>
@@ -292,15 +329,14 @@ footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;lin
     </div>
     <div id="carryBar">
       <span id="carrySlots"></span>
+      <button id="whistleBtn" type="button"></button>
       <span id="hintLine"></span>
     </div>
   </section>
 </main>
 
 <div id="toast" role="status"></div>
-
 <div class="overlay" id="overlay"><div class="card" id="overlayCard"></div></div>
-
 <div id="jumpscare">
   <span id="scareSvg"></span>
   <div class="boo" id="scareBoo"></div>
@@ -309,262 +345,472 @@ footer{color:var(--muted);text-align:center;margin-top:26px;font-size:.92rem;lin
 
 <script>
 "use strict";
-/* ============ data ============ */
-var ITEMS = {
-  cha:     {icon:"cha"},
-  ilish:   {icon:"ilish"},
-  mirror:  {icon:"mirror"},
-  candle:  {icon:"candle"},
-  pillow:  {icon:"pillow"},
-  charger: {icon:"charger"}
+/* ================= data ================= */
+var ITEM_ORDER=["cha","ilish","mirror","candle","pillow","charger","biryani","umbrella"];
+var GHOSTS={
+  petni:      {items:["mirror","cha","mirror"],   patience:1.0,  pts:100, tint:"#ffe3f1", acc:"bun",     unlock:1, fav:"mirror"},
+  mama:       {items:["cha","cha","biryani"],     patience:1.35, pts:100, tint:"#e6f7ff", acc:"gamcha",  unlock:1, fav:"cha"},
+  shakchunni: {items:["ilish","ilish","cha"],     patience:0.8,  pts:150, tint:"#d9fff4", acc:"longhair",unlock:2, fav:"ilish"},
+  professor:  {items:["charger","cha","charger"], patience:1.1,  pts:130, tint:"#fff3d6", acc:"glasses", unlock:3, fav:"charger"},
+  rickshaw:   {items:["cha","charger","biryani"], patience:0.95, pts:140, tint:"#ffe9d6", acc:"cap",     unlock:3, fav:"cha", mover:true},
+  baby:       {items:["pillow","cha","pillow"],   patience:0.65, pts:160, tint:"#f3e8ff", acc:"curl",    unlock:4, fav:"pillow", small:true},
+  bride:      {items:["mirror","mirror","umbrella"],patience:0.9,pts:170, tint:"#ffffff", acc:"veil",    unlock:5, fav:"mirror", picky:true},
+  roommate:   {items:["pillow","cha","pillow"],   patience:1.2,  pts:90,  tint:"#ffd9b3", acc:"sleepy",  unlock:6, fav:"pillow", human:true},
+  lift:       {items:["charger","candle","cha"],  patience:0.9,  pts:150, tint:"#d6f5e3", acc:"lift",    unlock:8, fav:"charger", mover:true},
+  poet:       {items:["cha","mirror","cha"],      patience:1.15, pts:140, tint:"#e8e0ff", acc:"scarf",   unlock:9, fav:"cha"},
+  cricketer:  {items:["biryani","cha","biryani"], patience:0.85, pts:160, tint:"#dcfce7", acc:"helmet",  unlock:10,fav:"biryani"},
+  khala:      {items:["ilish","biryani","umbrella"],patience:1.05,pts:150, tint:"#f2c29b", acc:"khala",   unlock:11,fav:"ilish", human:true},
+  surveyor:   {items:["umbrella","cha","charger"],patience:0.95, pts:180, tint:"#fde68a", acc:"survey",  unlock:12,fav:"umbrella", human:true, picky:true},
+  bhitu:      {items:["candle"],                  patience:1.0,  pts:200, tint:"#e0e7ff", acc:"shiver",  unlock:99,fav:"candle"}
 };
-var ITEM_ORDER = ["cha","ilish","mirror","candle","pillow","charger"];
-var GHOSTS = {
-  petni:      {items:["mirror","cha","mirror"], patience:1.0,  pts:100, tint:"#ffe3f1", acc:"bun",    unlock:1},
-  mama:       {items:["cha","cha","pillow"],    patience:1.35, pts:100, tint:"#e6f7ff", acc:"gamcha", unlock:1},
-  shakchunni: {items:["ilish","ilish","cha"],    patience:0.8,  pts:150, tint:"#d9fff4", acc:"longhair",unlock:2},
-  professor:  {items:["charger","cha","charger"],patience:1.1,  pts:130, tint:"#fff3d6", acc:"glasses",unlock:3},
-  rickshaw:   {items:["cha","charger","cha"],    patience:0.95, pts:140, tint:"#ffe9d6", acc:"cap",    unlock:3, mover:true},
-  baby:       {items:["pillow","cha","pillow"],  patience:0.65, pts:160, tint:"#f3e8ff", acc:"curl",   unlock:4, small:true},
-  bride:      {items:["mirror","mirror","cha"],  patience:0.9,  pts:170, tint:"#ffffff", acc:"veil",   unlock:5, picky:true},
-  roommate:   {items:["pillow","cha","pillow"],  patience:1.2,  pts:90,  tint:"#ffd9b3", acc:"sleepy", unlock:6, human:true},
-  bhitu:      {items:["candle"],                 patience:1.0,  pts:200, tint:"#e0e7ff", acc:"shiver", unlock:99}
-};
-var NIGHTS = [
-  null,
-  {quota:6,  max:2, patience:27, spawn:4.6},
-  {quota:8,  max:2, patience:26, spawn:4.2},
-  {quota:10, max:3, patience:24, spawn:3.9},
-  {quota:12, max:3, patience:23, spawn:3.6},
-  {quota:14, max:4, patience:21, spawn:3.3},
-  {quota:16, max:4, patience:20, spawn:3.0},
-  {quota:18, max:5, patience:19, spawn:2.7}
+var NIGHTS=[null,
+  {quota:6, max:2,patience:27,  spawn:4.6},
+  {quota:8, max:2,patience:26,  spawn:4.2},
+  {quota:10,max:3,patience:24,  spawn:3.9},
+  {quota:12,max:3,patience:23,  spawn:3.6},
+  {quota:14,max:4,patience:21,  spawn:3.3},
+  {quota:16,max:4,patience:20,  spawn:3.0},
+  {quota:18,max:5,patience:19,  spawn:2.7},
+  {quota:16,max:4,patience:20,  spawn:2.9},
+  {quota:17,max:4,patience:19.5,spawn:2.8},
+  {quota:18,max:5,patience:19,  spawn:2.65},
+  {quota:19,max:5,patience:18.5,spawn:2.55},
+  {quota:20,max:5,patience:18,  spawn:2.45},
+  {quota:21,max:5,patience:17.5,spawn:2.35},
+  {quota:24,max:6,patience:17,  spawn:2.15}
 ];
-var DIFFS = {
-  easy:   {patience:1.45, sahosh:5, spawn:1.3,  score:1},
-  normal: {patience:1.0,  sahosh:4, spawn:1.0,  score:1.5},
-  hard:   {patience:0.75, sahosh:3, spawn:0.8,  score:2}
+var DIFFS={
+  easy:  {patience:1.45,sahosh:5,spawn:1.3, score:1},
+  normal:{patience:1.0, sahosh:4,spawn:1.0, score:1.5},
+  hard:  {patience:0.75,sahosh:3,spawn:0.8, score:2}
 };
-var UPGRADES = ["heal","shoes","bag","ips","flask","tabij"];
-
-/* ============ i18n ============ */
-var STR = {
+var UPGRADES=["heal","shoes","bag","ips","flask","tabij","torch","whistle","charm"];
+/* nightly event per night (index = night); fx multipliers applied by choice */
+var NIGHT_EVENTS={2:"lift",3:"rain",4:"exam",5:"wedding",6:"pump",7:"catchaos",
+  8:"committee",9:"rain",10:"wedding",11:"pump",12:"election",13:"adda",14:"developer"};
+var EVENT_FX={
+  lift:      [{speed:0.8,score:1.25,trust:4},{speed:1.1,score:0.9,trust:2}],
+  rain:      [{patience:1.15,umbrella:2},{score:1.3,patience:0.9,trust:3}],
+  exam:      [{patience:1.2,score:0.95},{score:1.35,patience:0.88}],
+  wedding:   [{patience:0.88,score:1.4},{patience:1.12,trust:5}],
+  pump:      [{speed:0.85,trust:7},{score:1.2,speed:1.0}],
+  catchaos:  [{cat:0.4,trust:3},{cat:2.2,score:1.15}],
+  committee: [{trust:8,patience:0.95},{score:1.3,trust:-4}],
+  election:  [{trust:6,chain:0.15},{score:1.35,trust:-3}],
+  adda:      [{chain:0.3,score:1.25,patience:0.95},{patience:1.2,trust:6}],
+  developer: [{trust:8,patience:0.92},{score:1.4,patience:0.9}]
+};
+/* ================= i18n ================= */
+var STR={
 bn:{
   title:'ভূতের মেস: <span class="glow">লোডশেডিংয়ে ভূতও ভয় পায়!</span>',
-  subtitle:"মিরপুরের সবচেয়ে ভৌতিক মেসে সাত রাতের নাইট গার্ডের চাকরি — বেতন কম, ভূত বেশি!",
+  subtitle:"মিরপুরের সবচেয়ে ভৌতিক মেসে চৌদ্দ রাতের নাইট গার্ডের চাকরি — বেতন কম, ভূত বেশি, ষড়যন্ত্র আরও বেশি!",
   signboard:"সাইনবোর্ড: “ভূতসহ রুম ভাড়া হবে — ভাড়া কম, ঘুমও কম”",
-  story:"তুমি রফিক, মিরপুর ১০-এর পুরনো “শান্তি নিবাস” মেসের নতুন নাইট গার্ড। ম্যানেজার বলেছিল, “রাতে একটু শব্দ হবে, ও কিছু না।” প্রথম রাতেই বুঝলে — শব্দটা ভূতদের। তবে এরা খারাপ ভূত না; এরা শুধু চা, ইলিশ আর আয়নার আবদার করে। সাত রাত টিকে থাকতে পারলেই তুমি মেসের কিংবদন্তি — আর ভূতদের সবচেয়ে প্রিয় মানুষ।",
+  story:"তুমি রফিক, মিরপুর ১০-এর পুরনো “শান্তি নিবাস” মেসের নতুন নাইট গার্ড। ম্যানেজার বলেছিল, “রাতে একটু শব্দ হবে, ও কিছু না।” প্রথম সপ্তাহেই বুঝলে — শব্দটা ভূতদের, তবে এরা খারাপ না; চা, ইলিশ আর আয়নার আবদার করে। দ্বিতীয় সপ্তাহে ঝামেলা বড়: মেস কমিটির নির্বাচন, আর এক ডেভেলপার মেসটা ভেঙে শপিং মল বানাতে চায়! বাসিন্দাদের ভরসা জিততে পারলেই শান্তি নিবাস বাঁচবে।",
   howTitle:"কীভাবে খেলবে? (ভয় পাওয়ার কিছু নেই, প্রায়)",
   how:[
-    ["<b>১. আবদার শোনো:</b> কোনো রুমে ভূত এলে মাথার ওপর বেলুনে দেখাবে সে কী চায় — চা, ইলিশ, আয়না, মোমবাতি, বালিশ না চার্জার। নিচের বারটা তার ধৈর্য; শেষ হলেই সে চিৎকার করে তোমার একটা সাহস খেয়ে ফেলবে!"],
-    ["<b>২. জিনিস আনো:</b> নিচের দোকান/ফ্রিজ/স্টোররুমে ট্যাপ করলে রফিক দৌড়ে গিয়ে জিনিসটা তুলবে। তারপর ভূতের রুমে ট্যাপ করলেই পৌঁছে দেবে। ভুল জিনিস দিলে ভূত রাগ করে, ধৈর্য কমে যায়।"],
-    ["<b>৩. লোডশেডিং:</b> কারেন্ট গেলে পুরো মেস অন্ধকার — ভূতেরা নিজেরাই ভয়ে কাঁপে, ধৈর্য থেমে থাকে। কিন্তু এক ভীতু ভূত মোমবাতি চাইবে; দিতে পারলে বড় পয়েন্ট!"],
-    ["<b>৪. সাত রাত:</b> প্রতি রাতে নির্দিষ্ট সংখ্যক ভূতকে খুশি করলেই ভোর হবে। রাত শেষে একটা আপগ্রেড বেছে নাও — বড় ব্যাগ, দ্রুত জুতা, আইপিএস… সাত রাত পার হলেই জয়!"]
+    ["<b>১. আবদার শোনো:</b> রুমে ভূত এলে বেলুনে দেখাবে সে কী চায় — চা, ইলিশ, আয়না, মোমবাতি, বালিশ, চার্জার, বিরিয়ানি না ছাতা। নিচের বারটা তার ধৈর্য; শেষ হলেই চিৎকার করে একটা সাহস খেয়ে ফেলবে!"],
+    ["<b>২. জিনিস আনো:</b> নিচের দোকান/ফ্রিজ/হাঁড়িতে ট্যাপ করলে রফিক দৌড়ে গিয়ে তুলবে, তারপর ভূতের রুমে ট্যাপ করলেই পৌঁছে দেবে। ভুল জিনিস দিলে ভূত রাগ করে, ধৈর্য আর ভরসা দুটোই কমে।"],
+    ["<b>৩. জোড়া অর্ডার:</b> মাঝে মাঝে বাসিন্দা দুটো জিনিস চাইবে পরপর — প্রথমটা দিলে ধৈর্য ফিরে আসে, দ্বিতীয়টা দিলেই বড় পয়েন্ট আর বাড়তি ভরসা। আড্ডার অর্ডার বলে কথা!"],
+    ["<b>৪. বন্ধুত্ব ও ভরসা:</b> একই বাসিন্দাকে বারবার খুশি করলে বন্ধুত্বের হার্ট বাড়ে (📖 খাতায় দেখো)। সবার মিলিয়ে <b>ভরসা</b> মিটার — নির্বাচন আর মেস বাঁচানো নির্ভর করে এর ওপরই।"],
+    ["<b>৫. লোডশেডিং ও শিস:</b> কারেন্ট গেলে ভূতেরা নিজেরাই ভয়ে কাঁপে, ধৈর্য থেমে থাকে; ভীতু ভূত মোমবাতি চাইবে। বিপদে 📣 শিস বাজালে সব ধৈর্য কিছুক্ষণ থেমে যাবে।"],
+    ["<b>৬. প্রতি রাতের ঘটনা:</b> লিফট নষ্ট, বৃষ্টির ফুটো, পাশের বিয়েবাড়ি, কমিটির মিটিং… প্রতি রাতে একটা সিদ্ধান্ত নিতে হবে। ভোর হলে আপগ্রেড বেছে নাও। চৌদ্দ রাত পার হলেই শেষ বিচার!"]
   ],
-  keysLine:'কিবোর্ড: জিনিস তুলতে <kbd>১</kbd>–<kbd>৬</kbd>, রুমে যেতে <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> / <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd>, বিরতি <kbd>P</kbd>, শব্দ <kbd>M</kbd>, ভাষা <kbd>L</kbd>। মাঝে মাঝে কোনো রুমে খসখস শব্দ হলে গিয়ে দেখো — বিড়ালও হতে পারে!',
-  diffTitle:"সাহসের মাত্রা বেছে নাও",
-  diffs:{
-    easy:["ভীতু","ভূতেরা ধৈর্যশীল, সাহস ৫টা। প্রথমবারের জন্য সেরা।"],
-    normal:["সাহসী","আসল মেসের অভিজ্ঞতা। সাহস ৪টা, পয়েন্ট দেড় গুণ।"],
-    hard:["ভূত-শিকারি","ভূতেরা অধৈর্য, সাহস মাত্র ৩টা। পয়েন্ট দ্বিগুণ!"]
-  },
+  keysLine:'কিবোর্ড: জিনিস তুলতে <kbd>১</kbd>–<kbd>৮</kbd>, রুমে যেতে <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> / <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd>, শিস <kbd>F</kbd>, খাতা <kbd>B</kbd>, বিরতি <kbd>P</kbd>, শব্দ <kbd>M</kbd>, ভাষা <kbd>L</kbd>। কোনো রুমে খসখস শব্দ হলে গিয়ে দেখো — বিড়ালও হতে পারে!',
+  week2Title:"দ্বিতীয় সপ্তাহ: নির্বাচন আর ডেভেলপার!",
+  week2Txt:"অষ্টম রাত থেকে শান্তি নিবাসে হাওয়া গরম। মেস কমিটির সভাপতি পদে নির্বাচন — মামা ভূতের প্রতীক চায়ের কাপ, পেত্নী আপার প্রতীক আয়না, আর সবাই বলছে রফিকই নাকি আসল প্রার্থী! এদিকে “স্বপ্ন নগর ডেভেলপার্স”-এর জরিপবাবু ফিতা নিয়ে ঘুরছেন: মেস ভেঙে হবে “শান্তি শপিং মল”। বাসিন্দাদের ভরসা যত বেশি, মেস বাঁচার সম্ভাবনা তত বেশি। নতুন বাসিন্দারাও আসবে — লিফট ভূত, কবি ভূত, ক্রিকেটার ভূত, মেস খালা, এমনকি জরিপবাবু নিজে!",
+  week2Alt:"রাতে শান্তি নিবাস মেস, বারান্দায় নির্বাচনী ব্যানার, জানালায় হাসিখুশি ভূত, দূরে ডেভেলপারের ক্রেন, নিচে লণ্ঠন আর চায়ের ট্রে হাতে রফিক ও বিড়াল মিনি",
+  diffTitle:"ডিউটি বেছে নাও",
+  modeLabel:"কত রাতের ডিউটি?",
+  modes:{campaign:["🏠 চৌদ্দ রাতের অভিযান","দুই সপ্তাহ: নির্বাচন, ডেভেলপার, মেস বাঁচানোর লড়াই। আসল গল্প এটাই!"],
+         quick:["🌙 সাত রাতের ছোট ডিউটি","শুধু প্রথম সপ্তাহ — আগের মতোই ঝটপট খেলা।"]},
+  diffLabel:"সাহসের মাত্রা",
+  diffs:{easy:["ভীতু","ভূতেরা ধৈর্যশীল, সাহস ৫টা। প্রথমবারের জন্য সেরা।"],
+         normal:["সাহসী","আসল মেসের অভিজ্ঞতা। সাহস ৪টা, পয়েন্ট দেড় গুণ।"],
+         hard:["ভূত-শিকারি","ভূতেরা অধৈর্য, সাহস মাত্র ৩টা। পয়েন্ট দ্বিগুণ!"]},
   start:"🌙 প্রথম রাতের ডিউটি শুরু করো",
-  rosterTitle:"মেসের স্থায়ী বাসিন্দারা (ভাড়া দেয় না কেউই)",
-  footer:"সপ্তম পাগলামি · ভূতের মেস — এখানে ভূতেরা ভয় দেখায় না, আবদার করে।<br>শব্দ চালু রাখলে পেঁচা, রিকশার ঘণ্টা আর ভূতের হাসি শুনতে পাবে।",
+  rosterTitle:"📖 বাসিন্দাদের খাতা (ভাড়া দেয় না কেউই)",
+  footer:"সপ্তম পাগলামি · ভূতের মেস — এখানে ভূতেরা ভয় দেখায় না, আবদার করে; আর মেস বাঁচাতে ভোটও দেয়।<br>শব্দ চালু রাখলে পেঁচা, রিকশার ঘণ্টা, শিস আর ভূতের হাসি শুনতে পাবে।",
   heroAlt:"রাতে মিরপুরের পুরনো মেস ভবন, জানালায় জানালায় হাসিখুশি ভূত, নিচে লণ্ঠন হাতে নাইট গার্ড রফিক",
-  stageSign:"শান্তি নিবাস মেস — রাত ১২টার পর ভূতদের অগ্রাধিকার",
+  stageSigns:["শান্তি নিবাস মেস — রাত ১২টার পর ভূতদের অগ্রাধিকার",
+    "শান্তি নিবাস — ভাড়া বাকি থাকলেও আবদার চলবে",
+    "নির্বাচনী হাওয়া! চায়ের কাপ বনাম আয়না",
+    "স্বপ্ন নগর ডেভেলপার্স: জরিপ চলছে, সাবধান!"],
   hudNight:"রাত", hudClock:"সময়", hudSahosh:"সাহস", hudScore:"পয়েন্ট", hudCombo:"কম্বো",
-  hudQuota:"খুশি ভূত", nightOf:function(n){return "রাত "+n+" / ৭";},
-  items:{cha:"চা",ilish:"ইলিশ",mirror:"আয়না",candle:"মোমবাতি",pillow:"বালিশ",charger:"চার্জার"},
-  stations:{cha:"টং দোকান",ilish:"ফ্রিজ",mirror:"ড্রেসিং টেবিল",candle:"স্টোররুম",pillow:"বিছানা",charger:"চার্জিং পয়েন্ট"},
+  hudQuota:"খুশি বাসিন্দা", hudTrust:"বাসিন্দাদের ভরসা",
+  nightOf:function(n,total){return "রাত "+n+" / "+total;},
+  items:{cha:"চা",ilish:"ইলিশ",mirror:"আয়না",candle:"মোমবাতি",pillow:"বালিশ",charger:"চার্জার",biryani:"বিরিয়ানি",umbrella:"ছাতা"},
+  stations:{cha:"টং দোকান",ilish:"ফ্রিজ",mirror:"ড্রেসিং টেবিল",candle:"স্টোররুম",pillow:"বিছানা",charger:"চার্জিং পয়েন্ট",biryani:"বিরিয়ানির হাঁড়ি",umbrella:"বারান্দার হুক"},
   ghosts:{petni:"পেত্নী আপা",mama:"মামা ভূত",shakchunni:"শাঁকচুন্নি",professor:"প্রফেসর ভূত",
-    rickshaw:"রিকশাওয়ালা ভূত",baby:"ছোট্ট ভূত",bride:"নববধূ পেত্নী",roommate:"ঘুমন্ত রুমমেট",bhitu:"ভীতু ভূত"},
-  rosterDesc:{petni:"আয়নায় নিজেকে দেখতে ভালোবাসে।",mama:"চা পেলেই জোকস শোনায়।",
-    shakchunni:"ইলিশের গন্ধ পেলেই হাজির।",professor:"মোবাইলের চার্জ শেষ হলেই রাগ।",
+    rickshaw:"রিকশাওয়ালা ভূত",baby:"ছোট্ট ভূত",bride:"নববধূ পেত্নী",roommate:"ঘুমন্ত রুমমেট",
+    lift:"লিফট ভূত",poet:"কবি ভূত",cricketer:"ক্রিকেটার ভূত",khala:"মেস খালা",
+    surveyor:"জরিপবাবু",bhitu:"ভীতু ভূত"},
+  rosterDesc:{petni:"আয়নায় নিজেকে দেখতে ভালোবাসে। নির্বাচনে আয়না প্রতীক।",mama:"চা পেলেই জোকস শোনায়। চায়ের কাপ প্রতীকের প্রার্থী।",
+    shakchunni:"ইলিশের গন্ধ পেলেই হাজির।",professor:"মোবাইলের চার্জ শেষ হলেই রাগ। কমিটির হিসাবরক্ষক।",
     rickshaw:"এক রুমে বেশিক্ষণ থাকে না, ভাড়া খোঁজে।",baby:"ঘুম পেলে বালিশ চাই-ই চাই।",
     bride:"ভুল জিনিস দিলে খুব অভিমান করে।",roommate:"ভূত না, ঘুমের ঘোরে হাঁটে।",
-    bhitu:"লোডশেডিং হলেই মোমবাতি খোঁজে।"},
+    lift:"লিফটে থাকে, তলা বদলে বদলে ঘোরে। ডিং!",poet:"চা খেয়ে কবিতা লেখে, আয়নায় আবৃত্তি করে।",
+    cricketer:"বিরিয়ানি খেলেই ছক্কা হাঁকায়।",khala:"মেসের রাঁধুনি, রাতে এসে বাজার মেলান।",
+    surveyor:"ডেভেলপারের লোক, ফিতা দিয়ে মেস মাপেন। মন জিততে পারলে…",bhitu:"লোডশেডিং হলেই মোমবাতি খোঁজে।"},
+  favLabel:"প্রিয়", unlockTag:function(n){return "রাত "+n+" থেকে";},
   room:"রুম", emptyRoom:"খালি… আপাতত",
-  carryLabel:"হাতে আছে:", carryEmpty:"খালি হাত", hint:"জিনিসে ট্যাপ করে তোলো, তারপর ভূতের রুমে ট্যাপ করো।",
-  demandLine:function(g,item){return g+": “আমার "+item+" কই?”";},
-  appear:{petni:["আয়নাটা আনো তো, চুলটা ঠিক করি।","এই রুমের আলোটা আমার গায়ে মানাচ্ছে না।"],
-    mama:["ভাগ্নে, এক কাপ চা হবে নাকি?","ঘুম আসে না, আড্ডা দিতে এলাম।"],
+  floors:["ছাদ","মাঝতলা","নিচতলা"],
+  carryLabel:"হাতে আছে:", carryEmpty:"খালি হাত",
+  hint:"জিনিসে ট্যাপ করে তোলো, তারপর বাসিন্দার রুমে ট্যাপ করো।",
+  whistle:"📣 শিস", whistleCd:function(s){return "📣 "+s+"সে";},
+  whistleUsed:"📣 শিস! সব বাসিন্দা থমকে গেল — ধৈর্য কিছুক্ষণ থেমে আছে।",
+  chainTag:"জোড়া অর্ডার",
+  chainNext:function(g,item){return g+": “ভালো! এবার "+item+"টাও আনো তো।”";},
+  chainDone:"জোড়া অর্ডার সম্পূর্ণ!",
+  friendUp:function(g,lv){return "💗 "+g+"-এর সঙ্গে বন্ধুত্ব বাড়ল! (হার্ট "+lv+")";},
+  appear:{petni:["আয়নাটা আনো তো, চুলটা ঠিক করি।","এই রুমের আলোটা আমার গায়ে মানাচ্ছে না।","নির্বাচনে আয়না প্রতীকে ভোট দিও, মনে থাকে যেন!"],
+    mama:["ভাগ্নে, এক কাপ চা হবে নাকি?","ঘুম আসে না, আড্ডা দিতে এলাম।","চায়ের কাপে ভোট দিলে চা ফ্রি, বুঝলে?"],
     shakchunni:["ইলিশের গন্ধ পাচ্ছি… কোথায় লুকাইছো?","মাছ না দিলে কিন্তু গান গাইব।"],
-    professor:["চার্জারটা দাও, থিসিস জমা দিতে হবে।","আমার লেকচার শুনবে? আগে চা আনো।"],
+    professor:["চার্জারটা দাও, থিসিস জমা দিতে হবে।","আমার লেকচার শুনবে? আগে চা আনো।","কমিটির হিসাব মেলাতে হবে, চার্জ শেষ!"],
     rickshaw:["মামা, যাবেন? ভাড়া যা ওঠে।","এই রুমে দাঁড়াই, পরের রুমে যাত্রী আছে।"],
     baby:["ঘুম পাইছে… বালিশ দাও।","ভয় পাইছি, কাছে থাকো।"],
     bride:["আয়নায় দেখি তো, সাজটা ঠিক আছে কিনা।","বর আসবে বলেছিল, এখনো আসে নাই।"],
     roommate:["মা… বালিশটা কই গেল…","পরীক্ষা কাল… চা দাও…"],
+    lift:["ডিং! তিন তলা। নামবেন নাকি উঠবেন?","লিফট আটকে গেছে, চার্জারটা দাও তো।"],
+    poet:["চা দাও, কবিতা আসছে… ‘রাতের মেস, ভূতের বেশ…’","আয়নায় নিজের কবিতা আবৃত্তি করব।"],
+    cricketer:["বিরিয়ানি দাও, কাল ফাইনাল ম্যাচ!","চা খেয়ে প্র্যাকটিসে যাব, ছক্কা মারতে হবে।"],
+    khala:["বাবা, ইলিশটা বের করো তো, কালকের মেনু ঠিক করি।","বৃষ্টি আসবে, ছাতাটা কই রাখলাম…"],
+    surveyor:["মাপজোক চলছে। ছাতাটা দেন, রোদ-বৃষ্টি দুটোই জ্বালায়।","এই মেসের দাম কত জানেন? চা খেতে খেতে বলি।"],
     bhitu:["অন্ধকার! অন্ধকার! মোমবাতি জ্বালাও!","আমি ভূত হয়েও অন্ধকারে ভয় পাই!"]},
-  happy:{petni:["বাহ, আজ আমাকে দারুণ লাগছে!","তুমি খুব ভালো ছেলে।"],
-    mama:["চা খেয়ে মনটা ফুরফুরে! শোনো একটা জোকস…","এই না হলে ভাগ্নে!"],
+  happy:{petni:["বাহ, আজ আমাকে দারুণ লাগছে!","তুমি খুব ভালো ছেলে।","আয়না প্রতীকের জয় হোক!"],
+    mama:["চা খেয়ে মনটা ফুরফুরে! শোনো একটা জোকস…","এই না হলে ভাগ্নে!","তুমি সভাপতি হলে আমি সহ-সভাপতি, ঠিক আছে?"],
     shakchunni:["আহ্, ইলিশ! তুমি আমার প্রিয় মানুষ।","মাছটা একদম তাজা!"],
-    professor:["ধন্যবাদ। তুমি পাস।","এবার থিসিসটা শেষ হবে।"],
+    professor:["ধন্যবাদ। তুমি পাস।","এবার থিসিসটা শেষ হবে।","হিসাব মিলল। মেস বাঁচানোর পক্ষে আমার ভোট।"],
     rickshaw:["ভাড়া লাগবে না, তুমি নিজের লোক।","চলো, তোমাকে বাসায় পৌঁছে দিই।"],
     baby:["ঘুমাই এখন… শুভ রাত্রি।","তুমি আমার বন্ধু।"],
     bride:["সাজটা পারফেক্ট! ধন্যবাদ।","তুমি থাকলে বিয়েটা হতোই।"],
     roommate:["হুম… ধন্যবাদ মা…","ঘুমাই… কাল পরীক্ষা…"],
+    lift:["ডিং! ধন্যবাদ, লিফট আবার চলল।","তুমি এলে লিফটও খুশি হয়।"],
+    poet:["কবিতা হলো: ‘রফিক মানেই ভরসা, মেস মানেই আশা।’","তোমাকে নিয়ে একটা কবিতা লিখব, সত্যি।"],
+    cricketer:["ছক্কা! বিরিয়ানি খেয়ে শক্তি পেলাম!","ম্যাচ জিতলে ট্রফি তোমার হাতে দেব।"],
+    khala:["লক্ষ্মী ছেলে। কাল তোমার জন্য আলাদা ডিম ভাজি।","তুমি থাকলে এই মেস কেউ ভাঙতে পারবে না।"],
+    surveyor:["হুম… মেসটা ভাঙলে এই আড্ডাটা যাবে কোথায়?","রিপোর্টে লিখব: ‘ভবন পুরনো, মানুষগুলো সোনা।’"],
     bhitu:["আলো! বাঁচলাম! তুমি আমার হিরো!","মোমবাতির আলোয় ভূতকেও সুন্দর লাগে।"]},
-  wrong:["এটা তো চাইনি!","ভুল জিনিস! চোখে দেখো না?","হুম্‌ফ! ম্যানেজারকে বলব।","এটা দিয়ে কী করব আমি?"],
-  scareSub:["সাহস একটা কমল!","ভূতটা রাগ করে চলে গেল।","রফিকের হাঁটু কাঁপছে…","পাশের রুম থেকে কেউ বলল, ‘আবার?’"],
+  wrong:["এটা তো চাইনি!","ভুল জিনিস! চোখে দেখো না?","হুম্‌ফ! ম্যানেজারকে বলব।","এটা দিয়ে কী করব আমি?","ভোটটা কিন্তু ভেবে দেব এখন…"],
+  scareSub:["সাহস একটা কমল!","বাসিন্দাটা রাগ করে চলে গেল।","রফিকের হাঁটু কাঁপছে…","পাশের রুম থেকে কেউ বলল, ‘আবার?’","ভরসাও একটু কমল…"],
   boo:"ভূত!!!",
   loadshedOn:"⚡ লোডশেডিং! কারেন্ট গেল — ভূতেরা নিজেরাই ভয়ে কাঁপছে, ধৈর্য থেমে আছে।",
   loadshedOff:"💡 কারেন্ট এলো! ভূতেরা হাঁফ ছাড়ল, রফিকও।",
-  catFound:"🐱 খসখস শব্দটা ছিল মেসের বিড়াল মিনি! আদর করে +৭৫ পয়েন্ট, সাহসও একটু বাড়ল।",
+  catFound:"🐱 খসখস শব্দটা ছিল মেসের বিড়াল মিনি! আদর করে +৭৫ পয়েন্ট, ভরসাও বাড়ল।",
   catGone:"খসখস শব্দটা থেমে গেল… বিড়ালটা পালাল।",
   rustle:"কোনো এক রুমে খসখস শব্দ হচ্ছে… গিয়ে দেখো তো!",
-  movedRoom:"রিকশাওয়ালা ভূত যাত্রী খুঁজতে রুম বদলাল!",
+  movedRoom:"বাসিন্দাটা রুম বদলাল!",
   newGuest:function(g){return "নতুন বাসিন্দা: "+g;},
-  nightTitles:["","প্রথম রাত: ম্যানেজার বলেছিল ‘ও কিছু না’","দ্বিতীয় রাত: ইলিশের গন্ধে অতিথি",
+  nightTitles:["",
+    "প্রথম রাত: ম্যানেজার বলেছিল ‘ও কিছু না’","দ্বিতীয় রাত: ইলিশের গন্ধে অতিথি",
     "তৃতীয় রাত: প্রফেসর আর রিকশাওয়ালা","চতুর্থ রাত: ছোট্ট ভূতের ঘুম পেয়েছে",
-    "পঞ্চম রাত: নববধূর সাজ","ষষ্ঠ রাত: রুমমেট ঘুমের ঘোরে","সপ্তম রাত: মহা-আড্ডার রাত"],
-  nightIntro:function(n,q){return "রাত ১২টা বাজল। আজ <b>"+q+" জন</b> বাসিন্দাকে খুশি করলেই ভোর হবে। সাহস ধরে রাখো, চা গরম রাখো।";},
+    "পঞ্চম রাত: নববধূর সাজ","ষষ্ঠ রাত: রুমমেট ঘুমের ঘোরে","সপ্তম রাত: মহা-আড্ডার রাত",
+    "অষ্টম রাত: কমিটির মিটিং ডাক পড়েছে","নবম রাত: কবি ভূতের আগমন",
+    "দশম রাত: ক্রিকেটার ভূতের ফাইনাল","একাদশ রাত: খালার বাজার-হিসাব",
+    "দ্বাদশ রাত: নির্বাচনের রাত!","ত্রয়োদশ রাত: ছাদে মহা-আড্ডা",
+    "চতুর্দশ রাত: ডেভেলপারের শেষ নোটিশ"],
+  nightIntro:function(n,q){return "রাত ১২টা বাজল। আজ <b>"+q+" জন</b> বাসিন্দাকে খুশি করলেই ভোর হবে। সাহস ধরে রাখো, চা গরম রাখো, ভরসা বাড়াও।";},
+  week2Intro:"<b>দ্বিতীয় সপ্তাহ শুরু!</b> কমিটির নির্বাচন আর ডেভেলপারের নোটিশ — এখন থেকে প্রতিটা আবদার মেটানো মানেই মেস বাঁচানোর একটা করে ভোট। ভরসা মিটারের দিকে চোখ রাখো।",
   beginNight:"ডিউটি শুরু",
+  events:{
+    lift:{t:"🛗 লিফট নষ্ট!",x:"লিফট ভূত বলছে লিফট আজ ধর্মঘটে। সিঁড়ি দিয়ে দৌড়াবে, নাকি মিস্ত্রি ডেকে মেরামত করাবে?",
+      c:[["সিঁড়িই ভরসা","রফিক ধীরে দৌড়াবে, কিন্তু পয়েন্ট বেশি, ভরসাও বাড়বে।"],
+         ["মিস্ত্রি ডাকো","দ্রুত চলাচল, পয়েন্ট একটু কম।"]]},
+    rain:{t:"🌧️ ছাদে ফুটো, বৃষ্টি ঢুকছে!",x:"টিনের ছাদ দিয়ে পানি পড়ছে টপটপ। বাসিন্দারা ছাতা চাইবে বেশি। বালতি বসাবে, নাকি বৃষ্টি-আড্ডা জমাবে?",
+      c:[["বালতি আর ছাতা","বাসিন্দারা ধৈর্য ধরবে, ছাতার আবদার বাড়বে।"],
+         ["বৃষ্টি-আড্ডা জমাও","পয়েন্ট বেশি, ভরসা বাড়বে, ধৈর্য একটু কম।"]]},
+    exam:{t:"📚 পরীক্ষার আগের রাত",x:"রুমমেটসহ সবাই পড়ছে। চুপচাপ সেবা দেবে, নাকি ‘শেষ মুহূর্তের চা’ সার্ভিস চালু করবে?",
+      c:[["চুপচাপ সেবা","ধৈর্য বেশি, পয়েন্ট সামান্য কম।"],
+         ["শেষ মুহূর্তের চা","পয়েন্ট অনেক বেশি, ধৈর্য কম।"]]},
+    wedding:{t:"🎺 পাশের বাড়িতে বিয়ে!",x:"ব্যান্ডপার্টির শব্দে মেস কাঁপছে। বাসিন্দারা হয় নাচবে, নয় রাগবে। জানালা বন্ধ করবে, নাকি ছাদে গিয়ে নাচে যোগ দেবে?",
+      c:[["ছাদে নাচে যোগ দাও","পয়েন্ট ঝড়ের মতো, ধৈর্য কম।"],
+         ["জানালা বন্ধ, চা বিলি","ধৈর্য বেশি, ভরসা বাড়বে।"]]},
+    pump:{t:"🚰 পানির পাম্প বিকল",x:"ট্যাংকি খালি, বাসিন্দারা তৃষ্ণার্ত। নিজে বালতি টানবে, নাকি পাশের মেস থেকে পানি ধার করবে?",
+      c:[["নিজে বালতি টানো","রফিক ধীর, কিন্তু ভরসা অনেক বাড়বে।"],
+         ["পানি ধার করো","পয়েন্ট বেশি, গতি স্বাভাবিক।"]]},
+    catchaos:{t:"🐱 বিড়াল-বিশৃঙ্খলা",x:"মিনি আজ সঙ্গীসাথী নিয়ে এসেছে! খসখস শব্দ সর্বত্র। মাছ দিয়ে শান্ত করবে, নাকি বিড়াল-মেলা বসতে দেবে?",
+      c:[["মাছ দিয়ে শান্ত করো","বিড়াল কম আসবে, ভরসা বাড়বে।"],
+         ["বিড়াল-মেলা চলুক","বিড়াল বেশি, পয়েন্টও বেশি।"]]},
+    committee:{t:"🗳️ কমিটির জরুরি মিটিং",x:"সভাপতি কে হবে — মামা ভূত, পেত্নী আপা, নাকি রফিক নিজে? মিটিংয়ে বাসিন্দাদের পক্ষ নেবে, নাকি ম্যানেজারের পক্ষে ভোটের হিসাব মেলাবে?",
+      c:[["বাসিন্দাদের পক্ষে দাঁড়াও","ভরসা অনেক বাড়বে, ধৈর্য সামান্য কম।"],
+         ["হিসাব মেলাও","পয়েন্ট বেশি, ভরসা কমবে।"]]},
+    election:{t:"🎉 নির্বাচনের রাত!",x:"আজ ভোট গণনা। চায়ের কাপ বনাম আয়না — আর ব্যালটে রফিকের নামও উঠেছে! প্রচারে নামবে, নাকি নীরবে সেবা দিয়ে যাবে?",
+      c:[["প্রচারে নামো","ভরসা বাড়বে, জোড়া অর্ডার বেশি আসবে।"],
+         ["নীরবে সেবা দাও","পয়েন্ট বেশি, ভরসা সামান্য কমবে।"]]},
+    adda:{t:"🌕 ছাদে মহা-আড্ডা",x:"পূর্ণিমা রাত, সব বাসিন্দা ছাদে আড্ডা দিতে চায়। জোড়া অর্ডারের বন্যা আসতে পারে। আড্ডা জমাবে, নাকি শান্ত রাত কাটাবে?",
+      c:[["আড্ডা জমাও","জোড়া অর্ডার বেশি, পয়েন্ট বেশি, ধৈর্য কম।"],
+         ["শান্ত রাত","ধৈর্য বেশি, ভরসা বাড়বে।"]]},
+    developer:{t:"🏗️ ডেভেলপারের শেষ নোটিশ",x:"কাল সকালে সিদ্ধান্ত: মেস থাকবে, নাকি শপিং মল হবে। আজ রাতে বাসিন্দাদের ভরসাই শেষ কথা। সবার পাশে দাঁড়াবে, নাকি শেষ রাতের বকশিশ তুলবে?",
+      c:[["সবার পাশে দাঁড়াও","ভরসা অনেক বাড়বে, ধৈর্য সামান্য কম।"],
+         ["বকশিশ তোলো","পয়েন্ট অনেক বেশি, ধৈর্য কম।"]]}
+  },
+  electionResult:function(won,trust){return won
+    ? "🗳️ ভোট গণনা শেষ: <b>রফিকই সভাপতি!</b> ভরসা "+trust+"% — মামা ভূত বলল, ‘আমি সহ-সভাপতি, চা আমার দায়িত্ব।’ বাসিন্দাদের ধৈর্য বেড়ে গেল।"
+    : "🗳️ ভোট গণনা শেষ: মামা ভূত সভাপতি, রফিক সহ-সভাপতি। ভরসা "+trust+"% — মামা বলল, ‘ভাগ্নে, মেস বাঁচাতে তুমিই ভরসা।’";},
   nightDone:function(n){return "ভোর হলো! রাত "+n+" পার!";},
-  nightDoneTxt:"মোরগ ডাকল, ভূতেরা ঘুমাতে গেল। রফিক টং দোকানে বসে চা খাচ্ছে। একটা আপগ্রেড বেছে নাও:",
-  bonusSahosh:"সাহস বোনাস",
+  nightDoneTxt:"মোরগ ডাকল, বাসিন্দারা ঘুমাতে গেল। রফিক টং দোকানে বসে চা খাচ্ছে। একটা আপগ্রেড বেছে নাও:",
+  bonusSahosh:"সাহস বোনাস", bonusTrust:"ভরসা",
   chooseUpgrade:"একটা আপগ্রেড বেছে নাও",
   upgrades:{heal:["🍲 মেসের খালার রান্না","সাহস +১ (সর্বোচ্চও +১)। খালার ডাল খেলে ভূতও পালায়।"],
     shoes:["👟 দ্রুত জুতা","রফিক ২৫% দ্রুত দৌড়াবে। স্যান্ডেল ছিঁড়ে গিয়েছিল।"],
     bag:["🎒 বড় ব্যাগ","একসাথে ২টা জিনিস বহন করা যাবে।"],
     ips:["🔋 আইপিএস ব্যাটারি","লোডশেডিং ছোট হবে, লণ্ঠনের আলো বড় হবে।"],
     flask:["🫖 চায়ের ফ্লাস্ক","সব পয়েন্ট ১৫% বেশি। গরম চা, গরম কম্বো।"],
-    tabij:["🧿 সাহসের তাবিজ","ভূতদের ধৈর্য ১২% বাড়বে। মা দিয়েছিলেন।"]},
+    tabij:["🧿 সাহসের তাবিজ","বাসিন্দাদের ধৈর্য ১২% বাড়বে। মা দিয়েছিলেন।"],
+    torch:["🔦 বড় টর্চ","অন্ধকারে লণ্ঠনের আলো আরও বড় হবে।"],
+    whistle:["📣 জোরালো শিস","শিসের অপেক্ষা কমবে, থামানো যাবে বেশিক্ষণ।"],
+    charm:["💗 ভরসার মালা","ভরসা সঙ্গে সঙ্গে বাড়বে, বন্ধুত্বও দ্রুত বাড়বে।"]},
   pauseTitle:"বিরতি — চা খেয়ে নাও",
-  pauseTxt:"ভূতেরা অপেক্ষা করছে (অবাক কাণ্ড, ধৈর্য ধরে)।",
+  pauseTxt:"বাসিন্দারা অপেক্ষা করছে (অবাক কাণ্ড, ধৈর্য ধরে)।",
   resume:"▶ আবার ডিউটি", restart:"↺ প্রথম থেকে", toMenu:"মেসের গেটে ফিরো",
+  codexTitle:"📖 বাসিন্দাদের খাতা",
+  codexTxt:"কার প্রিয় কী, কার সঙ্গে কতটা বন্ধুত্ব — সব লেখা আছে রফিকের খাতায়। তিনবার খুশি করলেই একটা করে হার্ট।",
+  closeCodex:"খাতা বন্ধ করো",
   winTitle:"🏆 সাত রাত পার! তুমি মেসের কিংবদন্তি!",
-  winTxt:"সপ্তম রাতের ভোরে ভূতেরা রফিকের জন্য চা-পার্টি দিল। ম্যানেজার বেতন বাড়াল, পেত্নী আপা বলল, “তুমি এখন আমাদেরই লোক।” শান্তি নিবাসে এখন শান্তি — মাঝে মাঝে আবদারসহ।",
+  winTxt:"সপ্তম রাতের ভোরে বাসিন্দারা রফিকের জন্য চা-পার্টি দিল। ম্যানেজার বেতন বাড়াল, পেত্নী আপা বলল, “তুমি এখন আমাদেরই লোক।” শান্তি নিবাসে এখন শান্তি — মাঝে মাঝে আবদারসহ।",
+  endings:{
+    save:{t:"🏆 মেস বাঁচল! শান্তি নিবাস অমর!",x:"শেষ রাতের ভোরে জরিপবাবু নিজে এসে নোটিশ ছিঁড়ে ফেললেন: “রিপোর্টে লিখেছি — এই মেস ভাঙা যাবে না, এখানে মানুষ থাকে, ভূতও থাকে, দুটোই সোনা।” ডেভেলপার পাশের খালি জমিতে মল বানাবে, আর শান্তি নিবাসের ছাদে রফিকের নামে চা-পার্টি। মামা ভূত সভাপতিত্ব ছেড়ে বলল, “আসল সভাপতি তো রফিকই।”"},
+    rooftop:{t:"🌇 মেস বাঁচল, ছাদ গেল ডেভেলপারের কাছে",x:"আপস হলো: মেস থাকবে, তবে ছাদে ডেভেলপারের বিজ্ঞাপনের বোর্ড উঠবে — “শান্তি শপিং মল, পাশেই!” বাসিন্দারা খুশি, কারণ আড্ডার জায়গা বারান্দায় সরেছে, আর বোর্ডের আলোয় পেত্নী আপার আয়না আরও ঝলমল করে। রফিকের বেতন বাড়ল, সঙ্গে মাসে একদিন ছুটি।"},
+    mall:{t:"🏗️ মেস গেল, কিন্তু আড্ডা গেল না",x:"ভরসা কম ছিল, নোটিশ কার্যকর হলো। শান্তি নিবাস ভেঙে শপিং মল উঠল — তবে মলের ছাদে প্রতি পূর্ণিমায় অদ্ভুত আড্ডা বসে, চায়ের কাপ নিজে নিজে নড়ে। রফিক এখন মলের নাইট গার্ড; বাসিন্দারা বলেছে, “বাড়ি বদলেছে, মানুষটা বদলায়নি।” মিনি বিড়ালও সঙ্গে গেছে।"}
+  },
   loseTitle:"😵 রফিক অজ্ঞান! সকালে উঠল বারান্দায়",
-  loseTxt:"সাহস শেষ। রফিককে পাওয়া গেল বারান্দায়, গায়ে কম্বল, পাশে এক কাপ চা — ভূতেরা রেখে গেছে। ওরা খারাপ না, শুধু একটু অধৈর্য। আবার চেষ্টা করবে?",
-  retryNight:"↺ এই রাতটা আবার", playAgain:"🌙 আবার সাত রাত",
+  loseTxt:"সাহস শেষ। রফিককে পাওয়া গেল বারান্দায়, গায়ে কম্বল, পাশে এক কাপ চা — বাসিন্দারা রেখে গেছে। ওরা খারাপ না, শুধু একটু অধৈর্য। আবার চেষ্টা করবে?",
+  retryNight:"↺ এই রাতটা আবার", playAgain:"🌙 আবার ডিউটি",
   downloadLog:"⬇ রাতের ডায়েরি ডাউনলোড",
   finalScore:"মোট পয়েন্ট", nightsSurvived:"রাত পার", totalHappy:"খুশি বাসিন্দা",
   bestCombo:"সেরা কম্বো", scares:"ভয় পেয়েছ", cats:"বিড়াল আদর",
+  chains:"জোড়া অর্ডার", trustFinal:"শেষ ভরসা",
   rankLabel:"উপাধি",
-  ranks:[[0,"নতুন গার্ড"],[2500,"সাহসী গার্ড"],[5000,"ভূতদের বন্ধু"],[8000,"মেসের ম্যানেজার (ভূত-অনুমোদিত)"],[12000,"কিংবদন্তি রফিক"]],
+  ranks:[[0,"নতুন গার্ড"],[2500,"সাহসী গার্ড"],[6000,"ভূতদের বন্ধু"],[11000,"মেসের ম্যানেজার (ভূত-অনুমোদিত)"],[17000,"কিংবদন্তি রফিক"],[24000,"শান্তি নিবাসের রক্ষক"]],
+  reportTitle:"📋 খালার রিপোর্ট কার্ড",
+  reportRows:{service:["সেবা","আবদার মেটানোয় রফিকের জুড়ি নেই।","আরেকটু দ্রুত হলেই ভালো হতো।"],
+    courage:["সাহস","ভয় পেলেও ডিউটি ছাড়েনি।","হাঁটু কাঁপলেও মন কাঁপেনি।"],
+    friendship:["বন্ধুত্ব","বাসিন্দারা রফিককে নিজের লোক মানে।","আরও আড্ডা দিলে হার্ট বাড়ত।"],
+    trust:["ভরসা","মেসের সবাই রফিকের পক্ষে।","ভরসা আরেকটু বাড়ানো যেত।"],
+    cat:["বিড়াল-সেবা","মিনি রফিককে দেখলেই গা ঘষে।","মিনি এখনো একটু রাগী।"]},
   sealsTitle:"সিলমোহর",
   seals:{combo8:"🔥 ৮ কম্বো",cats3:"🐱 বিড়াল-বন্ধু",noScare:"🧿 এক রাত ভয়হীন",
-    candle:"🕯️ অন্ধকারের হিরো",clean:"✨ একটাও ভুল নয়",win:"🏆 সাত রাতের বীর"},
+    candle:"🕯️ অন্ধকারের হিরো",clean:"✨ একটাও ভুল নয়",win:"🏆 অভিযান শেষ",
+    chain5:"🍽️ জোড়া অর্ডারের ওস্তাদ",trust80:"💗 ভরসা ৮০+",friends3:"👻 তিন বাসিন্দার প্রিয়",
+    election:"🗳️ নির্বাচনে জয়",saveMess:"🏠 মেস রক্ষক",biryani10:"🍗 বিরিয়ানি-বিশেষজ্ঞ"},
   logTitle:"ভূতের মেস — রফিকের রাতের ডায়েরি",
   logNight:function(n){return "— রাত "+n+" —";},
   logHappy:function(g,item,pts){return g+"-কে "+item+" দিলাম, খুশি হলো। (+"+pts+")";},
+  logChain:function(g){return g+"-এর জোড়া অর্ডার সম্পূর্ণ করলাম!";},
   logScare:function(g){return g+" রাগ করে চিৎকার করল! সাহস কমল।";},
   logWrong:function(g){return g+"-কে ভুল জিনিস দিলাম, অভিমান করল।";},
   logCat:"মিনি বিড়ালকে আদর করলাম।",
   logLoadshed:"লোডশেডিং হলো, ভূতেরা ভয় পেল।",
+  logEvent:function(t,c){return "ঘটনা: "+t+" — সিদ্ধান্ত: "+c;},
+  logFriend:function(g){return g+"-এর সঙ্গে বন্ধুত্ব বাড়ল।";},
   logUpgrade:function(u){return "আপগ্রেড নিলাম: "+u;},
   logEnd:function(s,r){return "শেষ পয়েন্ট: "+s+" · উপাধি: "+r;}
 },
 en:{
   title:'Bhoot Mess: <span class="glow">Even the Ghosts Fear Load-Shedding!</span>',
-  subtitle:"Seven nights as night guard at Mirpur's most haunted mess — low salary, many ghosts!",
+  subtitle:"Fourteen nights as night guard at Mirpur's most haunted mess — low salary, many ghosts, even more conspiracy!",
   signboard:"Signboard: “Room for rent, ghosts included — low rent, low sleep”",
-  story:"You are Rafiq, the new night guard at the old “Shanti Nibash” mess in Mirpur 10. The manager said, “You'll hear some noises at night, it's nothing.” Night one proved otherwise — the noises are ghosts. But they aren't evil; they just demand tea, hilsa and mirrors. Survive seven nights and you become a mess legend — and the ghosts' favourite human.",
+  story:"You are Rafiq, the new night guard at the old “Shanti Nibash” mess in Mirpur 10. The manager said, “You'll hear some noises at night, it's nothing.” Week one proved otherwise — the noises are ghosts, but they aren't evil; they just demand tea, hilsa and mirrors. Week two gets serious: a mess-committee election, and a developer who wants to demolish the mess for a shopping mall! Win the residents' trust and Shanti Nibash survives.",
   howTitle:"How to play (nothing to fear, mostly)",
   how:[
-    ["<b>1. Hear the demand:</b> when a ghost appears in a room, the bubble above its head shows what it wants — tea, hilsa, mirror, candle, pillow or charger. The bar below is its patience; if it runs out, it screams and eats one of your courage hearts!"],
-    ["<b>2. Fetch it:</b> tap a stall/fridge/storeroom below and Rafiq runs to pick the item up. Then tap the ghost's room to deliver. Wrong item? The ghost gets annoyed and loses patience."],
-    ["<b>3. Load-shedding:</b> when the power goes, the whole mess goes dark — the ghosts themselves shiver with fear and their patience freezes. But one scaredy-ghost will beg for a candle; deliver it for big points!"],
-    ["<b>4. Seven nights:</b> make the target number of residents happy each night to reach dawn. Pick an upgrade after every night — bigger bag, faster shoes, an IPS… Survive all seven to win!"]
+    ["<b>1. Hear the demand:</b> when a resident appears in a room, the bubble shows what they want — tea, hilsa, mirror, candle, pillow, charger, biryani or umbrella. The bar is their patience; if it runs out, they scream and eat one courage heart!"],
+    ["<b>2. Fetch it:</b> tap a stall/fridge/pot below and Rafiq runs to pick it up, then tap the resident's room to deliver. Wrong item? They get annoyed, and both patience and trust drop."],
+    ["<b>3. Double orders:</b> sometimes a resident wants two items in a row — the first refills their patience, the second earns big points and extra trust. That's an adda order!"],
+    ["<b>4. Friendship & trust:</b> please the same resident again and again to grow friendship hearts (see the 📖 notebook). Everyone together feeds the <b>trust</b> meter — the election and saving the mess depend on it."],
+    ["<b>5. Load-shedding & whistle:</b> when power goes, the ghosts shiver with fear and patience freezes; Scaredy Bhoot begs for a candle. In a panic, blow the 📣 whistle to freeze all patience briefly."],
+    ["<b>6. A nightly event:</b> broken lift, leaking roof, a wedding next door, a committee meeting… choose wisely each night. Pick an upgrade at dawn. Survive fourteen nights for the final verdict!"]
   ],
-  keysLine:'Keyboard: pick items with <kbd>1</kbd>–<kbd>6</kbd>, go to rooms with <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> / <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd>, pause <kbd>P</kbd>, sound <kbd>M</kbd>, language <kbd>L</kbd>. If a room rustles, go check — it might just be the cat!',
-  diffTitle:"Choose your courage level",
-  diffs:{
-    easy:["Scaredy-cat","Patient ghosts, 5 courage. Best for a first night."],
-    normal:["Brave","The real mess experience. 4 courage, 1.5× points."],
-    hard:["Ghost Hunter","Impatient ghosts, only 3 courage. Double points!"]
-  },
+  keysLine:'Keyboard: pick items with <kbd>1</kbd>–<kbd>8</kbd>, go to rooms with <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> / <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd>, whistle <kbd>F</kbd>, notebook <kbd>B</kbd>, pause <kbd>P</kbd>, sound <kbd>M</kbd>, language <kbd>L</kbd>. If a room rustles, go check — it might just be the cat!',
+  week2Title:"Week two: the election and the developer!",
+  week2Txt:"From night eight, Shanti Nibash heats up. There's an election for mess-committee president — Mama Bhoot's symbol is the teacup, Petni Apa's is the mirror, and everyone says Rafiq is the real candidate! Meanwhile the surveyor from “Swapno Nogor Developers” is pacing with his measuring tape: demolish the mess, build “Shanti Shopping Mall”. The more trust you earn, the better the mess's chances. New residents arrive too — Lift Bhoot, Poet Bhoot, Cricketer Bhoot, Mess Khala, even the surveyor himself!",
+  week2Alt:"Shanti Nibash mess at night, an election banner on the balcony, smiling ghosts in the windows, a developer's crane in the distance, Rafiq below with lantern and tea tray beside Mini the cat",
+  diffTitle:"Choose your duty",
+  modeLabel:"How many nights?",
+  modes:{campaign:["🏠 Fourteen-night campaign","Two weeks: election, developer, the fight to save the mess. The real story!"],
+         quick:["🌙 Seven-night short duty","Just week one — the original quick game."]},
+  diffLabel:"Courage level",
+  diffs:{easy:["Scaredy-cat","Patient ghosts, 5 courage. Best for a first night."],
+         normal:["Brave","The real mess experience. 4 courage, 1.5× points."],
+         hard:["Ghost Hunter","Impatient ghosts, only 3 courage. Double points!"]},
   start:"🌙 Start the first night shift",
-  rosterTitle:"The mess's permanent residents (none of them pay rent)",
-  footer:"Imaginary project no. 7 · Bhoot Mess — here ghosts don't haunt you, they make requests.<br>Keep sound on for owls, rickshaw bells and ghost giggles.",
+  rosterTitle:"📖 The residents' notebook (none of them pay rent)",
+  footer:"Imaginary project no. 7 · Bhoot Mess — here ghosts don't haunt you, they make requests; and they vote to save the mess.<br>Keep sound on for owls, rickshaw bells, whistles and ghost giggles.",
   heroAlt:"An old Mirpur mess building at night, smiling ghosts in the windows, night guard Rafiq below with a lantern",
-  stageSign:"Shanti Nibash Mess — after midnight, ghosts get priority",
+  stageSigns:["Shanti Nibash Mess — after midnight, ghosts get priority",
+    "Shanti Nibash — rent may be due, requests still served",
+    "Election fever! Teacup versus Mirror",
+    "Swapno Nogor Developers: surveying in progress, beware!"],
   hudNight:"Night", hudClock:"Time", hudSahosh:"Courage", hudScore:"Points", hudCombo:"Combo",
-  hudQuota:"Happy ghosts", nightOf:function(n){return "Night "+n+" / 7";},
-  items:{cha:"Tea",ilish:"Hilsa",mirror:"Mirror",candle:"Candle",pillow:"Pillow",charger:"Charger"},
-  stations:{cha:"Tea stall",ilish:"Fridge",mirror:"Dressing table",candle:"Storeroom",pillow:"Bed",charger:"Charging point"},
+  hudQuota:"Happy residents", hudTrust:"Residents' trust",
+  nightOf:function(n,total){return "Night "+n+" / "+total;},
+  items:{cha:"Tea",ilish:"Hilsa",mirror:"Mirror",candle:"Candle",pillow:"Pillow",charger:"Charger",biryani:"Biryani",umbrella:"Umbrella"},
+  stations:{cha:"Tea stall",ilish:"Fridge",mirror:"Dressing table",candle:"Storeroom",pillow:"Bed",charger:"Charging point",biryani:"Biryani pot",umbrella:"Balcony hook"},
   ghosts:{petni:"Petni Apa",mama:"Mama Bhoot",shakchunni:"Shakchunni",professor:"Professor Bhoot",
-    rickshaw:"Rickshawala Bhoot",baby:"Chhoto Bhoot",bride:"Bride Petni",roommate:"Sleepy Roommate",bhitu:"Scaredy Bhoot"},
-  rosterDesc:{petni:"Loves checking herself in the mirror.",mama:"Tells jokes when given tea.",
-    shakchunni:"Appears the moment she smells hilsa.",professor:"Furious when his phone dies.",
+    rickshaw:"Rickshawala Bhoot",baby:"Chhoto Bhoot",bride:"Bride Petni",roommate:"Sleepy Roommate",
+    lift:"Lift Bhoot",poet:"Poet Bhoot",cricketer:"Cricketer Bhoot",khala:"Mess Khala",
+    surveyor:"The Surveyor",bhitu:"Scaredy Bhoot"},
+  rosterDesc:{petni:"Loves checking herself in the mirror. Election symbol: mirror.",mama:"Tells jokes when given tea. Election symbol: teacup.",
+    shakchunni:"Appears the moment she smells hilsa.",professor:"Furious when his phone dies. Committee accountant.",
     rickshaw:"Never stays in one room, always hunting fares.",baby:"Needs a pillow when sleepy.",
     bride:"Deeply offended by the wrong item.",roommate:"Not a ghost, just sleepwalking.",
-    bhitu:"Begs for a candle during load-shedding."},
+    lift:"Lives in the lift, drifts between floors. Ding!",poet:"Writes poems over tea, recites them to the mirror.",
+    cricketer:"Hits sixes after biryani.",khala:"The mess cook, checks the bazaar list at night.",
+    surveyor:"The developer's man, measures the mess with a tape. Win his heart and…",bhitu:"Begs for a candle during load-shedding."},
+  favLabel:"Favourite", unlockTag:function(n){return "From night "+n;},
   room:"Room", emptyRoom:"Empty… for now",
-  carryLabel:"Carrying:", carryEmpty:"empty hands", hint:"Tap an item to pick it up, then tap the ghost's room.",
-  demandLine:function(g,item){return g+": “Where's my "+item.toLowerCase()+"?”";},
-  appear:{petni:["Bring the mirror, let me fix my hair.","This room's light does nothing for me."],
-    mama:["Nephew, a cup of tea, perhaps?","Can't sleep, came for a chat."],
+  floors:["Roof","Middle","Ground"],
+  carryLabel:"Carrying:", carryEmpty:"empty hands",
+  hint:"Tap an item to pick it up, then tap the resident's room.",
+  whistle:"📣 Whistle", whistleCd:function(s){return "📣 "+s+"s";},
+  whistleUsed:"📣 Whistle! Everyone froze — patience is paused for a bit.",
+  chainTag:"Double order",
+  chainNext:function(g,item){return g+": “Lovely! Now bring the "+item.toLowerCase()+" too.”";},
+  chainDone:"Double order complete!",
+  friendUp:function(g,lv){return "💗 Friendship with "+g+" grew! (heart "+lv+")";},
+  appear:{petni:["Bring the mirror, let me fix my hair.","This room's light does nothing for me.","Vote Mirror in the election, remember!"],
+    mama:["Nephew, a cup of tea, perhaps?","Can't sleep, came for a chat.","Vote Teacup and tea is free, understood?"],
     shakchunni:["I smell hilsa… where are you hiding it?","No fish and I shall sing."],
-    professor:["Give me the charger, my thesis is due.","Want my lecture? Tea first."],
+    professor:["Give me the charger, my thesis is due.","Want my lecture? Tea first.","Committee accounts to settle, battery dead!"],
     rickshaw:["Mama, going anywhere? Pay what you like.","Waiting here, next room has a passenger."],
     baby:["Sleepy… pillow please.","I'm scared, stay close."],
     bride:["Let me check my makeup in the mirror.","The groom said he'd come. Still waiting."],
     roommate:["Maa… where's my pillow…","Exam tomorrow… tea…"],
+    lift:["Ding! Third floor. Getting off or going up?","The lift is stuck, pass the charger."],
+    poet:["Tea, please, a poem is coming… ‘Night mess, ghostly dress…’","I'll recite my poem to the mirror."],
+    cricketer:["Biryani, please, tomorrow is the final!","Tea, then practice — sixes to hit."],
+    khala:["Dear, bring out the hilsa, let me plan tomorrow's menu.","Rain is coming, where did I leave the umbrella…"],
+    surveyor:["Surveying in progress. Pass the umbrella, sun and rain both annoy.","Know what this mess is worth? I'll tell you over tea."],
     bhitu:["Dark! Dark! Light a candle!","I'm a ghost and even I'm scared of the dark!"]},
-  happy:{petni:["Wow, I look wonderful today!","You're a very good boy."],
-    mama:["Tea makes my heart sing! Hear a joke…","That's my nephew!"],
+  happy:{petni:["Wow, I look wonderful today!","You're a very good boy.","Long live the Mirror symbol!"],
+    mama:["Tea makes my heart sing! Hear a joke…","That's my nephew!","You be president, I'll be vice-president, deal?"],
     shakchunni:["Ah, hilsa! You're my favourite human.","So fresh!"],
-    professor:["Thank you. You pass.","Now the thesis will get done."],
+    professor:["Thank you. You pass.","Now the thesis will get done.","Accounts balanced. My vote: save the mess."],
     rickshaw:["No fare needed, you're family.","Come, I'll drop you home."],
     baby:["Sleeping now… good night.","You're my friend."],
     bride:["The makeup is perfect! Thank you.","With you around, the wedding would've happened."],
     roommate:["Hmm… thanks Maa…","Sleeping… exam tomorrow…"],
+    lift:["Ding! Thank you, the lift runs again.","The lift is happy when you come."],
+    poet:["A poem: ‘Rafiq means trust, the mess means hope.’","I'll write a poem about you, truly."],
+    cricketer:["Six! Biryani gave me strength!","Win the match and the trophy is yours."],
+    khala:["Good boy. Tomorrow, a special fried egg for you.","With you here, nobody can demolish this mess."],
+    surveyor:["Hmm… if the mess goes, where does this adda go?","I'll write in the report: ‘Building old, people golden.’"],
     bhitu:["Light! Saved! You're my hero!","Even ghosts look pretty by candlelight."]},
-  wrong:["That's not what I asked for!","Wrong item! Are you blind?","Hmph! I'll tell the manager.","What am I supposed to do with this?"],
-  scareSub:["One courage gone!","The ghost stormed off in a huff.","Rafiq's knees are shaking…","From the next room: ‘Again?’"],
+  wrong:["That's not what I asked for!","Wrong item! Are you blind?","Hmph! I'll tell the manager.","What am I supposed to do with this?","I'll think hard about my vote now…"],
+  scareSub:["One courage gone!","The resident stormed off in a huff.","Rafiq's knees are shaking…","From the next room: ‘Again?’","Trust dipped a little too…"],
   boo:"BHOOT!!!",
   loadshedOn:"⚡ Load-shedding! Power's out — the ghosts are shivering with fear, patience frozen.",
   loadshedOff:"💡 Power's back! The ghosts breathe again. So does Rafiq.",
-  catFound:"🐱 The rustling was Mini, the mess cat! A cuddle earns +75 points and a little courage.",
+  catFound:"🐱 The rustling was Mini, the mess cat! A cuddle earns +75 points and some trust.",
   catGone:"The rustling stopped… the cat escaped.",
   rustle:"Something is rustling in a room… go check!",
-  movedRoom:"Rickshawala Bhoot changed rooms hunting for a fare!",
+  movedRoom:"A resident changed rooms!",
   newGuest:function(g){return "New resident: "+g;},
-  nightTitles:["","Night 1: The manager said ‘it's nothing’","Night 2: A guest drawn by hilsa",
+  nightTitles:["",
+    "Night 1: The manager said ‘it's nothing’","Night 2: A guest drawn by hilsa",
     "Night 3: The professor and the rickshawala","Night 4: Chhoto Bhoot is sleepy",
-    "Night 5: The bride's makeup","Night 6: The sleepwalking roommate","Night 7: The great adda night"],
-  nightIntro:function(n,q){return "Midnight strikes. Make <b>"+q+" residents</b> happy tonight to reach dawn. Keep your courage up and the tea hot.";},
+    "Night 5: The bride's makeup","Night 6: The sleepwalking roommate","Night 7: The great adda night",
+    "Night 8: The committee meeting is called","Night 9: Poet Bhoot arrives",
+    "Night 10: Cricketer Bhoot's final","Night 11: Khala's bazaar accounts",
+    "Night 12: Election night!","Night 13: The great rooftop adda",
+    "Night 14: The developer's final notice"],
+  nightIntro:function(n,q){return "Midnight strikes. Make <b>"+q+" residents</b> happy tonight to reach dawn. Keep your courage up, the tea hot, and the trust growing.";},
+  week2Intro:"<b>Week two begins!</b> The committee election and the developer's notice — from now on, every request you fulfil is a vote to save the mess. Watch the trust meter.",
   beginNight:"Start the shift",
+  events:{
+    lift:{t:"🛗 The lift is broken!",x:"Lift Bhoot says the lift is on strike today. Run the stairs, or call a mechanic?",
+      c:[["Stairs it is","Rafiq runs slower, but points and trust grow."],
+         ["Call the mechanic","Fast movement, slightly fewer points."]]},
+    rain:{t:"🌧️ Leaking roof, rain inside!",x:"Water drips through the tin roof. Residents will ask for umbrellas more. Set out buckets, or host a rain adda?",
+      c:[["Buckets and umbrellas","Residents stay patient, umbrella requests rise."],
+         ["Host a rain adda","More points and trust, a little less patience."]]},
+    exam:{t:"📚 The night before exams",x:"Everyone, roommate included, is studying. Serve quietly, or launch a ‘last-minute tea’ service?",
+      c:[["Serve quietly","More patience, slightly fewer points."],
+         ["Last-minute tea","Many more points, less patience."]]},
+    wedding:{t:"🎺 A wedding next door!",x:"The band party is shaking the mess. Residents will either dance or rage. Close the windows, or join the rooftop dancing?",
+      c:[["Join the rooftop dance","Points pour in, patience drops."],
+         ["Windows shut, tea served","More patience, trust grows."]]},
+    pump:{t:"🚰 The water pump died",x:"The tank is empty and residents are thirsty. Haul buckets yourself, or borrow water from the next mess?",
+      c:[["Haul buckets yourself","Rafiq is slower, but trust grows a lot."],
+         ["Borrow water","More points, normal speed."]]},
+    catchaos:{t:"🐱 Cat chaos",x:"Mini brought friends tonight! Rustling everywhere. Calm them with fish, or let the cat fair happen?",
+      c:[["Calm them with fish","Fewer cats, trust grows."],
+         ["Let the cat fair run","More cats, more points."]]},
+    committee:{t:"🗳️ Emergency committee meeting",x:"Who becomes president — Mama Bhoot, Petni Apa, or Rafiq himself? Side with the residents, or balance the manager's vote maths?",
+      c:[["Stand with the residents","Trust grows a lot, patience dips slightly."],
+         ["Balance the accounts","More points, trust falls."]]},
+    election:{t:"🎉 Election night!",x:"Votes are counted tonight. Teacup versus Mirror — and Rafiq's name is on the ballot too! Campaign, or serve in silence?",
+      c:[["Campaign hard","Trust grows, more double orders arrive."],
+         ["Serve in silence","More points, trust dips slightly."]]},
+    adda:{t:"🌕 The great rooftop adda",x:"Full moon — every resident wants a rooftop adda. A flood of double orders may come. Host the adda, or keep the night calm?",
+      c:[["Host the adda","More double orders and points, less patience."],
+         ["A calm night","More patience, trust grows."]]},
+    developer:{t:"🏗️ The developer's final notice",x:"Tomorrow morning decides: mess or shopping mall. Tonight, the residents' trust is the last word. Stand with everyone, or collect last-night tips?",
+      c:[["Stand with everyone","Trust grows a lot, patience dips slightly."],
+         ["Collect the tips","Many more points, less patience."]]}
+  },
+  electionResult:function(won,trust){return won
+    ? "🗳️ Votes counted: <b>Rafiq is president!</b> Trust "+trust+"% — Mama Bhoot said, ‘I'll be vice-president, tea is my department.’ Residents grow more patient."
+    : "🗳️ Votes counted: Mama Bhoot is president, Rafiq vice-president. Trust "+trust+"% — Mama said, ‘Nephew, to save the mess, you are our trust.’";},
   nightDone:function(n){return "Dawn! Night "+n+" survived!";},
-  nightDoneTxt:"The rooster crowed, the ghosts went to sleep. Rafiq is having tea at the stall. Choose an upgrade:",
-  bonusSahosh:"Courage bonus",
+  nightDoneTxt:"The rooster crowed, the residents went to sleep. Rafiq is having tea at the stall. Choose an upgrade:",
+  bonusSahosh:"Courage bonus", bonusTrust:"Trust",
   chooseUpgrade:"Choose one upgrade",
   upgrades:{heal:["🍲 Mess khala's cooking","Courage +1 (max too). Her dal scares even ghosts."],
     shoes:["👟 Faster shoes","Rafiq runs 25% faster. The sandals had torn."],
     bag:["🎒 Bigger bag","Carry 2 items at once."],
     ips:["🔋 IPS battery","Load-shedding is shorter, lantern light bigger."],
     flask:["🫖 Tea flask","All points +15%. Hot tea, hot combos."],
-    tabij:["🧿 Courage tabij","Ghost patience +12%. Mother gave it."]},
+    tabij:["🧿 Courage tabij","Resident patience +12%. Mother gave it."],
+    torch:["🔦 Bigger torch","The lantern glow grows in the dark."],
+    whistle:["📣 Louder whistle","Shorter whistle cooldown, longer freeze."],
+    charm:["💗 Trust garland","Trust rises at once, friendship grows faster."]},
   pauseTitle:"Break — have some tea",
-  pauseTxt:"The ghosts are waiting (miraculously, patiently).",
+  pauseTxt:"The residents are waiting (miraculously, patiently).",
   resume:"▶ Back to duty", restart:"↺ Start over", toMenu:"Back to the mess gate",
+  codexTitle:"📖 The residents' notebook",
+  codexTxt:"Who loves what, and how friendly you are — all written in Rafiq's notebook. Three happy deliveries earn one heart.",
+  closeCodex:"Close the notebook",
   winTitle:"🏆 Seven nights survived! You are a mess legend!",
-  winTxt:"At dawn after the seventh night, the ghosts threw Rafiq a tea party. The manager raised his salary, and Petni Apa said, “You're one of us now.” Shanti Nibash is peaceful at last — with occasional requests.",
+  winTxt:"At dawn after the seventh night, the residents threw Rafiq a tea party. The manager raised his salary, and Petni Apa said, “You're one of us now.” Shanti Nibash is peaceful at last — with occasional requests.",
+  endings:{
+    save:{t:"🏆 The mess is saved! Shanti Nibash forever!",x:"At dawn after the final night, the surveyor himself tore up the notice: “I wrote in the report — this mess cannot be demolished; people live here, ghosts too, both are golden.” The developer will build the mall on the empty plot next door, and there's a tea party on the Shanti Nibash roof in Rafiq's name. Mama Bhoot resigned as president, saying, “The real president is Rafiq.”"},
+    rooftop:{t:"🌇 The mess survives, the roof goes to the developer",x:"A compromise: the mess stays, but the developer's billboard goes up on the roof — “Shanti Shopping Mall, right next door!” The residents are happy; the adda moved to the balcony, and Petni Apa's mirror sparkles brighter in the billboard light. Rafiq got a raise, plus one day off a month."},
+    mall:{t:"🏗️ The mess is gone, but the adda isn't",x:"Trust was too low and the notice took effect. A shopping mall rose where Shanti Nibash stood — yet every full moon a strange adda gathers on the mall roof, and teacups move by themselves. Rafiq is the mall's night guard now; the residents said, “The house changed, the man didn't.” Mini the cat moved too."}
+  },
   loseTitle:"😵 Rafiq fainted! Woke up on the balcony",
-  loseTxt:"Courage exhausted. Rafiq was found on the balcony under a blanket, a cup of tea beside him — left by the ghosts. They aren't bad, just a little impatient. Try again?",
-  retryNight:"↺ Retry this night", playAgain:"🌙 Seven nights again",
+  loseTxt:"Courage exhausted. Rafiq was found on the balcony under a blanket, a cup of tea beside him — left by the residents. They aren't bad, just a little impatient. Try again?",
+  retryNight:"↺ Retry this night", playAgain:"🌙 Duty again",
   downloadLog:"⬇ Download the night diary",
   finalScore:"Total points", nightsSurvived:"Nights survived", totalHappy:"Happy residents",
   bestCombo:"Best combo", scares:"Times scared", cats:"Cat cuddles",
+  chains:"Double orders", trustFinal:"Final trust",
   rankLabel:"Title",
-  ranks:[[0,"New Guard"],[2500,"Brave Guard"],[5000,"Friend of Ghosts"],[8000,"Mess Manager (ghost-approved)"],[12000,"Legendary Rafiq"]],
+  ranks:[[0,"New Guard"],[2500,"Brave Guard"],[6000,"Friend of Ghosts"],[11000,"Mess Manager (ghost-approved)"],[17000,"Legendary Rafiq"],[24000,"Guardian of Shanti Nibash"]],
+  reportTitle:"📋 Khala's report card",
+  reportRows:{service:["Service","Nobody fulfils requests like Rafiq.","A touch faster would be even better."],
+    courage:["Courage","Scared sometimes, never left the duty.","Knees shook, heart didn't."],
+    friendship:["Friendship","The residents count Rafiq as their own.","More adda would grow more hearts."],
+    trust:["Trust","The whole mess stands with Rafiq.","Trust could have grown a bit more."],
+    cat:["Cat service","Mini rubs against Rafiq on sight.","Mini is still a little cross."]},
   sealsTitle:"Seals",
   seals:{combo8:"🔥 8-combo",cats3:"🐱 Cat friend",noScare:"🧿 A scare-free night",
-    candle:"🕯️ Hero of the dark",clean:"✨ Not one mistake",win:"🏆 Seven-night hero"},
+    candle:"🕯️ Hero of the dark",clean:"✨ Not one mistake",win:"🏆 Campaign complete",
+    chain5:"🍽️ Double-order master",trust80:"💗 Trust 80+",friends3:"👻 Three residents' favourite",
+    election:"🗳️ Election winner",saveMess:"🏠 Mess guardian",biryani10:"🍗 Biryani specialist"},
   logTitle:"Bhoot Mess — Rafiq's night diary",
   logNight:function(n){return "— Night "+n+" —";},
   logHappy:function(g,item,pts){return "Gave "+g+" the "+item.toLowerCase()+", happy now. (+"+pts+")";},
+  logChain:function(g){return "Completed "+g+"'s double order!";},
   logScare:function(g){return g+" screamed in anger! Courage dropped.";},
   logWrong:function(g){return "Gave "+g+" the wrong item. Sulking ensued.";},
   logCat:"Cuddled Mini the cat.",
   logLoadshed:"Load-shedding happened; the ghosts got scared.",
+  logEvent:function(t,c){return "Event: "+t+" — chose: "+c;},
+  logFriend:function(g){return "Friendship with "+g+" grew.";},
   logUpgrade:function(u){return "Took the upgrade: "+u;},
   logEnd:function(s,r){return "Final points: "+s+" · Title: "+r;}
 }};
-
-/* ============ SVG art ============ */
+/* ================= SVG art ================= */
 function itemSvg(k){
   var s={
   cha:'<svg viewBox="0 0 48 48"><path d="M8 16h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 26z" fill="#fff" stroke="#8a5a00" stroke-width="2.5"/><path d="M34 19h4a5 5 0 0 1 0 10h-5" fill="none" stroke="#8a5a00" stroke-width="2.5"/><ellipse cx="21" cy="16" rx="13" ry="3.4" fill="#c97b2d"/><path d="M16 10c0-3 3-3 3-6M24 10c0-3 3-3 3-6" stroke="#b9bce0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 41h30" stroke="#8a5a00" stroke-width="2.5" stroke-linecap="round"/></svg>',
@@ -572,57 +818,75 @@ function itemSvg(k){
   mirror:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="18" rx="13" ry="15" fill="#bfe9ff" stroke="#c99700" stroke-width="3.5"/><path d="M17 12l9 12M23 9l8 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M24 33v6" stroke="#c99700" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="43" r="3.4" fill="#c99700"/></svg>',
   candle:'<svg viewBox="0 0 48 48"><path d="M24 4c4 5 5 8 0 12-5-4-4-7 0-12z" fill="#ffb02e"/><circle cx="24" cy="12" r="3" fill="#ffe9a8"/><rect x="17" y="19" width="14" height="22" rx="3" fill="#fff4e0" stroke="#d9b98a" stroke-width="2.5"/><path d="M17 24c3 3 5-2 7 1s4-2 7 0v-6H17z" fill="#ffe3b3"/><path d="M11 43h26" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/></svg>',
   pillow:'<svg viewBox="0 0 48 48"><path d="M8 14c6-3 26-3 32 0 3 6 3 14 0 20-6 3-26 3-32 0-3-6-3-14 0-20z" fill="#dbeafe" stroke="#7aa2d6" stroke-width="2.5"/><path d="M13 19c5 3 17 3 22 0M13 29c5-3 17-3 22 0" stroke="#a8c6ee" stroke-width="2.4" fill="none"/><text x="33" y="13" font-size="11" font-weight="bold" fill="#7aa2d6">z</text></svg>',
-  charger:'<svg viewBox="0 0 48 48"><rect x="14" y="16" width="18" height="16" rx="4" fill="#334" stroke="#99a" stroke-width="2.5"/><path d="M19 16V8M27 16V8" stroke="#99a" stroke-width="3.4" stroke-linecap="round"/><path d="M24 20l-4 6h4l-2 5 6-7h-4l2-4z" fill="#ffd97a"/><path d="M23 32c0 6-8 5-8 11" stroke="#99a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>'};
+  charger:'<svg viewBox="0 0 48 48"><rect x="14" y="16" width="18" height="16" rx="4" fill="#334" stroke="#99a" stroke-width="2.5"/><path d="M19 16V8M27 16V8" stroke="#99a" stroke-width="3.4" stroke-linecap="round"/><path d="M24 20l-4 6h4l-2 5 6-7h-4l2-4z" fill="#ffd97a"/><path d="M23 32c0 6-8 5-8 11" stroke="#99a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+  biryani:'<svg viewBox="0 0 48 48"><path d="M7 22h34l-3 12a8 8 0 0 1-8 6H18a8 8 0 0 1-8-6z" fill="#b45309" stroke="#7c2d12" stroke-width="2.5"/><path d="M5 22h38" stroke="#7c2d12" stroke-width="3.4" stroke-linecap="round"/><path d="M13 20c2-6 7-8 11-8s9 2 11 8z" fill="#fbbf24"/><circle cx="19" cy="16" r="2.2" fill="#dc2626"/><circle cx="27" cy="14" r="2.2" fill="#16a34a"/><ellipse cx="24" cy="18" rx="3.4" ry="2.6" fill="#fff7ed"/><path d="M17 8c0-2.4 2.4-2.4 2.4-4.6M27 8c0-2.4 2.4-2.4 2.4-4.6" stroke="#b9bce0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+  umbrella:'<svg viewBox="0 0 48 48"><path d="M24 5a17 15 0 0 1 17 15c-3-3-6-3-8.5 0-2.5-3-5.5-3-8.5 0-3-3-6-3-8.5 0C13 17 10 17 7 20A17 15 0 0 1 24 5z" fill="#e05252" stroke="#8f2b2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 5v26a5 5 0 0 0 10 0" fill="none" stroke="#5b3a22" stroke-width="3" stroke-linecap="round"/><path d="M24 5l-8 13M24 5l8 13" stroke="#f3a3a3" stroke-width="2.2"/></svg>'};
   return s[k]||"";
 }
 function ghostSvg(type,angry){
   var g=GHOSTS[type]||GHOSTS.petni, tint=g.tint;
-  var eyes = angry
+  var eyes=angry
     ? '<path d="M28 34l9 4M52 34l-9 4" stroke="#332" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="42" r="3" fill="#332"/><circle cx="46" cy="42" r="3" fill="#332"/><ellipse cx="40" cy="55" rx="6" ry="7" fill="#7a2b3a"/>'
     : '<circle cx="33" cy="41" r="3.4" fill="#2b2b44"/><circle cx="47" cy="41" r="3.4" fill="#2b2b44"/><circle cx="34.2" cy="39.8" r="1.2" fill="#fff"/><circle cx="48.2" cy="39.8" r="1.2" fill="#fff"/><path d="M35 50q5 5 10 0" stroke="#2b2b44" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="27" cy="49" r="3.6" fill="#f9a8d488"/><circle cx="53" cy="49" r="3.6" fill="#f9a8d488"/>';
-  var acc="";
-  if(g.acc==="bun") acc='<circle cx="40" cy="13" r="7" fill="#3a2b4a"/><path d="M33 16q7-6 14 0" stroke="#f9a8d4" stroke-width="3" fill="none"/>';
-  if(g.acc==="longhair") acc='<path d="M22 26q-4 30 3 44l7-3q-5-22-2-41zM58 26q4 30-3 44l-7-3q5-22 2-41z" fill="#243b3a"/><path d="M24 24q16-13 32 0l-3-9q-13-8-26 0z" fill="#243b3a"/>';
-  if(g.acc==="gamcha") acc='<path d="M23 25q17-13 34 0l-2-10q-15-8-30 0z" fill="#e05252"/><path d="M27 18l4 6M37 15l3 7M47 15l3 7" stroke="#fff" stroke-width="2.4"/>';
-  if(g.acc==="glasses") acc='<circle cx="33" cy="41" r="8" fill="none" stroke="#5b4a2f" stroke-width="2.6"/><circle cx="47" cy="41" r="8" fill="none" stroke="#5b4a2f" stroke-width="2.6"/><path d="M41 41h-2M25 39l-6-3M55 39l6-3" stroke="#5b4a2f" stroke-width="2.6"/>';
-  if(g.acc==="cap") acc='<path d="M24 24q16-12 32 0l8 3q-24 5-48 0z" fill="#2e9e6b"/><circle cx="40" cy="14" r="3.4" fill="#ffd97a"/>';
-  if(g.acc==="curl") acc='<path d="M40 12q8-6 6 2q-1 6-7 3" fill="none" stroke="#7c5cbf" stroke-width="3.4" stroke-linecap="round"/>';
-  if(g.acc==="veil") acc='<path d="M22 30q-2-20 18-22 20 2 18 22l4 26q-22-8-44 0z" fill="#ffffff55" stroke="#f9a8d4" stroke-width="2"/><circle cx="30" cy="14" r="3" fill="#f9a8d4"/><circle cx="40" cy="11" r="3.4" fill="#ffd97a"/><circle cx="50" cy="14" r="3" fill="#f9a8d4"/>';
-  if(g.acc==="shiver") acc='<path d="M14 44l-5-3M14 54l-6 1M66 44l5-3M66 54l6 1" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>';
+  if(type==="khala"){
+    return '<svg viewBox="0 0 80 92"><circle cx="40" cy="28" r="16" fill="#a9714b"/><path d="M23 30q-2-19 17-19t17 19q-4-11-17-11t-17 11z" fill="#5b21b6"/><path d="M24 24q16-9 32 0" stroke="#f5c542" stroke-width="4" fill="none"/>'+
+    (angry?'<path d="M28 33l8 3M52 33l-8 3" stroke="#332" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="44" rx="4" ry="5" fill="#7a2b3a"/>'
+          :'<circle cx="34" cy="34" r="2.6" fill="#222"/><circle cx="46" cy="34" r="2.6" fill="#222"/><path d="M34 42q6 5 12 0" stroke="#5b3a22" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="3.2" fill="#f9a8d488"/><circle cx="52" cy="40" r="3.2" fill="#f9a8d488"/>')+
+    '<path d="M18 90V60q0-14 22-14t22 14v30z" fill="#7c3aed"/><path d="M18 62l44-12v10L18 72z" fill="#f5c542"/><circle cx="40" cy="50" r="3" fill="#ffd97a"/></svg>';
+  }
+  if(type==="surveyor"){
+    return '<svg viewBox="0 0 80 92"><circle cx="40" cy="30" r="16" fill="#c98a5e"/><path d="M22 27a18 14 0 0 1 36 0z" fill="#f5c542"/><rect x="19" y="25" width="42" height="5" rx="2.5" fill="#d9a514"/>'+
+    (angry?'<path d="M28 35l8 3M52 35l-8 3" stroke="#332" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="46" rx="4" ry="5" fill="#7a2b3a"/>'
+          :'<circle cx="34" cy="36" r="2.6" fill="#222"/><circle cx="46" cy="36" r="2.6" fill="#222"/><path d="M34 44q6 4 12 0" stroke="#5b3a22" stroke-width="2.6" fill="none" stroke-linecap="round"/>')+
+    '<path d="M20 90V62q0-13 20-13t20 13v28z" fill="#e8e3d5"/><path d="M20 62h40v7H20z" fill="#f97316"/><path d="M14 84l52-16" stroke="#f5c542" stroke-width="5" stroke-linecap="round"/><path d="M24 81l2-4M36 77l2-4M48 73l2-4" stroke="#8a5a00" stroke-width="2"/></svg>';
+  }
   if(g.human){
     return '<svg viewBox="0 0 80 92"><circle cx="40" cy="30" r="17" fill="#f2c29b"/><path d="M23 28q2-17 17-17t17 17q-8-9-17-9t-17 9z" fill="#2b2b33"/><path d="M29 33q3 3 6 0M45 33q3 3 6 0" stroke="#2b2b33" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="42" rx="3.4" ry="4.4" fill="#a35b4a"/><path d="M20 88V58q0-12 20-12t20 12v30z" fill="#7aa2d6"/><path d="M20 66h40M20 76h40" stroke="#dbeafe" stroke-width="4"/><text x="58" y="22" font-size="15" font-weight="bold" fill="#93c5fd">z</text><text x="66" y="12" font-size="11" font-weight="bold" fill="#93c5fd">z</text></svg>';
   }
+  var acc="";
+  if(g.acc==="bun")acc='<circle cx="40" cy="13" r="7" fill="#3a2b4a"/><path d="M33 16q7-6 14 0" stroke="#f9a8d4" stroke-width="3" fill="none"/>';
+  if(g.acc==="longhair")acc='<path d="M22 26q-4 30 3 44l7-3q-5-22-2-41zM58 26q4 30-3 44l-7-3q5-22 2-41z" fill="#243b3a"/><path d="M24 24q16-13 32 0l-3-9q-13-8-26 0z" fill="#243b3a"/>';
+  if(g.acc==="gamcha")acc='<path d="M23 25q17-13 34 0l-2-10q-15-8-30 0z" fill="#e05252"/><path d="M27 18l4 6M37 15l3 7M47 15l3 7" stroke="#fff" stroke-width="2.4"/>';
+  if(g.acc==="glasses")acc='<circle cx="33" cy="41" r="8" fill="none" stroke="#5b4a2f" stroke-width="2.6"/><circle cx="47" cy="41" r="8" fill="none" stroke="#5b4a2f" stroke-width="2.6"/><path d="M41 41h-2M25 39l-6-3M55 39l6-3" stroke="#5b4a2f" stroke-width="2.6"/>';
+  if(g.acc==="cap")acc='<path d="M24 24q16-12 32 0l8 3q-24 5-48 0z" fill="#2e9e6b"/><circle cx="40" cy="14" r="3.4" fill="#ffd97a"/>';
+  if(g.acc==="curl")acc='<path d="M40 12q8-6 6 2q-1 6-7 3" fill="none" stroke="#7c5cbf" stroke-width="3.4" stroke-linecap="round"/>';
+  if(g.acc==="veil")acc='<path d="M22 30q-2-20 18-22 20 2 18 22l4 26q-22-8-44 0z" fill="#ffffff55" stroke="#f9a8d4" stroke-width="2"/><circle cx="30" cy="14" r="3" fill="#f9a8d4"/><circle cx="40" cy="11" r="3.4" fill="#ffd97a"/><circle cx="50" cy="14" r="3" fill="#f9a8d4"/>';
+  if(g.acc==="shiver")acc='<path d="M14 44l-5-3M14 54l-6 1M66 44l5-3M66 54l6 1" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>';
+  if(g.acc==="lift")acc='<rect x="27" y="6" width="26" height="15" rx="4" fill="#334155" stroke="#5eead4" stroke-width="2"/><path d="M35 17l3-6 3 6M41 11l3 6 3-6" stroke="#5eead4" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  if(g.acc==="scarf")acc='<path d="M24 26q16-14 32 0l-4-12q-12-7-24 0z" fill="#4a3728"/><path d="M28 62q12 7 24 0l-2 9q-10 5-20 0z" fill="#b45309"/><path d="M58 52l10-12 3 3-9 13z" fill="#f5c542"/>';
+  if(g.acc==="helmet")acc='<path d="M22 30a18 16 0 0 1 36 0z" fill="#166534"/><path d="M22 30h36v4H22z" fill="#14532d"/><path d="M30 34v8M36 34v8M44 34v8M50 34v8" stroke="#d6d3d1" stroke-width="2.2"/>';
   return '<svg viewBox="0 0 80 92"><path d="M18 86V44q0-26 22-26t22 26v42l-7-6-7 6-8-6-7 6-7-6z" fill="'+tint+'" stroke="#c9cdf5" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="15" cy="58" rx="6" ry="10" fill="'+tint+'" stroke="#c9cdf5" stroke-width="2.2" transform="rotate(24 15 58)"/><ellipse cx="65" cy="58" rx="6" ry="10" fill="'+tint+'" stroke="#c9cdf5" stroke-width="2.2" transform="rotate(-24 65 58)"/>'+eyes+acc+'</svg>';
 }
 function guardSvg(){
   return '<svg viewBox="0 0 60 80"><circle cx="30" cy="17" r="12" fill="#c98a5e"/><path d="M17 15q1-13 13-13t13 13l6 2q-19 5-38 0z" fill="#274b73"/><circle cx="25.5" cy="18" r="1.8" fill="#222"/><circle cx="34.5" cy="18" r="1.8" fill="#222"/><path d="M25 24q5 4 10 0" stroke="#5b3a22" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22 28h16l3 20H19z" fill="#3f7d4e"/><path d="M19 34l-9 12M41 34l8 9" stroke="#c98a5e" stroke-width="6" stroke-linecap="round"/><path d="M19 48h22l2 24H32l-2-16-2 16H17z" fill="#4a7fb5"/><path d="M18 56h24M18 64h24" stroke="#dbeafe" stroke-width="3"/><g transform="translate(46,40)"><rect x="-5" y="0" width="11" height="14" rx="3" fill="#ffd97a" stroke="#8a5a00" stroke-width="2"/><path d="M-2 0q2.5-6 5 0" stroke="#8a5a00" stroke-width="2" fill="none"/><circle cx="0.5" cy="7" r="3" fill="#fff3c4"/></g></svg>';
 }
-/* ============ audio ============ */
-var AC=null, muted=false;
-function audio(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} }
-  if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+/* ================= audio ================= */
+var AC=null,muted=false;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(AC&&AC.state==="suspended")AC.resume();return AC;}
 function tone(f0,f1,dur,type,vol,delay){
-  if(muted)return; var ac=audio(); if(!ac)return;
-  var t=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain();
-  o.type=type||"sine"; o.frequency.setValueAtTime(f0,t);
+  if(muted)return;var ac=audio();if(!ac)return;
+  var t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(f0,t);
   o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
-  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.02);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.02);
   g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+0.05);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+0.05);
 }
 function noiseBurst(dur,vol,freq){
-  if(muted)return; var ac=audio(); if(!ac)return;
-  var n=Math.floor(ac.sampleRate*dur), buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0);
+  if(muted)return;var ac=audio();if(!ac)return;
+  var n=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
   for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
-  var src=ac.createBufferSource(); src.buffer=buf;
-  var f=ac.createBiquadFilter(); f.type="bandpass"; f.frequency.value=freq||800;
-  var g=ac.createGain(); g.gain.value=vol||0.1;
-  src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+  var src=ac.createBufferSource();src.buffer=buf;
+  var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=freq||800;
+  var g=ac.createGain();g.gain.value=vol||0.1;
+  src.connect(f);f.connect(g);g.connect(ac.destination);src.start();
 }
 var SFX={
   pop:function(){tone(520,760,0.12,"sine",0.1);},
   pick:function(){tone(660,990,0.14,"triangle",0.12);},
   happy:function(){tone(659,659,0.14,"triangle",0.12);tone(784,784,0.14,"triangle",0.12,0.1);tone(1047,1047,0.24,"triangle",0.13,0.2);},
+  chain:function(){tone(784,784,0.12,"triangle",0.12);tone(988,988,0.12,"triangle",0.12,0.1);tone(1319,1319,0.28,"triangle",0.13,0.2);},
   wrong:function(){tone(220,160,0.28,"sawtooth",0.06);},
   scare:function(){tone(880,110,0.7,"sawtooth",0.1);tone(932,116,0.7,"square",0.05,0.03);noiseBurst(0.5,0.12,1400);},
   giggle:function(){for(var i=0;i<4;i++)tone(900+i*140,1300+i*140,0.11,"sine",0.07,i*0.13);},
@@ -631,67 +895,105 @@ var SFX={
   creak:function(){tone(140,90,0.55,"sawtooth",0.035);tone(210,150,0.4,"sawtooth",0.025,0.18);},
   meow:function(){tone(620,880,0.22,"sine",0.1);tone(880,540,0.3,"sine",0.1,0.2);},
   power:function(){tone(120,60,0.4,"square",0.07);noiseBurst(0.2,0.08,300);},
+  whistle:function(){tone(2200,2600,0.16,"square",0.045);tone(2600,2200,0.2,"square",0.045,0.18);},
+  drum:function(){[0,0.18,0.36,0.62].forEach(function(d){tone(140,70,0.22,"sine",0.16,d);noiseBurst(0.08,0.05,500);});},
   dawn:function(){[523,659,784,1047].forEach(function(f,i){tone(f,f,0.3,"triangle",0.11,i*0.16);});}
 };
-
-/* ============ state ============ */
-var lang="bn", diff="normal";
+/* ================= state ================= */
+var lang="bn",diff="normal",mode="campaign";
 var S=null;
+function totalNights(){return mode==="campaign"?14:7;}
 function freshState(){
-  return {screen:"menu", night:1, score:0, scoreAtNightStart:0,
-    sahosh:DIFFS[diff].sahosh, maxSahosh:DIFFS[diff].sahosh,
-    satisfied:0, combo:0, bestCombo:0, totalHappy:0, scares:0, cats:0, wrongs:0,
-    candleDelivered:false, scareFreeNight:true, hadScareFreeNight:false,
-    upgrades:{shoes:0,bag:0,ips:0,flask:0,tabij:0},
-    carry:[], ghosts:{}, cat:null, playing:false, paused:false, over:false,
-    spawnIn:1.2, loadshed:{on:false,t:0,nextIn:26}, catIn:20, ambientIn:9,
-    guard:{x:0,y:0,tx:0,ty:0,action:null,moving:false}, log:[], dialogKey:null};
+  return {screen:"menu",night:1,score:0,snapshot:null,
+    sahosh:DIFFS[diff].sahosh,maxSahosh:DIFFS[diff].sahosh,
+    trust:35,satisfied:0,combo:0,bestCombo:0,totalHappy:0,scares:0,cats:0,wrongs:0,
+    chains:0,biryani:0,candleDelivered:false,scareFreeNight:true,hadScareFreeNight:false,
+    electionWon:false,friend:{},upgrades:{shoes:0,bag:0,ips:0,flask:0,tabij:0,torch:0,whistle:0,charm:0},
+    carry:[],ghosts:{},cat:null,playing:false,paused:false,over:false,overlay:null,
+    spawnIn:1.2,loadshed:{on:false,t:0,nextIn:26},catIn:20,ambientIn:9,
+    freezeT:0,whistleCd:0,nightFx:{},
+    guard:{x:0,y:0,tx:0,ty:0,action:null,moving:false},log:[],dialogKey:null};
 }
 S=freshState();
 function t(){return STR[lang];}
-function num(n){ n=String(n); if(lang!=="bn")return n;
-  var d="০১২৩৪৫৬৭৮৯"; return n.replace(/[0-9]/g,function(c){return d[+c];}); }
+function num(n){n=String(n);if(lang!=="bn")return n;
+  var d="০১২৩৪৫৬৭৮৯";return n.replace(/[0-9]/g,function(c){return d[+c];});}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function $(id){return document.getElementById(id);}
 var ROOM_KEYS=["Q","W","E","A","S","D","Z","X","C"];
-
-/* ============ static rendering / i18n ============ */
+var ROOM_NOS=[301,302,303,201,202,203,101,102,103];
+function friendLevel(type){return Math.min(5,Math.floor((S.friend[type]||0)/(S.upgrades.charm?2:3)));}
+function clampTrust(){S.trust=Math.max(0,Math.min(100,S.trust));}
+/* ================= rendering ================= */
+function heartsRow(type){
+  var lv=friendLevel(type),out="";
+  for(var i=0;i<5;i++)out+=i<lv?"♥":"♡";
+  return out;
+}
+function codexHtml(){
+  var L=t();
+  return Object.keys(GHOSTS).map(function(k){
+    var g=GHOSTS[k],locked=g.unlock>1&&g.unlock<99;
+    return '<div class="rosterCard">'+ghostSvg(k)+'<b>'+L.ghosts[k]+'</b>'+
+      '<span class="heartsRow">'+heartsRow(k)+'</span>'+
+      '<small>'+L.rosterDesc[k]+'</small>'+
+      '<small class="fav">'+L.favLabel+": "+L.items[g.fav]+'</small>'+
+      (locked?'<span class="unlockTag">'+L.unlockTag(num(g.unlock))+'</span>':"")+'</div>';
+  }).join("");
+}
 function renderMenu(){
   var L=t();
   document.documentElement.lang=lang;
-  $("title").innerHTML=L.title; $("subtitle").textContent=L.subtitle;
-  $("signboard").textContent=L.signboard; $("story").textContent=L.story;
+  $("title").innerHTML=L.title;$("subtitle").textContent=L.subtitle;
+  $("signboard").textContent=L.signboard;$("story").textContent=L.story;
   $("heroImg").alt=L.heroAlt;
   $("howTitle").textContent=L.howTitle;
   $("howGrid").innerHTML=L.how.map(function(h){return '<div class="how">'+h[0]+'</div>';}).join("");
   $("keysLine").innerHTML=L.keysLine;
+  $("week2Title").textContent=L.week2Title;
+  $("week2Txt").textContent=L.week2Txt;
+  $("week2Img").alt=L.week2Alt;
   $("diffTitle").textContent=L.diffTitle;
+  $("modeLabel").textContent=L.modeLabel;
+  $("modeRow").innerHTML=["campaign","quick"].map(function(k){
+    return '<button type="button" class="diffBtn" data-mode="'+k+'" aria-pressed="'+(mode===k)+'"><b>'+
+      L.modes[k][0]+'</b><small>'+L.modes[k][1]+'</small></button>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
+    b.onclick=function(){mode=b.getAttribute("data-mode");SFX.pop();renderMenu();};
+  });
+  $("diffLabel").textContent=L.diffLabel;
   $("diffRow").innerHTML=Object.keys(DIFFS).map(function(k){
     return '<button type="button" class="diffBtn" data-diff="'+k+'" aria-pressed="'+(diff===k)+'"><b>'+
       L.diffs[k][0]+'</b><small>'+L.diffs[k][1]+'</small></button>';}).join("");
-  Array.prototype.forEach.call(document.querySelectorAll(".diffBtn"),function(b){
+  Array.prototype.forEach.call(document.querySelectorAll(".diffBtn[data-diff]"),function(b){
     b.onclick=function(){diff=b.getAttribute("data-diff");SFX.pop();renderMenu();};
   });
   $("startBtn").textContent=L.start;
   $("rosterTitle").textContent=L.rosterTitle;
-  $("roster").innerHTML=Object.keys(GHOSTS).map(function(k){
-    return '<div class="rosterCard">'+ghostSvg(k)+'<b>'+L.ghosts[k]+'</b><small>'+
-      L.rosterDesc[k]+'</small></div>';}).join("");
+  $("roster").innerHTML=codexHtml();
   $("menuFooter").innerHTML=L.footer;
-  $("langBtn").textContent = lang==="bn" ? "English" : "বাংলা";
-  $("muteBtn").textContent = muted ? "🔇" : "🔊";
+  $("langBtn").textContent=lang==="bn"?"English":"বাংলা";
+  $("muteBtn").textContent=muted?"🔇":"🔊";
+}
+function stageSignText(){
+  var L=t();
+  if(S.night>=13)return L.stageSigns[3];
+  if(S.night>=8)return L.stageSigns[2];
+  if(S.night>=4)return L.stageSigns[1];
+  return L.stageSigns[0];
 }
 function buildStage(){
   var L=t();
-  $("stageSign").textContent=L.stageSign;
+  $("stageSign").textContent=stageSignText();
   $("rooms").innerHTML="";
   for(var i=0;i<9;i++){
     var b=document.createElement("button");
-    b.type="button"; b.className="room"; b.id="room"+i;
+    b.type="button";b.className="room";b.id="room"+i;
     b.setAttribute("data-room",i);
-    b.innerHTML='<span class="roomNo">'+L.room+" "+num(101+i)+'</span><span class="keyHint">'+ROOM_KEYS[i]+
+    b.innerHTML='<span class="roomNo">'+L.room+" "+num(ROOM_NOS[i])+" · "+L.floors[Math.floor(i/3)]+
+      '</span><span class="keyHint">'+ROOM_KEYS[i]+
       '</span><span class="roomBody"><span class="emptyTxt">'+L.emptyRoom+'</span></span>';
-    (function(idx){ b.onclick=function(){onRoom(idx);}; })(i);
+    (function(idx){b.onclick=function(){onRoom(idx);};})(i);
     $("rooms").appendChild(b);
   }
   $("stations").innerHTML=ITEM_ORDER.map(function(k,i){
@@ -701,21 +1003,28 @@ function buildStage(){
     b.onclick=function(){onStation(b.getAttribute("data-item"));};
   });
   $("guardSvg").innerHTML=guardSvg();
-  renderRooms(); renderHUD(); renderCarry();
+  renderRooms();renderHUD();renderCarry();renderWhistle();
 }
 function renderRooms(){
   var L=t();
   for(var i=0;i<9;i++){
-    var el=$("room"+i); if(!el)continue;
-    var body=el.querySelector(".roomBody"), g=S.ghosts[i];
+    var el=$("room"+i);if(!el)continue;
+    var body=el.querySelector(".roomBody"),g=S.ghosts[i];
     el.classList.toggle("occupied",!!g);
     el.classList.toggle("urgent",!!g&&g.patience/g.maxPatience<0.28);
     if(g){
       var pct=Math.max(0,g.patience/g.maxPatience*100);
       var cls=pct<28?"low":(pct<55?"mid":"");
+      var demand=itemSvg(g.item)+L.items[g.item];
+      if(g.chain&&g.chainIdx<g.chain.length-1){
+        demand+='<span class="chainNext">➜ '+itemSvg(g.chain[g.chainIdx+1])+'</span>'+
+          '<span class="chainTag">'+L.chainTag+'</span>';
+      }
+      var lv=friendLevel(g.type);
       body.innerHTML='<span class="ghostWrap'+(GHOSTS[g.type].small?" small":"")+'">'+ghostSvg(g.type)+
-        '</span><div class="ghostName">'+L.ghosts[g.type]+'</div>'+
-        '<span class="demand">'+itemSvg(g.item)+L.items[g.item]+'</span>'+
+        '</span><div class="ghostName">'+L.ghosts[g.type]+
+        (lv?' <span class="friendHearts">'+"♥".repeat(lv)+'</span>':"")+'</div>'+
+        '<span class="demand">'+demand+'</span>'+
         '<div class="patience '+cls+'"><i style="width:'+pct+'%"></i></div>';
     }else if(S.cat&&S.cat.room===i){
       body.innerHTML='<span class="catMark">👀</span><div class="ghostName">? ? ?</div>';
@@ -723,7 +1032,6 @@ function renderRooms(){
       body.innerHTML='<span class="emptyTxt">'+L.emptyRoom+'</span>';
     }
   }
-  // highlight wanted stations
   var wanted={};
   Object.keys(S.ghosts).forEach(function(r){wanted[S.ghosts[r].item]=true;});
   Array.prototype.forEach.call(document.querySelectorAll(".station"),function(b){
@@ -732,85 +1040,92 @@ function renderRooms(){
 }
 function updateBars(){
   for(var i=0;i<9;i++){
-    var g=S.ghosts[i], el=$("room"+i);
+    var g=S.ghosts[i],el=$("room"+i);
     if(!g||!el)continue;
     var pct=Math.max(0,g.patience/g.maxPatience*100);
-    var bar=el.querySelector(".patience"), fill=el.querySelector(".patience>i");
+    var bar=el.querySelector(".patience"),fill=el.querySelector(".patience>i");
     if(fill)fill.style.width=pct+"%";
     if(bar)bar.className="patience "+(pct<28?"low":(pct<55?"mid":""));
     el.classList.toggle("urgent",pct<28);
   }
 }
 function clockStr(){
-  var cfg=NIGHTS[S.night], frac=cfg?Math.min(1,S.satisfied/cfg.quota):0;
-  var mins=Math.floor(frac*360), h=12+Math.floor(mins/60), m=mins%60;
+  var cfg=NIGHTS[S.night],frac=cfg?Math.min(1,S.satisfied/cfg.quota):0;
+  var mins=Math.floor(frac*360),h=12+Math.floor(mins/60),m=mins%60;
   if(h>12)h-=12;
   return num(h)+":"+num(("0"+m).slice(-2));
 }
 function renderHUD(){
-  var L=t(), cfg=NIGHTS[S.night];
-  $("hudNightL").textContent=L.hudNight; $("hudNight").textContent=L.nightOf(num(S.night));
-  $("hudClockL").textContent=L.hudClock; $("hudClock").textContent="🕛 "+clockStr();
+  var L=t(),cfg=NIGHTS[S.night];
+  $("hudNightL").textContent=L.hudNight;
+  $("hudNight").textContent=L.nightOf(num(S.night),num(totalNights()));
+  $("hudClockL").textContent=L.hudClock;$("hudClock").textContent="🕛 "+clockStr();
   $("hudSahoshL").textContent=L.hudSahosh;
-  var hearts=""; for(var i=0;i<S.maxSahosh;i++)hearts+= i<S.sahosh?"❤️":"🖤";
+  var hearts="";for(var i=0;i<S.maxSahosh;i++)hearts+=i<S.sahosh?"❤️":"🖤";
   $("hearts").textContent=hearts;
-  $("hudScoreL").textContent=L.hudScore; $("hudScore").textContent=num(S.score);
-  $("hudComboL").textContent=L.hudCombo; $("hudCombo").textContent="×"+num(S.combo);
+  $("hudScoreL").textContent=L.hudScore;$("hudScore").textContent=num(S.score);
+  $("hudComboL").textContent=L.hudCombo;$("hudCombo").textContent="×"+num(S.combo);
   $("hudQuotaL").textContent=L.hudQuota;
   $("hudQuota").textContent=num(S.satisfied)+" / "+num(cfg?cfg.quota:0);
   $("quotaBar").style.width=(cfg?Math.min(100,S.satisfied/cfg.quota*100):0)+"%";
+  $("hudTrustL").textContent=L.hudTrust;
+  $("hudTrust").textContent=num(Math.round(S.trust))+"%";
+  $("trustBar").style.width=S.trust+"%";
 }
 function carryCap(){return 1+(S.upgrades.bag?1:0);}
 function renderCarry(){
-  var L=t(), html='<span style="font-weight:700">'+L.carryLabel+"</span> ";
+  var L=t(),html='<span style="font-weight:700">'+L.carryLabel+"</span> ";
   for(var i=0;i<carryCap();i++){
-    if(S.carry[i]) html+='<span class="carrySlot filled">'+itemSvg(S.carry[i])+L.items[S.carry[i]]+"</span> ";
+    if(S.carry[i])html+='<span class="carrySlot filled">'+itemSvg(S.carry[i])+L.items[S.carry[i]]+"</span> ";
     else html+='<span class="carrySlot">'+L.carryEmpty+"</span> ";
   }
   $("carrySlots").innerHTML=html;
   $("hintLine").textContent=L.hint;
   var tag=$("carryTag");
-  if(S.carry.length){tag.style.display="inline-flex";
-    tag.innerHTML=S.carry.map(itemSvg).join("");}
+  if(S.carry.length){tag.style.display="inline-flex";tag.innerHTML=S.carry.map(itemSvg).join("");}
   else{tag.style.display="none";tag.innerHTML="";}
+}
+function renderWhistle(){
+  var b=$("whistleBtn");if(!b)return;
+  if(S.whistleCd>0){b.disabled=true;b.textContent=t().whistleCd(num(Math.ceil(S.whistleCd)));}
+  else{b.disabled=false;b.textContent=t().whistle;}
 }
 var toastTimer=null;
 function toast(msg){
-  var el=$("toast"); el.textContent=msg; el.classList.add("show");
+  var el=$("toast");el.textContent=msg;el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){el.classList.remove("show");},3400);
 }
 function say(type,kind,idx){
-  var L=t(), lines=L[kind][type]||L[kind];
+  var L=t(),lines=L[kind][type]||L[kind];
   if(idx===undefined)idx=Math.floor(Math.random()*lines.length);
-  S.dialogKey={type:type,kind:kind,idx:idx};
+  S.dialogKey={type:type,kind:kind,idx:idx,raw:null};
   $("dialog").innerHTML="<b>"+L.ghosts[type]+":</b> “"+lines[idx]+"”";
 }
+function sayRaw(html){S.dialogKey={raw:html};$("dialog").innerHTML=html;}
 function logEvent(ev){S.log.push(ev);}
-
-/* ============ movement ============ */
+/* ================= movement & delivery ================= */
 function centerOf(el){
-  var st=$("stage").getBoundingClientRect(), r=el.getBoundingClientRect();
-  return {x:r.left-st.left+r.width/2, y:r.top-st.top+r.height-14};
+  var st=$("stage").getBoundingClientRect(),r=el.getBoundingClientRect();
+  return {x:r.left-st.left+r.width/2,y:r.top-st.top+r.height-14};
 }
 function guardHome(){
-  var st=$("stage"); if(!st)return;
+  var st=$("stage");if(!st)return;
   var r=st.getBoundingClientRect();
-  S.guard.x=r.width/2; S.guard.y=r.height-16; S.guard.tx=S.guard.x; S.guard.ty=S.guard.y;
-  S.guard.moving=false; S.guard.action=null; placeGuard();
+  S.guard.x=r.width/2;S.guard.y=r.height-16;S.guard.tx=S.guard.x;S.guard.ty=S.guard.y;
+  S.guard.moving=false;S.guard.action=null;placeGuard();
 }
 function placeGuard(){
-  var g=$("guard"); g.style.left=S.guard.x+"px"; g.style.top=S.guard.y+"px";
+  var g=$("guard");g.style.left=S.guard.x+"px";g.style.top=S.guard.y+"px";
   if(S.loadshed.on)updateDark();
 }
 function updateDark(){
-  var st=$("stage").getBoundingClientRect();
-  var rad=S.upgrades.ips?190:140;
+  var rad=(S.upgrades.ips?190:140)+S.upgrades.torch*45;
   $("dark").style.background="radial-gradient(circle "+rad+"px at "+S.guard.x+"px "+(S.guard.y-30)+
     "px, transparent 0%, rgba(4,6,24,0.55) 55%, rgba(3,5,20,0.94) 100%)";
 }
 function sendGuardTo(pt,action){
-  S.guard.tx=pt.x; S.guard.ty=pt.y; S.guard.action=action; S.guard.moving=true;
+  S.guard.tx=pt.x;S.guard.ty=pt.y;S.guard.action=action;S.guard.moving=true;
 }
 function onStation(item){
   if(!S.playing||S.paused||S.over)return;
@@ -825,367 +1140,540 @@ function onRoom(idx){
   sendGuardTo(centerOf($("room"+idx)),{kind:"room",room:idx});
 }
 function arrive(){
-  var a=S.guard.action; S.guard.action=null; S.guard.moving=false;
+  var a=S.guard.action;S.guard.action=null;S.guard.moving=false;
   if(!a||S.over)return;
-  var L=t();
   if(a.kind==="pick"){
-    if(S.carry.length>=carryCap()){ S.carry[S.carry.length-1]=a.item; }
-    else if(S.carry.indexOf(a.item)===-1) S.carry.push(a.item);
-    SFX.pick(); renderCarry();
+    if(S.carry.length>=carryCap()){S.carry[S.carry.length-1]=a.item;}
+    else if(S.carry.indexOf(a.item)===-1)S.carry.push(a.item);
+    SFX.pick();renderCarry();
   }else if(a.kind==="room"){
-    var idx=a.room, g=S.ghosts[idx];
-    if(S.cat&&S.cat.room===idx){ foundCat(); return; }
+    var idx=a.room,g=S.ghosts[idx];
+    if(S.cat&&S.cat.room===idx){foundCat();return;}
     if(!g)return;
-    if(S.carry.indexOf(g.item)!==-1){ deliver(idx); }
-    else if(S.carry.length){ wrongItem(idx); }
-    else { say(g.type,"appear"); SFX.giggle(); }
+    if(S.carry.indexOf(g.item)!==-1)deliver(idx);
+    else if(S.carry.length)wrongItem(idx);
+    else{say(g.type,"appear");SFX.giggle();}
+  }
+}
+function addFriend(type){
+  var before=friendLevel(type);
+  S.friend[type]=(S.friend[type]||0)+1;
+  var after=friendLevel(type);
+  if(after>before){
+    S.trust+=2;clampTrust();
+    toast(t().friendUp(t().ghosts[type],num(after)));
+    logEvent({k:"friend",g:type});
+    SFX.chain();
   }
 }
 function deliver(idx){
-  var g=S.ghosts[idx], L=t();
+  var g=S.ghosts[idx],L=t();
   S.carry.splice(S.carry.indexOf(g.item),1);
-  S.combo++; S.bestCombo=Math.max(S.bestCombo,S.combo);
-  var pts=Math.round((GHOSTS[g.type].pts + g.patience*2 + (S.combo-1)*15)
-    * DIFFS[diff].score * (S.upgrades.flask?1.15:1));
-  S.score+=pts; S.satisfied++; S.totalHappy++;
-  if(g.type==="bhitu")S.candleDelivered=true;
-  say(g.type,"happy");
+  if(g.item==="biryani")S.biryani++;
+  S.combo++;S.bestCombo=Math.max(S.bestCombo,S.combo);
+  var isChain=g.chain&&g.chain.length>1;
+  var chainMid=isChain&&g.chainIdx<g.chain.length-1;
+  var base=GHOSTS[g.type].pts+g.patience*2+(S.combo-1)*15;
+  if(chainMid)base*=0.55;
+  if(isChain&&!chainMid)base*=1.6;
+  var pts=Math.round(base*DIFFS[diff].score*(S.upgrades.flask?1.15:1)*(S.nightFx.score||1));
+  S.score+=pts;
   logEvent({k:"happy",g:g.type,item:g.item,pts:pts});
   floatPts(idx,"+"+num(pts));
+  if(chainMid){
+    g.chainIdx++;g.item=g.chain[g.chainIdx];
+    g.patience=Math.min(g.maxPatience,g.patience+g.maxPatience*0.6);
+    sayRaw("<b>"+L.ghosts[g.type]+":</b> "+L.chainNext(L.ghosts[g.type],L.items[g.item]).split(": ").slice(1).join(": "));
+    S.trust+=0.2;clampTrust();
+    SFX.pick();renderRooms();renderHUD();renderCarry();
+    return;
+  }
+  if(isChain){S.chains++;S.trust+=0.66;logEvent({k:"chain",g:g.type});toast(L.chainDone);SFX.chain();}
+  else SFX.happy();
+  S.satisfied++;S.totalHappy++;S.trust+=0.34;clampTrust();
+  if(g.type==="bhitu")S.candleDelivered=true;
+  say(g.type,"happy");
+  addFriend(g.type);
   delete S.ghosts[idx];
-  SFX.happy(); renderRooms(); renderHUD(); renderCarry();
+  renderRooms();renderHUD();renderCarry();
   checkNightEnd();
 }
 function wrongItem(idx){
-  var g=S.ghosts[idx], L=t();
-  S.combo=0; S.wrongs++;
-  g.patience=Math.max(1.5, g.patience-(GHOSTS[g.type].picky?7:4));
+  var g=S.ghosts[idx];
+  S.combo=0;S.wrongs++;S.trust-=1;clampTrust();
+  g.patience=Math.max(1.5,g.patience-(GHOSTS[g.type].picky?7:4));
   say(g.type,"wrong");
   logEvent({k:"wrong",g:g.type});
-  var el=$("room"+idx); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
-  SFX.wrong(); renderRooms(); renderHUD();
+  var el=$("room"+idx);el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
+  SFX.wrong();renderRooms();renderHUD();
 }
 function floatPts(idx,txt){
-  var el=$("room"+idx), st=$("stage").getBoundingClientRect(), r=el.getBoundingClientRect();
-  var d=document.createElement("div"); d.className="floatPts"; d.textContent=txt;
-  d.style.left=(r.left-st.left+r.width/2-20)+"px"; d.style.top=(r.top-st.top+18)+"px";
-  $("stage").appendChild(d); setTimeout(function(){d.remove();},1200);
+  var el=$("room"+idx),st=$("stage").getBoundingClientRect(),r=el.getBoundingClientRect();
+  var d=document.createElement("div");d.className="floatPts";d.textContent=txt;
+  d.style.left=(r.left-st.left+r.width/2-20)+"px";d.style.top=(r.top-st.top+18)+"px";
+  $("stage").appendChild(d);setTimeout(function(){d.remove();},1200);
 }
 function foundCat(){
-  var L=t(); S.cat=null; S.cats++; S.score+=75;
+  S.cat=null;S.cats++;S.score+=75;S.trust+=0.5;clampTrust();
   if(S.sahosh<S.maxSahosh&&S.cats%2===0)S.sahosh++;
-  toast(L.catFound); logEvent({k:"cat"}); SFX.meow();
-  renderRooms(); renderHUD();
+  toast(t().catFound);logEvent({k:"cat"});SFX.meow();
+  renderRooms();renderHUD();
 }
-/* ============ spawning & events ============ */
+function blowWhistle(){
+  if(!S.playing||S.paused||S.over||S.whistleCd>0)return;
+  audio();
+  S.freezeT=3.5+S.upgrades.whistle*1.2;
+  S.whistleCd=Math.max(12,30-S.upgrades.whistle*8);
+  $("stage").classList.add("frozen");
+  toast(t().whistleUsed);
+  SFX.whistle();renderWhistle();
+}
+/* ================= spawning & events ================= */
 function emptyRooms(){
-  var out=[]; for(var i=0;i<9;i++) if(!S.ghosts[i]&&!(S.cat&&S.cat.room===i))out.push(i);
+  var out=[];for(var i=0;i<9;i++)if(!S.ghosts[i]&&!(S.cat&&S.cat.room===i))out.push(i);
   return out;
 }
 function spawnGhost(forceType){
-  var cfg=NIGHTS[S.night], empties=emptyRooms();
+  var cfg=NIGHTS[S.night],empties=emptyRooms();
   if(!empties.length)return false;
   if(!forceType&&Object.keys(S.ghosts).length>=cfg.max)return false;
   var pool=Object.keys(GHOSTS).filter(function(k){return GHOSTS[k].unlock<=S.night;});
   var type=forceType||pick(pool);
   var room=pick(empties);
   var patience=cfg.patience*GHOSTS[type].patience*DIFFS[diff].patience
-    *(1+S.upgrades.tabij*0.12)*(0.9+Math.random()*0.25);
-  S.ghosts[room]={type:type,item:pick(GHOSTS[type].items),patience:patience,
-    maxPatience:patience,moveIn:7};
+    *(1+S.upgrades.tabij*0.12)*(S.nightFx.patience||1)
+    *(0.9+S.trust/500)*(S.electionWon?1.08:1)*(0.9+Math.random()*0.25);
+  var item=pick(GHOSTS[type].items);
+  if(S.nightFx.umbrella&&Math.random()<0.35)item="umbrella";
+  var chain=null;
+  var chainChance=(S.night>=3?0.28:0)+(S.night>=8?0.14:0)+(S.nightFx.chain||0);
+  if(type!=="bhitu"&&Math.random()<chainChance){
+    var second=pick(GHOSTS[type].items.concat([GHOSTS[type].fav]));
+    if(second!==item)chain=[item,second];
+  }
+  S.ghosts[room]={type:type,item:item,chain:chain,chainIdx:0,
+    patience:patience,maxPatience:patience,moveIn:7};
   say(type,"appear");
-  SFX.creak(); renderRooms();
+  SFX.creak();renderRooms();
   return true;
 }
 function scare(idx){
-  var g=S.ghosts[idx], L=t();
+  var g=S.ghosts[idx],L=t();
   delete S.ghosts[idx];
-  S.sahosh--; S.combo=0; S.scares++; S.scareFreeNight=false;
+  S.sahosh--;S.combo=0;S.scares++;S.scareFreeNight=false;
+  S.trust-=4;clampTrust();
   logEvent({k:"scare",g:g.type});
   $("scareSvg").innerHTML=ghostSvg(g.type,true);
   $("scareBoo").textContent=L.boo;
   $("scareSub").textContent=L.ghosts[g.type]+" — "+pick(L.scareSub);
   $("jumpscare").classList.add("open");
-  $("stage").classList.remove("flicker"); void $("stage").offsetWidth;
+  $("stage").classList.remove("flicker");void $("stage").offsetWidth;
   $("stage").classList.add("flicker");
   SFX.scare();
   setTimeout(function(){$("jumpscare").classList.remove("open");},1050);
-  renderRooms(); renderHUD();
-  if(S.sahosh<=0){ S.over=true; setTimeout(function(){showEnding(false);},1250); }
+  renderRooms();renderHUD();
+  if(S.sahosh<=0){S.over=true;setTimeout(function(){showEnding(false);},1250);}
 }
 function startLoadshed(){
-  var L=t();
-  S.loadshed.on=true; S.loadshed.t=S.upgrades.ips?5.5:9;
-  S.loadshed.nextIn=34+Math.random()*16;
-  $("dark").classList.add("on"); updateDark();
-  toast(L.loadshedOn); logEvent({k:"loadshed"});
-  SFX.power(); setTimeout(SFX.giggle,500);
+  S.loadshed.on=true;S.loadshed.t=S.upgrades.ips?5.5:9;
+  S.loadshed.nextIn=(S.night>=8?28:34)+Math.random()*16;
+  $("dark").classList.add("on");updateDark();
+  toast(t().loadshedOn);logEvent({k:"loadshed"});
+  SFX.power();setTimeout(SFX.giggle,500);
   if(!Object.keys(S.ghosts).some(function(r){return S.ghosts[r].type==="bhitu";}))
     spawnGhost("bhitu");
 }
 function endLoadshed(){
-  S.loadshed.on=false; $("dark").classList.remove("on");
-  toast(t().loadshedOff); SFX.bell();
+  S.loadshed.on=false;$("dark").classList.remove("on");
+  toast(t().loadshedOff);SFX.bell();
   Object.keys(S.ghosts).forEach(function(r){
     if(S.ghosts[r].type==="bhitu")delete S.ghosts[r];});
   renderRooms();
 }
-/* ============ main loop ============ */
-var lastTs=0;
+/* ================= main loop ================= */
+var lastTs=0,whistleShown=-1;
 function loop(ts){
   requestAnimationFrame(loop);
-  var dt=Math.min(0.1,(ts-lastTs)/1000||0); lastTs=ts;
+  var dt=Math.min(0.1,(ts-lastTs)/1000||0);lastTs=ts;
   if(!S.playing||S.paused||S.over)return;
   var cfg=NIGHTS[S.night];
-  // guard movement
   var g=S.guard;
   if(g.moving){
-    var dx=g.tx-g.x, dy=g.ty-g.y, dist=Math.hypot(dx,dy);
+    var dx=g.tx-g.x,dy=g.ty-g.y,dist=Math.hypot(dx,dy);
     var stageW=$("stage").getBoundingClientRect().width;
-    var speed=stageW*0.62*(1+S.upgrades.shoes*0.25)*(S.loadshed.on&&!S.upgrades.ips?0.78:1);
+    var speed=stageW*0.62*(1+S.upgrades.shoes*0.25)*(S.nightFx.speed||1)
+      *(S.loadshed.on&&!S.upgrades.ips?0.78:1);
     var step=speed*dt;
     if(dist<=step){g.x=g.tx;g.y=g.ty;placeGuard();arrive();}
     else{g.x+=dx/dist*step;g.y+=dy/dist*step;placeGuard();}
   }
-  // spawning
+  if(S.whistleCd>0){
+    S.whistleCd=Math.max(0,S.whistleCd-dt);
+    var shown=Math.ceil(S.whistleCd);
+    if(shown!==whistleShown){whistleShown=shown;renderWhistle();}
+  }
+  if(S.freezeT>0){
+    S.freezeT-=dt;
+    if(S.freezeT<=0)$("stage").classList.remove("frozen");
+  }
   S.spawnIn-=dt;
   if(S.spawnIn<=0){
     spawnGhost();
     S.spawnIn=cfg.spawn*DIFFS[diff].spawn*(0.75+Math.random()*0.6);
   }
-  // patience
-  var needsRender=false;
+  var needsRender=false,frozen=S.freezeT>0;
   Object.keys(S.ghosts).forEach(function(r){
-    var gh=S.ghosts[r];
-    if(!(S.loadshed.on&&gh.type!=="bhitu"))gh.patience-=dt;
-    if(GHOSTS[gh.type].mover){
+    var gh=S.ghosts[r];if(!gh)return;
+    if(!frozen&&!(S.loadshed.on&&gh.type!=="bhitu"))gh.patience-=dt;
+    if(GHOSTS[gh.type].mover&&!frozen){
       gh.moveIn-=dt;
       if(gh.moveIn<=0){
         gh.moveIn=7;
         var empties=emptyRooms();
         if(empties.length&&Math.random()<0.75){
-          var nr=pick(empties); S.ghosts[nr]=gh; delete S.ghosts[r];
-          toast(t().movedRoom); SFX.bell(); needsRender=true;
+          var nr=pick(empties);S.ghosts[nr]=gh;delete S.ghosts[r];
+          toast(t().movedRoom);SFX.bell();needsRender=true;
         }
       }
     }
     if(gh.patience<=0&&S.ghosts[r]===gh)scare(+r);
   });
-  if(needsRender&&!S.over)renderRooms(); else updateBars();
-  // loadshedding schedule
-  if(S.loadshed.on){ S.loadshed.t-=dt; if(S.loadshed.t<=0)endLoadshed(); }
-  else{ S.loadshed.nextIn-=dt; if(S.loadshed.nextIn<=0&&S.satisfied<cfg.quota)startLoadshed(); }
-  // cat
-  if(S.cat){ S.cat.t-=dt;
-    if(S.cat.t<=0){S.cat=null;toast(t().catGone);renderRooms();} }
-  else{ S.catIn-=dt;
-    if(S.catIn<=0){ S.catIn=26+Math.random()*18;
-      var empties=emptyRooms();
-      if(empties.length){S.cat={room:pick(empties),t:9};toast(t().rustle);SFX.meow();renderRooms();} } }
-  // ambience
+  if(needsRender&&!S.over)renderRooms();else updateBars();
+  if(S.loadshed.on){S.loadshed.t-=dt;if(S.loadshed.t<=0)endLoadshed();}
+  else{S.loadshed.nextIn-=dt;
+    if(S.loadshed.nextIn<=0&&S.satisfied<cfg.quota)startLoadshed();}
+  if(S.cat){S.cat.t-=dt;
+    if(S.cat.t<=0){S.cat=null;toast(t().catGone);renderRooms();}}
+  else{S.catIn-=dt;
+    if(S.catIn<=0){S.catIn=(26+Math.random()*18)*(S.nightFx.cat||1);
+      var empties2=emptyRooms();
+      if(empties2.length){S.cat={room:pick(empties2),t:9};toast(t().rustle);SFX.meow();renderRooms();}}}
   S.ambientIn-=dt;
-  if(S.ambientIn<=0){ S.ambientIn=9+Math.random()*12;
-    pick([SFX.owl,SFX.creak,SFX.bell,SFX.giggle])(); }
+  if(S.ambientIn<=0){S.ambientIn=9+Math.random()*12;
+    pick([SFX.owl,SFX.creak,SFX.bell,SFX.giggle])();}
 }
 requestAnimationFrame(loop);
-
-/* ============ flow ============ */
-function showOverlay(html){$("overlayCard").innerHTML=html;$("overlay").classList.add("open");}
-function hideOverlay(){$("overlay").classList.remove("open");}
+/* ================= flow & overlays ================= */
+function showOverlay(kind,data){
+  S.overlay={kind:kind,data:data||{}};
+  renderOverlay();
+  $("overlay").classList.add("open");
+}
+function hideOverlay(){S.overlay=null;$("overlay").classList.remove("open");}
+function renderOverlay(){
+  if(!S.overlay)return;
+  var L=t(),kind=S.overlay.kind,d=S.overlay.data,html="";
+  if(kind==="intro"){
+    var cfg=NIGHTS[S.night];
+    var newOnes=Object.keys(GHOSTS).filter(function(k){return GHOSTS[k].unlock===S.night;});
+    html=(S.night===8&&mode==="campaign"?'<img class="endArt" src="assets/week-2-election.webp" alt="">':"")+
+      "<h2>"+L.nightTitles[S.night]+"</h2><p>"+L.nightIntro(S.night,num(cfg.quota))+"</p>"+
+      (S.night===8&&mode==="campaign"?"<p>"+L.week2Intro+"</p>":"")+
+      (newOnes.length?"<p>"+newOnes.map(function(k){
+        return "👻 <b>"+L.newGuest(L.ghosts[k])+"</b> — "+L.rosterDesc[k];}).join("<br>")+"</p>":"");
+    var evId=NIGHT_EVENTS[S.night];
+    if(evId&&L.events[evId]){
+      var ev=L.events[evId];
+      html+='<div class="eventBox"><h3>'+ev.t+"</h3><p>"+ev.x+'</p><div class="choiceGrid">'+
+        ev.c.map(function(c,i){
+          return '<button type="button" class="choice" data-choice="'+i+'"><b>'+c[0]+
+            "</b><small>"+c[1]+"</small></button>";}).join("")+"</div></div>";
+    }else{
+      html+='<div class="btnRow"><button class="bigBtn" id="beginBtn" type="button">🌙 '+
+        L.beginNight+"</button></div>";
+    }
+    $("overlayCard").innerHTML=html;
+    var bb=$("beginBtn");if(bb)bb.onclick=function(){beginNight(null);};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"),function(b){
+      b.onclick=function(){beginNight(+b.getAttribute("data-choice"));};
+    });
+  }
+  else if(kind==="upgrade"){
+    html="<h2>"+L.nightDone(num(S.night))+"</h2><p>"+L.nightDoneTxt+"</p>"+
+      (d.electionHtml?"<p>"+d.electionHtml+"</p>":"")+
+      '<div class="statGrid"><div><small>'+L.finalScore+"</small><b>"+num(S.score)+
+      "</b></div><div><small>"+L.bonusSahosh+"</small><b>+"+num(d.bonus)+
+      "</b></div><div><small>"+L.hudSahosh+"</small><b>"+num(S.sahosh)+" / "+num(S.maxSahosh)+
+      "</b></div><div><small>"+L.bonusTrust+"</small><b>"+num(S.trust)+"%</b></div></div>"+
+      "<p><b>"+L.chooseUpgrade+'</b></p><div class="upgradeGrid">'+
+      d.choices.map(function(u){
+        var parts=L.upgrades[u][0].split(" ");
+        return '<button type="button" class="upgrade" data-up="'+u+'"><span class="ico">'+parts[0]+
+          "</span><b>"+parts.slice(1).join(" ")+"</b><small>"+L.upgrades[u][1]+"</small></button>";
+      }).join("")+"</div>";
+    $("overlayCard").innerHTML=html;
+    Array.prototype.forEach.call(document.querySelectorAll(".upgrade"),function(b){
+      b.onclick=function(){applyUpgrade(b.getAttribute("data-up"));};
+    });
+  }
+  else if(kind==="pause"){
+    html="<h2>"+L.pauseTitle+"</h2><p>"+L.pauseTxt+"</p>"+
+      '<div class="btnRow"><button class="bigBtn" id="resumeBtn" type="button">'+L.resume+"</button>"+
+      '<button class="ghostBtn" id="restartBtn" type="button">'+L.restart+"</button>"+
+      '<button class="ghostBtn" id="pauseMenuBtn" type="button">'+L.toMenu+"</button></div>";
+    $("overlayCard").innerHTML=html;
+    $("resumeBtn").onclick=function(){S.paused=false;hideOverlay();};
+    $("restartBtn").onclick=function(){hideOverlay();startGame();};
+    $("pauseMenuBtn").onclick=toMenu;
+  }
+  else if(kind==="codex"){
+    html="<h2>"+L.codexTitle+"</h2><p>"+L.codexTxt+'</p><div class="roster">'+codexHtml()+"</div>"+
+      '<div class="btnRow"><button class="bigBtn" id="closeCodexBtn" type="button">'+
+      L.closeCodex+"</button></div>";
+    $("overlayCard").innerHTML=html;
+    $("closeCodexBtn").onclick=function(){
+      var wasPlaying=d.wasPlaying;
+      hideOverlay();
+      if(wasPlaying)S.paused=false;
+    };
+  }
+  else if(kind==="ending"){
+    html=endingHtml(d.won,d.endingId);
+    $("overlayCard").innerHTML=html;
+    var again=$("againBtn");if(again)again.onclick=function(){hideOverlay();startGame();};
+    var retry=$("retryBtn");
+    if(retry)retry.onclick=function(){hideOverlay();restoreSnapshot();nightIntro();};
+    $("logBtn").onclick=downloadLog;
+    $("menuBtn").onclick=toMenu;
+  }
+}
 function startGame(){
-  audio(); S=freshState(); S.screen="game";
-  $("menu").style.display="none"; $("game").style.display="block";
+  audio();S=freshState();S.screen="game";
+  $("menu").style.display="none";$("game").style.display="block";
   window.scrollTo(0,0);
-  $("pauseBtn").style.display="";
-  buildStage(); guardHome();
+  $("pauseBtn").style.display="";$("codexBtn").style.display="";
+  buildStage();guardHome();
   nightIntro();
 }
+function takeSnapshot(){
+  S.snapshot={score:S.score,trust:S.trust,friend:JSON.parse(JSON.stringify(S.friend)),
+    totalHappy:S.totalHappy,scares:S.scares,cats:S.cats,wrongs:S.wrongs,
+    bestCombo:S.bestCombo,chains:S.chains,biryani:S.biryani,logLen:S.log.length,
+    sahosh:S.sahosh,electionWon:S.electionWon};
+}
+function restoreSnapshot(){
+  var s=S.snapshot;if(!s)return;
+  S.score=s.score;S.trust=s.trust;S.friend=s.friend;S.totalHappy=s.totalHappy;
+  S.scares=s.scares;S.cats=s.cats;S.wrongs=s.wrongs;S.bestCombo=s.bestCombo;
+  S.chains=s.chains;S.biryani=s.biryani;S.log.length=s.logLen;
+  S.sahosh=S.maxSahosh;S.electionWon=s.electionWon;S.over=false;
+}
 function nightIntro(){
-  var L=t(), cfg=NIGHTS[S.night];
-  S.playing=false; S.paused=false; S.over=false;
-  S.satisfied=0; S.combo=0; S.carry=[]; S.ghosts={}; S.cat=null;
-  S.scareFreeNight=true; S.scoreAtNightStart=S.score;
-  S.spawnIn=1.4; S.catIn=18+Math.random()*10; S.ambientIn=7;
+  S.playing=false;S.paused=false;S.over=false;
+  S.satisfied=0;S.combo=0;S.carry=[];S.ghosts={};S.cat=null;
+  S.scareFreeNight=true;S.nightFx={};S.freezeT=0;S.whistleCd=0;whistleShown=-1;
+  S.spawnIn=1.4;S.catIn=18+Math.random()*10;S.ambientIn=7;
   S.loadshed={on:false,t:0,nextIn:24+Math.random()*14};
   $("dark").classList.remove("on");
+  $("stage").classList.remove("frozen");
+  takeSnapshot();
   logEvent({k:"night",n:S.night});
-  var newOnes=Object.keys(GHOSTS).filter(function(k){return GHOSTS[k].unlock===S.night;});
-  var newHtml=newOnes.length?'<p>'+newOnes.map(function(k){
-    return "👻 <b>"+L.newGuest(L.ghosts[k])+"</b> — "+L.rosterDesc[k];}).join("<br>")+"</p>":"";
-  buildStage(); guardHome();
-  showOverlay("<h2>"+L.nightTitles[S.night]+"</h2><p>"+L.nightIntro(S.night,num(cfg.quota))+"</p>"+
-    newHtml+'<div class="btnRow"><button class="bigBtn" id="beginBtn" type="button">🌙 '+
-    L.beginNight+"</button></div>");
-  $("beginBtn").onclick=function(){
-    hideOverlay(); audio(); SFX.owl();
-    S.playing=true; spawnGhost(); spawnGhost();
-  };
+  buildStage();guardHome();
+  showOverlay("intro",{});
+}
+function beginNight(choiceIdx){
+  var evId=NIGHT_EVENTS[S.night];
+  S.nightFx={};
+  if(evId&&choiceIdx!==null&&EVENT_FX[evId]){
+    var fx=EVENT_FX[evId][choiceIdx];
+    Object.keys(fx).forEach(function(k){
+      if(k==="trust"){S.trust+=fx.trust;clampTrust();}
+      else S.nightFx[k]=fx[k];
+    });
+    logEvent({k:"event",ev:evId,choice:choiceIdx});
+    if(evId==="election"||evId==="committee"||evId==="developer")SFX.drum();
+  }
+  hideOverlay();window.scrollTo(0,0);audio();SFX.owl();
+  S.playing=true;renderHUD();
+  spawnGhost();spawnGhost();
 }
 function checkNightEnd(){
   var cfg=NIGHTS[S.night];
   if(S.satisfied<cfg.quota||S.over)return;
   S.playing=false;
   if(S.scareFreeNight)S.hadScareFreeNight=true;
-  var bonus=S.sahosh*50; S.score+=bonus;
-  if(S.loadshed.on)endLoadshed();
-  S.ghosts={}; S.cat=null; renderRooms(); renderHUD();
+  var bonus=S.sahosh*50;S.score+=bonus;
+  if(S.loadshed.on){S.loadshed.on=false;$("dark").classList.remove("on");}
+  S.ghosts={};S.cat=null;renderRooms();renderHUD();
   SFX.dawn();
-  if(S.night>=7){ showEnding(true); return; }
-  var L=t();
+  if(S.night>=totalNights()){
+    var endingId=null;
+    if(mode==="campaign")
+      endingId=S.trust>=68?"save":(S.trust>=42?"rooftop":"mall");
+    showEnding(true,endingId);return;
+  }
+  var electionHtml=null;
+  if(S.night===12&&mode==="campaign"){
+    S.electionWon=S.trust>=58;
+    if(S.electionWon){S.score+=500;S.trust+=5;clampTrust();SFX.drum();}
+    electionHtml=t().electionResult(S.electionWon,num(Math.round(S.trust)));
+    logEvent({k:"election",won:S.electionWon});
+  }
   var pool=UPGRADES.filter(function(u){
     if(u==="bag"&&S.upgrades.bag)return false;
     if(u==="ips"&&S.upgrades.ips)return false;
+    if(u==="torch"&&S.upgrades.torch>=2)return false;
+    if(u==="whistle"&&S.upgrades.whistle>=2)return false;
+    if(u==="charm"&&S.upgrades.charm>=2)return false;
     return true;});
   var choices=[];
-  while(choices.length<3&&pool.length){
+  while(choices.length<3&&pool.length)
     choices.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  }
-  showOverlay("<h2>"+L.nightDone(num(S.night))+"</h2><p>"+L.nightDoneTxt+"</p>"+
-    '<div class="statGrid"><div><small>'+L.finalScore+"</small><b>"+num(S.score)+
-    "</b></div><div><small>"+L.bonusSahosh+"</small><b>+"+num(bonus)+
-    "</b></div><div><small>"+L.hudSahosh+"</small><b>"+num(S.sahosh)+" / "+num(S.maxSahosh)+
-    "</b></div></div><p><b>"+L.chooseUpgrade+"</b></p>"+
-    '<div class="upgradeGrid">'+choices.map(function(u){
-      var parts=L.upgrades[u][0].split(" ");
-      return '<button type="button" class="upgrade" data-up="'+u+'"><span class="ico">'+parts[0]+
-        "</span><b>"+parts.slice(1).join(" ")+"</b><small>"+L.upgrades[u][1]+"</small></button>";
-    }).join("")+"</div>");
-  Array.prototype.forEach.call(document.querySelectorAll(".upgrade"),function(b){
-    b.onclick=function(){applyUpgrade(b.getAttribute("data-up"));};
-  });
+  showOverlay("upgrade",{bonus:bonus,choices:choices,electionHtml:electionHtml});
 }
 function applyUpgrade(u){
-  var L=t();
   if(u==="heal"){S.maxSahosh++;S.sahosh=Math.min(S.maxSahosh,S.sahosh+2);}
+  else if(u==="charm"){S.upgrades.charm++;S.trust+=8;clampTrust();}
   else S.upgrades[u]++;
   logEvent({k:"upgrade",u:u});
-  SFX.happy(); S.night++; nightIntro();
+  SFX.happy();S.night++;nightIntro();
 }
 function rankFor(score){
   var r=t().ranks[0][1];
   t().ranks.forEach(function(x){if(score>=x[0])r=x[1];});
   return r;
 }
-function earnedSeals(won){
-  var L=t(), out=[];
+function friendTotal(){
+  return Object.keys(GHOSTS).reduce(function(a,k){return a+friendLevel(k);},0);
+}
+function earnedSeals(won,endingId){
+  var L=t(),out=[];
   if(S.bestCombo>=8)out.push(L.seals.combo8);
   if(S.cats>=3)out.push(L.seals.cats3);
   if(S.hadScareFreeNight)out.push(L.seals.noScare);
   if(S.candleDelivered)out.push(L.seals.candle);
   if(S.wrongs===0&&S.totalHappy>=6)out.push(L.seals.clean);
+  if(S.chains>=5)out.push(L.seals.chain5);
+  if(S.trust>=80)out.push(L.seals.trust80);
+  if(Object.keys(GHOSTS).filter(function(k){return friendLevel(k)>=3;}).length>=3)
+    out.push(L.seals.friends3);
+  if(S.biryani>=10)out.push(L.seals.biryani10);
+  if(S.electionWon)out.push(L.seals.election);
+  if(endingId==="save")out.push(L.seals.saveMess);
   if(won)out.push(L.seals.win);
   return out;
 }
-function showEnding(won){
+function grade(pct){return pct>=90?"A+":pct>=75?"A":pct>=55?"B":pct>=35?"C":"D";}
+function reportHtml(){
   var L=t();
-  S.playing=false; S.over=true;
-  if(S.loadshed.on){S.loadshed.on=false;$("dark").classList.remove("on");}
-  var seals=earnedSeals(won);
-  showOverlay((won?'<img class="endArt" src="assets/tea-party.webp" alt="">':"")+
-    "<h2>"+(won?L.winTitle:L.loseTitle)+"</h2><p>"+(won?L.winTxt:L.loseTxt)+"</p>"+
+  var quotaTotal=0;
+  for(var n=1;n<=totalNights();n++)quotaTotal+=NIGHTS[n].quota;
+  var rows=[
+    ["service",Math.min(100,S.totalHappy/Math.max(1,quotaTotal)*115)],
+    ["courage",Math.max(0,100-S.scares*14)],
+    ["friendship",Math.min(100,friendTotal()*7)],
+    ["trust",S.trust],
+    ["cat",Math.min(100,S.cats*22)]
+  ];
+  return "<h3>"+L.reportTitle+'</h3><table class="report">'+rows.map(function(r){
+    var info=L.reportRows[r[0]],good=r[1]>=55;
+    return "<tr><td><b>"+info[0]+"</b><small>"+(good?info[1]:info[2])+
+      '</small></td><td class="grade">'+grade(r[1])+"</td></tr>";
+  }).join("")+"</table>";
+}
+function endingHtml(won,endingId){
+  var L=t(),seals=earnedSeals(won,endingId);
+  var title,txt,art="";
+  if(!won){title=L.loseTitle;txt=L.loseTxt;}
+  else if(endingId){title=L.endings[endingId].t;txt=L.endings[endingId].x;
+    art='<img class="endArt" src="'+(endingId==="mall"?"assets/key-art.webp":"assets/week-2-election.webp")+'" alt="">';}
+  else{title=L.winTitle;txt=L.winTxt;
+    art='<img class="endArt" src="assets/tea-party.webp" alt="">';}
+  return art+"<h2>"+title+"</h2><p>"+txt+"</p>"+
     '<div class="statGrid">'+
     "<div><small>"+L.finalScore+"</small><b>"+num(S.score)+"</b></div>"+
-    "<div><small>"+L.nightsSurvived+"</small><b>"+num(won?7:S.night-1)+" / "+num(7)+"</b></div>"+
+    "<div><small>"+L.nightsSurvived+"</small><b>"+num(won?totalNights():S.night-1)+" / "+num(totalNights())+"</b></div>"+
     "<div><small>"+L.totalHappy+"</small><b>"+num(S.totalHappy)+"</b></div>"+
     "<div><small>"+L.bestCombo+"</small><b>×"+num(S.bestCombo)+"</b></div>"+
+    "<div><small>"+L.chains+"</small><b>"+num(S.chains)+"</b></div>"+
+    "<div><small>"+L.trustFinal+"</small><b>"+num(S.trust)+"%</b></div>"+
     "<div><small>"+L.scares+"</small><b>"+num(S.scares)+"</b></div>"+
     "<div><small>"+L.cats+"</small><b>"+num(S.cats)+"</b></div></div>"+
     "<p><b>"+L.rankLabel+":</b> "+rankFor(S.score)+"</p>"+
+    reportHtml()+
     (seals.length?"<p><b>"+L.sealsTitle+'</b></p><div class="seals">'+
       seals.map(function(s){return '<span class="seal">'+s+"</span>";}).join("")+"</div>":"")+
     '<div class="btnRow">'+
     (won?'<button class="bigBtn" id="againBtn" type="button">'+L.playAgain+"</button>"
         :'<button class="bigBtn" id="retryBtn" type="button">'+L.retryNight+"</button>")+
     '<button class="ghostBtn" id="logBtn" type="button">'+L.downloadLog+"</button>"+
-    '<button class="ghostBtn" id="menuBtn" type="button">'+L.toMenu+"</button></div>");
+    '<button class="ghostBtn" id="menuBtn" type="button">'+L.toMenu+"</button></div>";
+}
+function showEnding(won,endingId){
+  S.playing=false;S.over=true;
+  if(S.loadshed.on){S.loadshed.on=false;$("dark").classList.remove("on");}
+  showOverlay("ending",{won:won,endingId:endingId||null});
   if(won)SFX.dawn();
-  var again=$("againBtn"); if(again)again.onclick=function(){hideOverlay();startGame();};
-  var retry=$("retryBtn");
-  if(retry)retry.onclick=function(){
-    hideOverlay(); S.score=S.scoreAtNightStart;
-    S.sahosh=S.maxSahosh; S.over=false; nightIntro();
-  };
-  $("logBtn").onclick=downloadLog;
-  $("menuBtn").onclick=toMenu;
 }
 function toMenu(){
-  hideOverlay(); S.playing=false; S.over=false; S.screen="menu";
-  $("game").style.display="none"; $("menu").style.display="";
-  $("pauseBtn").style.display="none";
-  renderMenu(); window.scrollTo(0,0);
+  hideOverlay();S.playing=false;S.paused=false;S.over=false;S.screen="menu";
+  $("game").style.display="none";$("menu").style.display="";
+  $("pauseBtn").style.display="none";$("codexBtn").style.display="none";
+  renderMenu();window.scrollTo(0,0);
 }
 function downloadLog(){
-  var L=t(), lines=[L.logTitle,""];
+  var L=t(),lines=[L.logTitle,""];
   S.log.forEach(function(ev){
     if(ev.k==="night")lines.push("",L.logNight(num(ev.n)));
     else if(ev.k==="happy")lines.push("· "+L.logHappy(L.ghosts[ev.g],L.items[ev.item],num(ev.pts)));
+    else if(ev.k==="chain")lines.push("· "+L.logChain(L.ghosts[ev.g]));
     else if(ev.k==="scare")lines.push("· "+L.logScare(L.ghosts[ev.g]));
     else if(ev.k==="wrong")lines.push("· "+L.logWrong(L.ghosts[ev.g]));
     else if(ev.k==="cat")lines.push("· "+L.logCat);
     else if(ev.k==="loadshed")lines.push("· "+L.logLoadshed);
+    else if(ev.k==="friend")lines.push("· "+L.logFriend(L.ghosts[ev.g]));
+    else if(ev.k==="event"&&L.events[ev.ev])
+      lines.push("· "+L.logEvent(L.events[ev.ev].t,L.events[ev.ev].c[ev.choice][0]));
     else if(ev.k==="upgrade")lines.push("· "+L.logUpgrade(L.upgrades[ev.u][0]));
   });
   lines.push("",L.logEnd(num(S.score),rankFor(S.score)));
   var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
   var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download="bhoot-mess-diary.txt";
-  document.body.appendChild(a); a.click(); a.remove();
+  a.href=URL.createObjectURL(blob);a.download="bhoot-mess-diary.txt";
+  document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
-/* ============ pause / chrome ============ */
-function togglePause(force){
+/* ================= pause / codex / chrome ================= */
+function togglePause(){
   if(S.screen!=="game"||S.over)return;
-  if(!$("overlay").classList.contains("open")&&!S.playing&&force!==true)return;
-  var L=t();
-  if(S.paused&&force!==true){S.paused=false;hideOverlay();return;}
-  if(!S.playing)return;
-  S.paused=true;
-  showOverlay("<h2>"+L.pauseTitle+"</h2><p>"+L.pauseTxt+"</p>"+
-    '<div class="btnRow"><button class="bigBtn" id="resumeBtn" type="button">'+L.resume+"</button>"+
-    '<button class="ghostBtn" id="restartBtn" type="button">'+L.restart+"</button>"+
-    '<button class="ghostBtn" id="pauseMenuBtn" type="button">'+L.toMenu+"</button></div>");
-  $("resumeBtn").onclick=function(){S.paused=false;hideOverlay();};
-  $("restartBtn").onclick=function(){hideOverlay();startGame();};
-  $("pauseMenuBtn").onclick=toMenu;
+  if(S.overlay&&S.overlay.kind==="pause"){S.paused=false;hideOverlay();return;}
+  if(!S.playing||S.overlay)return;
+  S.paused=true;showOverlay("pause",{});
+}
+function openCodex(){
+  if(S.screen!=="game"||S.overlay)return;
+  var wasPlaying=S.playing&&!S.paused;
+  if(wasPlaying)S.paused=true;
+  showOverlay("codex",{wasPlaying:wasPlaying});
 }
 function setLang(next){
   lang=next;
   renderMenu();
   if(S.screen==="game"){
-    var gx=S.guard.x, gy=S.guard.y;
+    var gx=S.guard.x,gy=S.guard.y;
     buildStage();
     S.guard.x=gx;S.guard.y=gy;placeGuard();
-    if(S.dialogKey)say(S.dialogKey.type,S.dialogKey.kind,S.dialogKey.idx);
-    // if an overlay is open, re-render it in the new language
-    if($("overlay").classList.contains("open")){
-      if(S.paused)togglePause(true);
-      else if(S.over)showEnding(S.night>=7&&S.satisfied>=NIGHTS[7].quota);
-      else if(!S.playing&&S.satisfied>=NIGHTS[S.night].quota&&S.night<7){
-        // night-complete overlay: rebuild without re-adding bonus
-        S.satisfied=NIGHTS[S.night].quota-1; S.score-=S.sahosh*50; S.satisfied++;
-        checkNightEnd();
-      }
-      else if(!S.playing)nightIntroKeepLog();
-    }
+    if(S.dialogKey&&!S.dialogKey.raw)
+      say(S.dialogKey.type,S.dialogKey.kind,S.dialogKey.idx);
+    if(S.overlay)renderOverlay();
   }
-}
-function nightIntroKeepLog(){
-  var savedLog=S.log.slice();
-  nightIntro();
-  S.log=savedLog;
 }
 $("langBtn").onclick=function(){setLang(lang==="bn"?"en":"bn");SFX.pop();};
 $("muteBtn").onclick=function(){muted=!muted;renderMenu();if(!muted)SFX.pop();};
 $("pauseBtn").onclick=function(){togglePause();};
+$("codexBtn").onclick=function(){openCodex();};
+$("whistleBtn").onclick=function(){blowWhistle();};
 $("startBtn").onclick=startGame;
 document.addEventListener("keydown",function(e){
   var k=e.key.toLowerCase();
   if(k==="l"){setLang(lang==="bn"?"en":"bn");return;}
   if(k==="m"){$("muteBtn").click();return;}
   if(k==="p"||k==="escape"){togglePause();return;}
+  if(k==="b"){openCodex();return;}
   if(S.screen!=="game"||!S.playing||S.paused)return;
+  if(k==="f"||k===" "){e.preventDefault();blowWhistle();return;}
   var n=parseInt(k,10);
-  if(n>=1&&n<=6){onStation(ITEM_ORDER[n-1]);return;}
+  if(n>=1&&n<=8){onStation(ITEM_ORDER[n-1]);return;}
   var ri=ROOM_KEYS.indexOf(k.toUpperCase());
   if(ri>=0)onRoom(ri);
 });
@@ -1195,11 +1683,17 @@ window.addEventListener("resize",function(){
 renderMenu();
 /* debug/testing hook */
 window.BhootMess={state:function(){return S;},start:startGame,
-  satisfy:function(){Object.keys(S.ghosts).slice().forEach(function(r){
-    S.carry=[S.ghosts[r].item];deliver(+r);});},
+  satisfy:function(){var guard=0;
+    while(Object.keys(S.ghosts).length&&guard++<40){
+      Object.keys(S.ghosts).slice().forEach(function(r){
+        if(!S.ghosts[r])return;
+        S.carry=[S.ghosts[r].item];deliver(+r);});
+    }},
   scareAll:function(){S.sahosh=1;var r=Object.keys(S.ghosts)[0];
     if(r!==undefined)scare(+r);},
-  loadshed:startLoadshed,setLang:setLang};
+  loadshed:startLoadshed,setLang:setLang,begin:beginNight,spawn:spawnGhost,upgrade:applyUpgrade,whistle:blowWhistle,
+  gotoNight:function(n){S.night=n;hideOverlay();nightIntro();},
+  setTrust:function(v){S.trust=v;clampTrust();renderHUD();}};
 </script>
 </body>
 </html>
