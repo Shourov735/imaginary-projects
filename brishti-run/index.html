@@ -830,9 +830,9 @@ for(var bi=0;bi<34;bi++){
   bmesh.position.y=bh/2-13;b.add(bmesh);
   var bside=bi%2===0?-1:1;
   if(bi%3!==2){ /* painted funny slogan on the wall facing the road */
-    var wall=new THREE.Mesh(new THREE.PlaneGeometry(bd*.94,Math.min(bh*.36,11)),
+    var wall=new THREE.Mesh(new THREE.PlaneGeometry(bd*.94,Math.min(bh*.32,9)),
       new THREE.MeshBasicMaterial({map:wallTexes[bi%wallTexes.length]}));
-    wall.position.set(-bside*(bw/2+.07),bh*.55-13,0);
+    wall.position.set(-bside*(bw/2+.07),bh*.66-13,0);
     wall.rotation.y=-bside*Math.PI/2;b.add(wall);
   }
   b.userData={dist:bi*19+rand(0,8),side:bside,off:rand(17,34),h:bh};
